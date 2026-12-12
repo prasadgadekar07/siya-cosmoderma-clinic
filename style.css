@@ -106,16 +106,44 @@ body {
 
 /* Print Rules for A4 Rx Studio */
 @media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
   .no-print {
     display: none !important;
   }
-  body {
+
+  html,
+  body,
+  main,
+  #adminDashboardContent,
+  #adminPanel-rxStudio,
+  #adminPanel-rxStudio > div,
+  #adminPanel-rxStudio > div > div {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
     background: #FFFFFF !important;
+    box-shadow: none !important;
+    overflow: visible !important;
   }
+
   #printable-rx-sheet {
     box-shadow: none !important;
     border: 1.5px solid #11241E !important;
-    width: 100% !important;
-    margin: 0 !important;
+    padding: 16px 20px !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  #printable-rx-sheet table th,
+  #printable-rx-sheet table td {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
   }
 }
