@@ -128,6 +128,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const today = new Date().toISOString().split('T')[0];
       wizDate.min = today;
       wizDate.value = today;
+      updateLiveClinicStatusBadge();
+    setInterval(updateLiveClinicStatusBadge, 60000);
     }
 
     initHeroThreeSculpture();
@@ -1100,4 +1102,107 @@ async function postPrescriptionToServer(rxObj) {
       body: JSON.stringify(rxObj)
     });
   } catch (e) {}
+}
+
+/* ==================== LIVE OPEN/CLOSED BADGE (IST) ==================== */
+function updateLiveClinicStatusBadge() {
+  const badge = document.getElementById('liveClinicStatusBadge');
+  if (!badge) return;
+
+  // Convert current time to IST (UTC+5:30)
+  const now = new Date();
+  const istTime = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+  const day = istTime.getDay(); // 0 = Sunday, 1-6 = Mon-Sat
+  const minutes = istTime.getHours() * 60 + istTime.getMinutes();
+
+  const openMinutes = 10 * 60 + 30;  // 10:30 AM
+  const closeMinutes = 20 * 60 + 30; // 8:30 PM
+  const isOpen = day !== 0 && minutes >= openMinutes && minutes < closeMinutes;
+
+  if (isOpen) {
+    badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 shrink-0';
+    badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Open Now';
+  } else {
+    const nextText = day === 0 ? 'Closed • Opens Mon 10:30 AM' : (minutes < openMinutes ? 'Opens Today 10:30 AM' : 'Closed • Opens 10:30 AM');
+    badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider bg-amber-500/15 text-amber-200 border border-amber-400/30 shrink-0';
+    badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>${nextText}`;
+  }
+}
+
+/* ==================== SINGLE-SCREEN BOOKING HELPERS ==================== */
+function renderWizardTreatments() {
+  const select = document.getElementById('wizProtocolSelect');
+  if (select) {
+    select.innerHTML = wizardProtocolsList.map((p) => {
+      const fee = protocolFeeMap[p] || 800;
+      const selected = p === selectedWizardProtocol ? 'selected' : '';
+      return `<option value="${escapeHtml(p)}" ${selected}>${escapeHtml(p)} — ₹${fee.toLocaleString('en-IN')}</option>`;
+    }).join('');
+    updateBookingFeePreview();
+  }
+}
+
+function updateBookingFeePreview() {
+  const feeEl = document.getElementById('bookingFeePreview');
+  if (!feeEl) return;
+  const fee = protocolFeeMap[selectedWizardProtocol] || 800;
+  feeEl.textContent = '₹' + fee.toLocaleString('en-IN');
+}
+
+function submitSingleScreenBooking(e) {
+  e.preventDefault();
+  const select = document.getElementById('wizProtocolSelect');
+  if (select) selectedWizardProtocol = select.value;
+
+  const name = document.getElementById('wizName').value.trim();
+  const phone = document.getElementById('wizPhone').value.trim();
+  const date = document.getElementById('wizDate').value;
+  const slot = document.getElementById('wizSlot').value;
+  const notes = document.getElementById('wizNotes').value.trim();
+
+  if (!name || phone.replace(/\D/g, '').length < 10) {
+    alert('Please enter your Full Name and valid 10-digit Phone / WhatsApp number.');
+    return;
+  }
+
+  const passId = 'SCH-' + Math.floor(1000 + Math.random() * 9000);
+  const apptObj = {
+    passId,
+    name,
+    phone,
+    protocol: selectedWizardProtocol,
+    date,
+    slot,
+    notes,
+    fee: protocolFeeMap[selectedWizardProtocol] || 800,
+    status: 'Pending'
+  };
+
+  latestPassData = apptObj;
+  const list = getAppointments();
+  list.unshift(apptObj);
+  saveAppointments(list);
+  postAppointmentToServer(apptObj);
+
+  document.getElementById('wizPassId').textContent = `#${passId}`;
+  document.getElementById('wizPassSummary').innerHTML = `
+    <div><span class="text-gold-light block text-[10px] uppercase">Patient</span><strong>${escapeHtml(name)}</strong></div>
+    <div><span class="text-gold-light block text-[10px] uppercase">Phone</span><strong>${escapeHtml(phone)}</strong></div>
+    <div class="sm:col-span-2"><span class="text-gold-light block text-[10px] uppercase">Protocol</span><strong>${escapeHtml(selectedWizardProtocol)}</strong></div>
+    <div><span class="text-gold-light block text-[10px] uppercase">Date &amp; Slot</span><strong>${escapeHtml(date)} • ${escapeHtml(slot)}</strong></div>
+  `;
+
+  document.getElementById('singleScreenBookingForm').classList.add('hidden');
+  document.getElementById('bookingPassConfirmation').classList.remove('hidden');
+
+  if (window.confetti) {
+    confetti({ particleCount: 85, spread: 70, origin: { y: 0.65 }, colors: ['#C5A059', '#E6CE9A', '#11241E', '#FBF9F5'] });
+  }
+}
+
+function resetSingleScreenBooking() {
+  document.getElementById('singleScreenBookingForm').reset();
+  document.getElementById('singleScreenBookingForm').classList.remove('hidden');
+  document.getElementById('bookingPassConfirmation').classList.add('hidden');
+  renderWizardTreatments();
 }

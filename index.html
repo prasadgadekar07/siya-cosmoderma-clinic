@@ -44,17 +44,21 @@
 <body data-page="patient" class="antialiased selection:bg-gold/30 selection:text-obsidian">
 
   <!-- Top Clinic Bar -->
-  <div class="bg-obsidian-deep text-ivorySilk/90 text-[11px] tracking-[0.16em] uppercase border-b border-gold/25">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
-      <span class="truncate">OPD &amp; Aesthetic Suite: Mon – Sat &bull; 10:30 AM – 8:30 PM</span>
-      <div class="flex items-center gap-5 shrink-0">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 truncate">
+        <span id="liveClinicStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 shrink-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          Checking...
+        </span>
+        <span class="hidden sm:inline truncate">Mon – Sat &bull; 10:30 AM – 8:30 PM</span>
+      </div>
+      <div class="flex items-center gap-4 shrink-0">
         <span class="hidden md:inline text-gold-light">Shivaji Nagar, Kannad</span>
         <button type="button" onclick="openWhatsAppConcierge()" class="text-gold-light hover:text-white font-semibold transition">
           WhatsApp: 8390020346 &rarr;
         </button>
       </div>
     </div>
-  </div>
 
   <!-- Minimal Luxury Navigation (Clean, No Admin Clutter) -->
   <header class="sticky top-0 z-50 bg-ivorySilk/85 backdrop-blur-xl border-b border-stoneBorder">
@@ -292,87 +296,67 @@
   </section>
 
   <!-- ==================== 5. STREAMLINED APPOINTMENT BOOKING ==================== -->
-  <section id="scene-booking" class="py-20 lg:py-28">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-12">
+<!-- ==================== 5. SINGLE-SCREEN FAST APPOINTMENT BOOKING ==================== -->
+  <section id="scene-booking" class="py-20 lg:py-28 pb-28 md:pb-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-xl mx-auto mb-10">
         <span class="text-[11px] uppercase tracking-[0.22em] text-gold-bronze font-bold block mb-2">Priority Suite Reservation</span>
         <h2 class="font-display text-4xl sm:text-5xl text-obsidian font-medium">Book Your Consultation</h2>
-        <p class="text-sm text-mutedInk mt-2">Select your protocol, preferred date, and suite window to generate an instant clinic pass.</p>
+        <p class="text-sm text-mutedInk mt-2">Choose your treatment, pick a slot, and get your clinic pass instantly—no multi-step forms.</p>
       </div>
 
-      <div class="rounded-[2.25rem] glass-editorial p-7 sm:p-10 space-y-7">
-        <!-- Step Indicators -->
-        <div class="flex items-center justify-between text-xs uppercase tracking-wider border-b border-stoneBorder pb-4">
-          <span id="wiz-ind-1" class="text-obsidian font-bold">01. Protocol</span>
-          <span id="wiz-ind-2" class="text-mutedInk">02. Date &amp; Time</span>
-          <span id="wiz-ind-3" class="text-mutedInk">03. Details</span>
-          <span id="wiz-ind-4" class="text-mutedInk">04. Clinic Pass</span>
-        </div>
-
-        <!-- Step 1 -->
-        <div id="wiz-step-1" class="space-y-6">
-          <div id="wizardTreatmentCards" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-          <div class="flex justify-end">
-            <button type="button" onclick="goWizardStep(2)" class="px-8 py-3.5 rounded-full bg-obsidian text-gold-light text-xs font-bold uppercase tracking-[0.16em]">
-              Continue to Date &amp; Slot &rarr;
-            </button>
+      <div class="rounded-[2.25rem] glass-editorial p-6 sm:p-10">
+        <!-- Single-Screen Booking Form -->
+        <form id="singleScreenBookingForm" onsubmit="submitSingleScreenBooking(event)" class="space-y-5">
+          <div>
+            <label for="wizProtocolSelect" class="block text-[11px] uppercase tracking-wider font-semibold text-obsidian mb-2">Treatment / Consultation *</label>
+            <select id="wizProtocolSelect" onchange="selectedWizardProtocol = this.value; updateBookingFeePreview();" class="w-full px-4 py-3.5 rounded-xl bg-white border border-stoneBorder text-sm font-medium text-obsidian focus:outline-none focus:border-gold"></select>
           </div>
-        </div>
 
-        <!-- Step 2 -->
-        <div id="wiz-step-2" class="hidden space-y-6">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-[11px] uppercase tracking-wider font-semibold text-obsidian mb-2">Preferred Date *</label>
-              <input type="date" id="wizDate" class="w-full px-4 py-3.5 rounded-xl bg-white border border-stoneBorder text-sm focus:outline-none focus:border-gold" />
+              <label for="wizDate" class="block text-[11px] uppercase tracking-wider font-semibold text-obsidian mb-2">Preferred Date *</label>
+              <input type="date" id="wizDate" required class="w-full px-4 py-3.5 rounded-xl bg-white border border-stoneBorder text-sm focus:outline-none focus:border-gold" />
             </div>
             <div>
-              <label class="block text-[11px] uppercase tracking-wider font-semibold text-obsidian mb-2">Suite Time Window *</label>
+              <label for="wizSlot" class="block text-[11px] uppercase tracking-wider font-semibold text-obsidian mb-2">Suite Time Window *</label>
               <select id="wizSlot" class="w-full px-4 py-3.5 rounded-xl bg-white border border-stoneBorder text-sm focus:outline-none focus:border-gold">
-                <option value="Morning Suite (10:30 AM – 1:30 PM)">Morning Suite (10:30 AM – 1:30 PM)</option>
-                <option value="Afternoon Suite (2:00 PM – 5:00 PM)">Afternoon Suite (2:00 PM – 5:00 PM)</option>
-                <option value="Evening Suite (5:30 PM – 8:30 PM)">Evening Suite (5:30 PM – 8:30 PM)</option>
+                <option value="Morning Suite (10:30 AM – 1:30 PM)">Morning (10:30 AM – 1:30 PM)</option>
+                <option value="Afternoon Suite (2:00 PM – 5:00 PM)">Afternoon (2:00 PM – 5:00 PM)</option>
+                <option value="Evening Suite (5:30 PM – 8:30 PM)">Evening (5:30 PM – 8:30 PM)</option>
               </select>
             </div>
           </div>
-          <div class="flex items-center justify-between">
-            <button type="button" onclick="goWizardStep(1)" class="px-6 py-3 rounded-full border border-stoneBorder text-xs font-semibold">
-              &larr; Back
-            </button>
-            <button type="button" onclick="goWizardStep(3)" class="px-8 py-3.5 rounded-full bg-obsidian text-gold-light text-xs font-bold uppercase tracking-[0.16em]">
-              Continue to Patient Info &rarr;
-            </button>
-          </div>
-        </div>
 
-        <!-- Step 3 -->
-        <div id="wiz-step-3" class="hidden space-y-5">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-[11px] uppercase tracking-wider font-semibold text-obsidian mb-2">Full Name *</label>
-              <input type="text" id="wizName" placeholder="e.g., Ananya Kulkarni" class="w-full px-4 py-3.5 rounded-xl bg-white border border-stoneBorder text-sm focus:outline-none focus:border-gold" />
+              <label for="wizName" class="block text-[11px] uppercase tracking-wider font-semibold text-obsidian mb-2">Full Name *</label>
+              <input type="text" id="wizName" required placeholder="e.g., Ananya Kulkarni" class="w-full px-4 py-3.5 rounded-xl bg-white border border-stoneBorder text-sm focus:outline-none focus:border-gold" />
             </div>
             <div>
-              <label class="block text-[11px] uppercase tracking-wider font-semibold text-obsidian mb-2">Mobile / WhatsApp Number *</label>
-              <input type="tel" id="wizPhone" placeholder="10-digit mobile number" class="w-full px-4 py-3.5 rounded-xl bg-white border border-stoneBorder text-sm focus:outline-none focus:border-gold" />
+              <label for="wizPhone" class="block text-[11px] uppercase tracking-wider font-semibold text-obsidian mb-2">Mobile / WhatsApp Number *</label>
+              <input type="tel" id="wizPhone" required placeholder="10-digit mobile number" class="w-full px-4 py-3.5 rounded-xl bg-white border border-stoneBorder text-sm focus:outline-none focus:border-gold" />
             </div>
           </div>
+
           <div>
-            <label class="block text-[11px] uppercase tracking-wider font-semibold text-obsidian mb-2">Skin / Hair Concern (Optional)</label>
+            <label for="wizNotes" class="block text-[11px] uppercase tracking-wider font-semibold text-obsidian mb-2">Skin / Hair Concern (Optional)</label>
             <input type="text" id="wizNotes" placeholder="Briefly describe your concern..." class="w-full px-4 py-3.5 rounded-xl bg-white border border-stoneBorder text-sm focus:outline-none focus:border-gold" />
           </div>
-          <div class="flex items-center justify-between pt-2">
-            <button type="button" onclick="goWizardStep(2)" class="px-6 py-3 rounded-full border border-stoneBorder text-xs font-semibold">
-              &larr; Back
-            </button>
-            <button type="button" onclick="finalizeLuxuryBooking()" class="px-8 py-4 rounded-full bg-gold hover:bg-gold-light text-obsidian text-xs font-bold uppercase tracking-[0.16em] shadow-lg transition">
-              Generate Priority Clinic Pass
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-stoneBorder">
+            <div class="text-xs text-mutedInk">
+              Estimated Consultation Fee:
+              <strong id="bookingFeePreview" class="text-obsidian font-display text-xl ml-1">₹800</strong>
+            </div>
+            <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-full bg-obsidian hover:bg-obsidian-light text-gold-light border border-gold/60 text-xs font-bold uppercase tracking-[0.16em] shadow-lg transition">
+              Confirm &amp; Generate Pass &rarr;
             </button>
           </div>
-        </div>
+        </form>
 
-        <!-- Step 4 (Pass Confirmation) -->
-        <div id="wiz-step-4" class="hidden space-y-6">
+        <!-- Instant Confirmation Pass -->
+        <div id="bookingPassConfirmation" class="hidden space-y-6">
           <div class="rounded-3xl bg-obsidian text-ivorySilk p-6 sm:p-8 border border-gold/50 space-y-5">
             <div class="flex items-center justify-between border-b border-gold/25 pb-4">
               <div>
@@ -387,7 +371,7 @@
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <button type="button" onclick="goWizardStep(1)" class="px-6 py-3 rounded-full border border-stoneBorder text-xs font-semibold">
+            <button type="button" onclick="resetSingleScreenBooking()" class="px-6 py-3 rounded-full border border-stoneBorder text-xs font-semibold">
               Book Another Visit
             </button>
             <button type="button" onclick="confirmPassViaWhatsApp()" class="px-7 py-3.5 rounded-full bg-obsidian text-gold-light border border-gold/50 text-xs font-bold uppercase tracking-[0.15em]">
@@ -416,7 +400,16 @@
       </div>
     </div>
   </footer>
-
+<!-- Sticky Mobile Quick-Action Bar (Phones Only) -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-obsidian-deep/95 backdrop-blur-lg border-t border-gold/30 px-4 py-3 flex items-center gap-3 shadow-2xl">
+    <button type="button" onclick="openWhatsAppConcierge()" class="flex-1 py-3 px-4 rounded-full bg-white/10 text-ivorySilk border border-white/15 text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2">
+      <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
+      WhatsApp
+    </button>
+    <a href="#scene-booking" class="flex-1 py-3 px-4 rounded-full bg-gold text-obsidian text-xs font-bold uppercase tracking-wider text-center shadow-md">
+      Book Visit
+    </a>
+  </div>
   <script src="app.js"></script>
 </body>
 </html>
