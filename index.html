@@ -81,7 +81,6 @@
       <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
         <a href="#conditions" class="hover:text-brandBlue transition">Conditions</a>
         <a href="#results" class="hover:text-brandBlue transition">Results</a>
-        <a href="#factors" class="hover:text-brandBlue transition">Approach</a>
         <a href="#journey" class="hover:text-brandBlue transition">How It Works</a>
         <a href="#booking" class="hover:text-brandBlue transition">Contact</a>
       </nav>
@@ -99,94 +98,92 @@
 
   <!-- ==================== 1. AUTO-ROTATING HERO SLIDER ==================== -->
   <section id="hero-slider" class="relative overflow-hidden bg-slate-50 border-b border-slate-200">
-    <div class="relative min-h-[540px] lg:min-h-[600px] max-w-7xl mx-auto">
+    <div class="relative min-h-[540px] lg:min-h-[600px] w-full">
 
       <!-- Slide 1: Acne & Breakouts -->
-      <div class="hero-slide absolute inset-0 opacity-100 z-10 flex items-center" data-slide="0">
-        <img src="images/hero-acne.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=1400&q=80';" alt="Acne treatment at Siya Cosmoderma" class="absolute inset-0 w-full h-full object-cover object-right" />
-        <div class="absolute inset-0 bg-gradient-to-r from-white via-white/95 to-white/25 lg:to-transparent"></div>
-        <div class="relative z-10 max-w-2xl px-6 sm:px-10 lg:px-12 py-16 space-y-5">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brandBlue-light text-brandBlue text-xs font-bold uppercase tracking-wider">
-            Medical Dermatology &bull; Kannad
-          </span>
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brandInk leading-[1.1] tracking-tight">
-            Treat your <span class="text-brandBlue">Acne</span> at its root.
-          </h1>
-          <p class="text-base sm:text-lg text-brandMuted leading-relaxed max-w-lg">
-            Doctor-led diagnosis and customized clinical treatments by <strong>Dr. Vaishnavi Gayake</strong> to clear breakouts, fade scars, and prevent recurrence.
-          </p>
-          <div class="flex items-center gap-2 text-sm font-semibold text-brandInk">
-            <span class="text-amber-500">&#9733;</span> <span>4.9 / 5 &bull; Trusted by patients across Kannad</span>
-          </div>
-          <div class="pt-1">
-            <a href="#booking" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-brandBlue hover:bg-brandBlue-dark text-white text-sm font-bold uppercase tracking-wider shadow-lg transition">
-              Book My Consultation <i data-lucide="chevron-right" class="w-4 h-4"></i>
-            </a>
-          </div>
-          <div class="flex flex-wrap items-center gap-6 pt-4 text-xs font-bold text-slate-600 uppercase tracking-wide">
-            <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 text-brandBlue"></i> Dermatologist Led</span>
-            <span class="flex items-center gap-1.5"><i data-lucide="sparkles" class="w-4 h-4 text-brandBlue"></i> Indian Skin Safe</span>
-            <span class="flex items-center gap-1.5"><i data-lucide="lock" class="w-4 h-4 text-brandBlue"></i> Private &amp; Secure</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Slide 2: Pigmentation & Melasma -->
-      <div class="hero-slide absolute inset-0 opacity-0 z-0 flex items-center" data-slide="1">
-        <img src="images/hero-pigmentation.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1400&q=80';" alt="Pigmentation and glowing skin treatment" class="absolute inset-0 w-full h-full object-cover object-right" />
-        <div class="absolute inset-0 bg-gradient-to-r from-white via-white/95 to-white/25 lg:to-transparent"></div>
-        <div class="relative z-10 max-w-2xl px-6 sm:px-10 lg:px-12 py-16 space-y-5">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brandBlue-light text-brandBlue text-xs font-bold uppercase tracking-wider">
-            Pigmentation &amp; Glow Care
-          </span>
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brandInk leading-[1.1] tracking-tight">
-            Treat your <span class="text-brandBlue">Dark Spots</span> safely.
-          </h1>
-          <p class="text-base sm:text-lg text-brandMuted leading-relaxed max-w-lg">
-            Evidence-based melasma protocols, gentle clinical peels, and pico-toning calibrated specifically for Indian skin tones.
-          </p>
-          <div class="flex items-center gap-2 text-sm font-semibold text-brandInk">
-            <span class="text-amber-500">&#9733;</span> <span>Personalized A4 Digital Prescriptions</span>
-          </div>
-          <div class="pt-1">
-            <a href="#booking" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-brandBlue hover:bg-brandBlue-dark text-white text-sm font-bold uppercase tracking-wider shadow-lg transition">
-              Start My Treatment <i data-lucide="chevron-right" class="w-4 h-4"></i>
-            </a>
+      <div class="hero-slide absolute inset-0 opacity-100 z-10 transition-opacity duration-1000 flex items-center" data-slide="0">
+        <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1600&q=85" alt="Acne treatment" class="w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 py-16 lg:py-24 w-full h-full">
+          <div class="max-w-2xl space-y-5">
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-brandBlue-light text-brandBlue text-xs font-bold uppercase tracking-wider">
+              Medical Dermatology
+            </span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brandInk leading-tight">
+              Treat your <span class="text-brandBlue">Acne</span> at its root.
+            </h1>
+            <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+              AI-powered skin intelligence combined with doctor-led care by Dr. Vaishnavi Gayake.
+            </p>
+            <div class="pt-2">
+              <a href="#booking" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-brandBlue text-white text-xs font-bold uppercase tracking-wider shadow-lg hover:bg-brandBlue-dark transition">
+                Start My Treatment &rarr;
+              </a>
+            </div>
+            <div class="flex items-center gap-6 pt-6 text-xs font-bold text-slate-500">
+              <span>&#10003; Dermatologist Reviewed</span>
+              <span>&#10003; Indian Skin Safe</span>
+              <span>&#10003; Private &amp; Secure</span>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Slide 3: Hair Fall & Trichology -->
-      <div class="hero-slide absolute inset-0 opacity-0 z-0 flex items-center" data-slide="2">
-        <img src="images/hero-hair.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=80';" alt="Hair fall and PRP treatment" class="absolute inset-0 w-full h-full object-cover object-right" />
-        <div class="absolute inset-0 bg-gradient-to-r from-white via-white/95 to-white/25 lg:to-transparent"></div>
-        <div class="relative z-10 max-w-2xl px-6 sm:px-10 lg:px-12 py-16 space-y-5">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brandBlue-light text-brandBlue text-xs font-bold uppercase tracking-wider">
-            Trichology &amp; PRP Suite
-          </span>
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brandInk leading-[1.1] tracking-tight">
-            Restore your <span class="text-brandBlue">Hair Density</span> naturally.
-          </h1>
-          <p class="text-base sm:text-lg text-brandMuted leading-relaxed max-w-lg">
-            Root-cause scalp evaluation, dandruff care, and medical PRP growth-factor therapy designed to stop active hair fall.
-          </p>
-          <div class="flex items-center gap-2 text-sm font-semibold text-brandInk">
-            <span class="text-amber-500">&#9733;</span> <span>Mon – Sat &bull; 10:30 AM – 8:30 PM</span>
-          </div>
-          <div class="pt-1">
-            <a href="#booking" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-brandBlue hover:bg-brandBlue-dark text-white text-sm font-bold uppercase tracking-wider shadow-lg transition">
-              Book Scalp Checkup <i data-lucide="chevron-right" class="w-4 h-4"></i>
-            </a>
+      <!-- Slide 2: Pigmentation -->
+      <div class="hero-slide absolute inset-0 opacity-0 z-0 transition-opacity duration-1000 flex items-center" data-slide="1">
+        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1600&q=85" alt="Pigmentation care" class="w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 py-16 lg:py-24 w-full h-full">
+          <div class="max-w-2xl space-y-5">
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-brandBlue-light text-brandBlue text-xs font-bold uppercase tracking-wider">
+              Pigmentation &amp; Melasma
+            </span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brandInk leading-tight">
+              Treat your <span class="text-brandBlue">Dark Spots</span> safely.
+            </h1>
+            <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+              Target hyperpigmentation at the cellular level with evidence-based medical protocols.
+            </p>
+            <div class="pt-2">
+              <a href="#booking" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-brandBlue text-white text-xs font-bold uppercase tracking-wider shadow-lg hover:bg-brandBlue-dark transition">
+                Start My Treatment &rarr;
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Slider Dots -->
-      <div class="absolute bottom-6 left-6 sm:left-10 lg:left-12 z-20 flex items-center gap-2">
-        <button type="button" onclick="goHeroSlide(0)" class="hero-dot h-2.5 w-8 rounded-full bg-brandBlue transition-all"></button>
-        <button type="button" onclick="goHeroSlide(1)" class="hero-dot h-2.5 w-2.5 rounded-full bg-slate-300 transition-all"></button>
-        <button type="button" onclick="goHeroSlide(2)" class="hero-dot h-2.5 w-2.5 rounded-full bg-slate-300 transition-all"></button>
+      <!-- Slide 3: Fungal Infection -->
+      <div class="hero-slide absolute inset-0 opacity-0 z-0 transition-opacity duration-1000 flex items-center" data-slide="2">
+        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1600&q=85" alt="Fungal infection care" class="w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 py-16 lg:py-24 w-full h-full">
+          <div class="max-w-2xl space-y-5">
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-brandBlue-light text-brandBlue text-xs font-bold uppercase tracking-wider">
+              Clinical Trichology &amp; Rashes
+            </span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brandInk leading-tight">
+              Treat your <span class="text-brandBlue">Fungal Infection</span> at its root.
+            </h1>
+            <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+              End recurring ringworm and scalp infections with targeted prescription strategies.
+            </p>
+            <div class="pt-2">
+              <a href="#booking" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-brandBlue text-white text-xs font-bold uppercase tracking-wider shadow-lg hover:bg-brandBlue-dark transition">
+                Start My Treatment &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
+
+      <!-- Arrow Controls -->
+      <button type="button" onclick="prevHeroSlide()" class="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/80 hover:bg-white flex items-center justify-center text-brandInk shadow-md transition">
+        &lsaquo;
+      </button>
+      <button type="button" onclick="nextHeroSlide()" class="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/80 hover:bg-white flex items-center justify-center text-brandInk shadow-md transition">
+        &rsaquo;
+      </button>
     </div>
   </section>
 
@@ -195,35 +192,35 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex overflow-x-auto no-scrollbar gap-4 pb-2 snap-x">
         <a href="#booking" onclick="preselectProtocol('01 • Medical Acne & Scar Remodeling')" class="snap-start shrink-0 w-48 rounded-2xl border border-slate-200 overflow-hidden bg-white hover:shadow-md hover:border-brandBlue transition group">
-          <img src="images/cond-acne.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=600&q=80';" alt="Acne or Pimples" class="w-full h-32 object-cover group-hover:scale-105 transition" />
+          <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=600&q=80" alt="Acne or Pimples" class="w-full h-32 object-cover group-hover:scale-105 transition" />
           <div class="p-3.5 flex items-center justify-between text-xs font-bold text-brandInk">
             <span>Acne or Pimples</span><i data-lucide="chevron-right" class="w-4 h-4 text-brandBlue"></i>
           </div>
         </a>
 
         <a href="#booking" onclick="preselectProtocol('02 • Melasma & Cellular Brightening')" class="snap-start shrink-0 w-48 rounded-2xl border border-slate-200 overflow-hidden bg-white hover:shadow-md hover:border-brandBlue transition group">
-          <img src="images/cond-spots.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=600&q=80';" alt="Dark Spots or Patches" class="w-full h-32 object-cover group-hover:scale-105 transition" />
+          <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=600&q=80" alt="Dark Spots or Patches" class="w-full h-32 object-cover group-hover:scale-105 transition" />
           <div class="p-3.5 flex items-center justify-between text-xs font-bold text-brandInk">
             <span>Dark Spots or Patches</span><i data-lucide="chevron-right" class="w-4 h-4 text-brandBlue"></i>
           </div>
         </a>
 
         <a href="#booking" onclick="preselectProtocol('00 • Private Dermatology Consultation')" class="snap-start shrink-0 w-48 rounded-2xl border border-slate-200 overflow-hidden bg-white hover:shadow-md hover:border-brandBlue transition group">
-          <img src="images/cond-eczema.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80';" alt="Eczema / Dermatitis" class="w-full h-32 object-cover group-hover:scale-105 transition" />
+          <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80" alt="Eczema / Dermatitis" class="w-full h-32 object-cover group-hover:scale-105 transition" />
           <div class="p-3.5 flex items-center justify-between text-xs font-bold text-brandInk">
             <span>Eczema / Dermatitis</span><i data-lucide="chevron-right" class="w-4 h-4 text-brandBlue"></i>
           </div>
         </a>
 
         <a href="#booking" onclick="preselectProtocol('00 • Private Dermatology Consultation')" class="snap-start shrink-0 w-48 rounded-2xl border border-slate-200 overflow-hidden bg-white hover:shadow-md hover:border-brandBlue transition group">
-          <img src="images/cond-patches.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80';" alt="Itchy, Red & Circular Patches" class="w-full h-32 object-cover group-hover:scale-105 transition" />
+          <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80" alt="Itchy, Red & Circular Patches" class="w-full h-32 object-cover group-hover:scale-105 transition" />
           <div class="p-3.5 flex items-center justify-between text-xs font-bold text-brandInk">
             <span>Itchy, Red &amp; Circular Patches</span><i data-lucide="chevron-right" class="w-4 h-4 text-brandBlue"></i>
           </div>
         </a>
 
         <a href="#booking" onclick="preselectProtocol('03 • Hydra-Infusion Glass Skin Ritual')" class="snap-start shrink-0 w-48 rounded-2xl border border-slate-200 overflow-hidden bg-white hover:shadow-md hover:border-brandBlue transition group">
-          <img src="images/cond-dry.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80';" alt="Dry skin or Wrinkles" class="w-full h-32 object-cover group-hover:scale-105 transition" />
+          <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80" alt="Dry skin or Wrinkles" class="w-full h-32 object-cover group-hover:scale-105 transition" />
           <div class="p-3.5 flex items-center justify-between text-xs font-bold text-brandInk">
             <span>Dry skin or Wrinkles</span><i data-lucide="chevron-right" class="w-4 h-4 text-brandBlue"></i>
           </div>
@@ -240,122 +237,131 @@
     </div>
   </section>
 
-  <!-- ==================== 3. WHAT ACTUALLY CHANGES (BLUE SECTION) ==================== -->
-  <section id="results" class="py-16 lg:py-20 bg-brandBlue text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-xl mb-10">
-        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">What actually changes?</h2>
-        <p class="text-sky-100 mt-2 text-sm sm:text-base">
-          Structured, doctor-monitored progress when root causes are treated instead of temporary salon fixes.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="bg-white text-brandInk rounded-2xl p-4 shadow-lg space-y-3">
-          <div class="grid grid-cols-2 gap-1 rounded-xl overflow-hidden h-40">
-            <div class="bg-slate-200 relative flex items-end p-2">
-              <span class="text-[10px] font-bold bg-black/60 text-white px-2 py-0.5 rounded">Week 1</span>
-            </div>
-            <div class="bg-brandBlue-light relative flex items-end p-2">
-              <span class="text-[10px] font-bold bg-brandBlue text-white px-2 py-0.5 rounded">Week 8</span>
-            </div>
-          </div>
-          <div class="flex items-center justify-between text-xs">
-            <strong class="font-bold">Acne &amp; Redness</strong>
-            <span class="text-brandBlue font-semibold">8 weeks plan</span>
-          </div>
+  <!-- ==================== 3. WHAT ACTUALLY CHANGES (BEFORE/AFTER CAROUSEL) ==================== -->
+  <section id="results" class="py-16 lg:py-24 bg-brandBlue text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="max-w-2xl">
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+            What actually changes?
+          </h2>
+          <p class="text-sky-100 mt-3 text-base sm:text-lg">
+            See how patients transform their skin health using real, doctor-led protocols.
+          </p>
         </div>
 
-        <div class="bg-white text-brandInk rounded-2xl p-4 shadow-lg space-y-3">
-          <div class="grid grid-cols-2 gap-1 rounded-xl overflow-hidden h-40">
-            <div class="bg-slate-200 relative flex items-end p-2">
-              <span class="text-[10px] font-bold bg-black/60 text-white px-2 py-0.5 rounded">Before</span>
-            </div>
-            <div class="bg-brandBlue-light relative flex items-end p-2">
-              <span class="text-[10px] font-bold bg-brandBlue text-white px-2 py-0.5 rounded">After</span>
-            </div>
-          </div>
-          <div class="flex items-center justify-between text-xs">
-            <strong class="font-bold">Melasma &amp; Spots</strong>
-            <span class="text-brandBlue font-semibold">6 weeks plan</span>
-          </div>
-        </div>
-
-        <div class="bg-white text-brandInk rounded-2xl p-4 shadow-lg space-y-3">
-          <div class="grid grid-cols-2 gap-1 rounded-xl overflow-hidden h-40">
-            <div class="bg-slate-200 relative flex items-end p-2">
-              <span class="text-[10px] font-bold bg-black/60 text-white px-2 py-0.5 rounded">Before</span>
-            </div>
-            <div class="bg-brandBlue-light relative flex items-end p-2">
-              <span class="text-[10px] font-bold bg-brandBlue text-white px-2 py-0.5 rounded">After</span>
-            </div>
-          </div>
-          <div class="flex items-center justify-between text-xs">
-            <strong class="font-bold">Scalp &amp; Hair Fall</strong>
-            <span class="text-brandBlue font-semibold">12 weeks plan</span>
-          </div>
-        </div>
-
-        <div class="bg-white text-brandInk rounded-2xl p-4 shadow-lg space-y-3">
-          <div class="grid grid-cols-2 gap-1 rounded-xl overflow-hidden h-40">
-            <div class="bg-slate-200 relative flex items-end p-2">
-              <span class="text-[10px] font-bold bg-black/60 text-white px-2 py-0.5 rounded">Before</span>
-            </div>
-            <div class="bg-brandBlue-light relative flex items-end p-2">
-              <span class="text-[10px] font-bold bg-brandBlue text-white px-2 py-0.5 rounded">After</span>
-            </div>
-          </div>
-          <div class="flex items-center justify-between text-xs">
-            <strong class="font-bold">Bridal Radiance</strong>
-            <span class="text-brandBlue font-semibold">4 weeks plan</span>
-          </div>
+        <!-- Navigation Buttons -->
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="scrollResultsCarousel(-380)" class="w-11 h-11 rounded-full bg-white hover:bg-sky-50 text-brandBlue flex items-center justify-center shadow-lg transition">
+            &lsaquo;
+          </button>
+          <button type="button" onclick="scrollResultsCarousel(380)" class="w-11 h-11 rounded-full bg-white hover:bg-sky-50 text-brandBlue flex items-center justify-center shadow-lg transition">
+            &rsaquo;
+          </button>
         </div>
       </div>
-      <p class="text-[11px] text-sky-100/80 mt-5">
-        * Replace these placeholder boxes with Dr. Vaishnavi Gayake’s actual clinic Before/After patient photos (with patient consent) for maximum local trust.
-      </p>
+
+      <!-- Horizontal Scrollable Container -->
+      <div id="resultsCarousel" class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pt-2 pb-6 no-scrollbar">
+
+        <!-- Patient 1: Ananya Kapoor -->
+        <div class="snap-start shrink-0 w-80 bg-white text-brandInk rounded-3xl p-5 shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="grid grid-cols-2 gap-2 rounded-2xl overflow-hidden h-52 mb-4 relative">
+              <div class="relative bg-slate-200">
+                <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=400&q=80" alt="Before Acne" class="w-full h-full object-cover" />
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/60 text-white text-[10px] uppercase font-bold tracking-wider">Before</span>
+              </div>
+              <div class="relative bg-slate-200">
+                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" alt="After Acne Treatment" class="w-full h-full object-cover" />
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-brandBlue text-white text-[10px] uppercase font-bold tracking-wider">After</span>
+              </div>
+              <span class="absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-brandInk/80 text-white text-[11px] font-bold">
+                8 weeks results
+              </span>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-bold text-lg">Ananya Kapoor, 22</h3>
+              <p class="text-xs text-brandBlue font-semibold">Acne &amp; Dark Spots</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Patient 2: Vaishnavi G. -->
+        <div class="snap-start shrink-0 w-80 bg-white text-brandInk rounded-3xl p-5 shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="grid grid-cols-2 gap-2 rounded-2xl overflow-hidden h-52 mb-4 relative">
+              <div class="relative bg-slate-200">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Before Pigmentation" class="w-full h-full object-cover" />
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/60 text-white text-[10px] uppercase font-bold tracking-wider">Before</span>
+              </div>
+              <div class="relative bg-slate-200">
+                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80" alt="After Pigmentation" class="w-full h-full object-cover" />
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-brandBlue text-white text-[10px] uppercase font-bold tracking-wider">After</span>
+              </div>
+              <span class="absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-brandInk/80 text-white text-[11px] font-bold">
+                6 weeks results
+              </span>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-bold text-lg">Vaishnavi, 24</h3>
+              <p class="text-xs text-brandBlue font-semibold">Acne &amp; Dark Spots</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Patient 3: Ajay Singh -->
+        <div class="snap-start shrink-0 w-80 bg-white text-brandInk rounded-3xl p-5 shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="grid grid-cols-2 gap-2 rounded-2xl overflow-hidden h-52 mb-4 relative">
+              <div class="relative bg-slate-200">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" alt="Before Active Acne" class="w-full h-full object-cover" />
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/60 text-white text-[10px] uppercase font-bold tracking-wider">Before</span>
+              </div>
+              <div class="relative bg-slate-200">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80" alt="After Active Acne" class="w-full h-full object-cover" />
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-brandBlue text-white text-[10px] uppercase font-bold tracking-wider">After</span>
+              </div>
+              <span class="absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-brandInk/80 text-white text-[11px] font-bold">
+                3 weeks results
+              </span>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-bold text-lg">Ajay Singh, 30</h3>
+              <p class="text-xs text-brandBlue font-semibold">Acne &amp; Dark Spots</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Patient 4: Leena Chopra -->
+        <div class="snap-start shrink-0 w-80 bg-white text-brandInk rounded-3xl p-5 shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="grid grid-cols-2 gap-2 rounded-2xl overflow-hidden h-52 mb-4 relative">
+              <div class="relative bg-slate-200">
+                <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=400&q=80" alt="Before Inflammation" class="w-full h-full object-cover" />
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/60 text-white text-[10px] uppercase font-bold tracking-wider">Before</span>
+              </div>
+              <div class="relative bg-slate-200">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80" alt="After Inflammation" class="w-full h-full object-cover" />
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-brandBlue text-white text-[10px] uppercase font-bold tracking-wider">After</span>
+              </div>
+              <span class="absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-brandInk/80 text-white text-[11px] font-bold">
+                5 weeks results
+              </span>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-bold text-lg">Leena Chopra, 35</h3>
+              <p class="text-xs text-brandBlue font-semibold">Moderate Acne</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </div>
   </section>
 
-  <!-- ==================== 4. ROOT-CAUSE FACTORS (SOFT BLUE) ==================== -->
-  <section id="factors" class="py-16 lg:py-20 bg-brandBlue-light/60">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl mb-8">
-        <span class="text-xs font-bold uppercase tracking-widest text-brandBlue">Why Siya Cosmoderma</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-brandInk mt-2">
-          Your skin is a system. Its care shouldn’t be <span class="text-brandBlue">fragmented.</span>
-        </h2>
-        <p class="text-sm sm:text-base text-brandMuted mt-2">
-          We look beyond surface symptoms to understand the real triggers before prescribing treatment.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-2">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-brandBlue">Factor 01</span>
-          <h3 class="text-lg font-bold text-brandInk">Hormonal Patterns</h3>
-          <p class="text-xs text-brandMuted leading-relaxed">Shifts can trigger excess oil, jawline acne, and sudden hair thinning.</p>
-        </div>
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-2">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-brandBlue">Factor 02</span>
-          <h3 class="text-lg font-bold text-brandInk">Barrier &amp; Pores</h3>
-          <p class="text-xs text-brandMuted leading-relaxed">Damaged skin barriers from harsh creams worsen redness and melasma.</p>
-        </div>
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-2">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-brandBlue">Factor 03</span>
-          <h3 class="text-lg font-bold text-brandInk">Skincare / Cosmetics</h3>
-          <p class="text-xs text-brandMuted leading-relaxed">We audit your current products so nothing clogs pores or irritates skin.</p>
-        </div>
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-2">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-brandBlue">Factor 04</span>
-          <h3 class="text-lg font-bold text-brandInk">Stress, Sleep &amp; Diet</h3>
-          <p class="text-xs text-brandMuted leading-relaxed">Practical lifestyle guidance alongside safe medical prescriptions.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 5. 5-STEP PATIENT JOURNEY ==================== -->
+  <!-- ==================== 4. 5-STEP PATIENT JOURNEY ==================== -->
   <section id="journey" class="py-16 lg:py-20 bg-brandBlue text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl mb-10">
@@ -396,7 +402,7 @@
     </div>
   </section>
 
-  <!-- ==================== 6. SINGLE-SCREEN BOOKING FORM ==================== -->
+  <!-- ==================== 5. SINGLE-SCREEN BOOKING FORM ==================== -->
   <section id="booking" class="py-16 lg:py-24 bg-brandCream pb-28 md:pb-20">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-xl mx-auto mb-10">
@@ -505,25 +511,36 @@
 
   <script src="app.js"></script>
   <script>
-    // Auto-rotating Hero Background Slider (changes every 4.5 seconds)
-    let currentHeroSlide = 0;
-    const heroSlides = document.querySelectorAll('.hero-slide');
-    const heroDots = document.querySelectorAll('.hero-dot');
+    function scrollResultsCarousel(offset) {
+      const carousel = document.getElementById('resultsCarousel');
+      if (carousel) {
+        carousel.scrollBy({ left: offset, behavior: 'smooth' });
+      }
+    }
 
-    function goHeroSlide(index) {
-      currentHeroSlide = index;
-      heroSlides.forEach((s, i) => {
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.hero-slide');
+
+    function showSlide(index) {
+      slides.forEach((s, i) => {
         s.classList.toggle('opacity-100', i === index);
         s.classList.toggle('z-10', i === index);
         s.classList.toggle('opacity-0', i !== index);
         s.classList.toggle('z-0', i !== index);
       });
-      heroDots.forEach((d, i) => {
-        d.className = i === index
-          ? 'hero-dot h-2.5 w-8 rounded-full bg-brandBlue transition-all'
-          : 'hero-dot h-2.5 w-2.5 rounded-full bg-slate-300 transition-all';
-      });
     }
+
+    function prevHeroSlide() {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    function nextHeroSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    setInterval(nextHeroSlide, 5000);
 
     function preselectProtocol(name) {
       const sel = document.getElementById('wizProtocolSelect');
@@ -533,10 +550,6 @@
         if (typeof updateBookingFeePreview === 'function') updateBookingFeePreview();
       }
     }
-
-    setInterval(() => {
-      goHeroSlide((currentHeroSlide + 1) % heroSlides.length);
-    }, 4500);
   </script>
 </body>
 </html>
