@@ -3,18 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Siya Cosmoderma Hub Clinic | Dr. Vaishnavi Gayake — Dermatology &amp; Aesthetic Sanctuary, Kannad</title>
+  <title>Siya Cosmoderma Hub Clinic | Dr. Vaishnavi Gayake — Dermatology &amp; Hair Care, Kannad</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- Real WebGL 3D Engine (Three.js) + GSAP + Confetti -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
   <script>
@@ -22,305 +18,403 @@
       theme: {
         extend: {
           colors: {
-            ivorySilk: '#FBF9F5',
-            alabasterCard: '#F4EFE6',
-            obsidian: { DEFAULT: '#11241E', light: '#1A352C', deep: '#091310' },
-            gold: { DEFAULT: '#C5A059', light: '#E6CE9A', bronze: '#8B6B32', pale: '#F4ECE0' },
-            stoneBorder: '#E5DEC9',
-            ink: '#161E1B',
-            mutedInk: '#525C58'
+            brandBlue: { DEFAULT: '#005B9F', dark: '#00467C', light: '#E6F4F9' },
+            brandCream: '#FDF3E7',
+            brandInk: '#17212B',
+            brandMuted: '#5A6772'
           },
           fontFamily: {
-            display: ['"Cormorant Garamond"', '"Noto Sans Devanagari"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif']
+            sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif']
           }
         }
       }
     };
   </script>
-
-  <link rel="stylesheet" href="style.css" />
+  <style>
+    .hero-slide {
+      transition: opacity 0.8s ease-in-out;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
 </head>
-<body data-page="patient" class="antialiased selection:bg-gold/30 selection:text-obsidian">
+<body data-page="patient" class="bg-white text-brandInk antialiased selection:bg-brandBlue/15 selection:text-brandBlue">
 
-  <!-- Top Clinic Bar -->
- <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between gap-2">
+  <!-- Top Utility Bar with Live Open/Closed Badge -->
+  <div class="bg-brandInk text-white text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 truncate">
-        <span id="liveClinicStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 shrink-0">
+        <span id="liveClinicStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 shrink-0">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          Checking...
+          Open Now
         </span>
-        <span class="hidden sm:inline truncate">Mon – Sat &bull; 10:30 AM – 8:30 PM</span>
+        <span class="hidden sm:inline text-white/80">Mon – Sat &bull; 10:30 AM – 8:30 PM &bull; Shivaji Nagar, Kannad</span>
       </div>
-      <div class="flex items-center gap-4 shrink-0">
-        <span class="hidden md:inline text-gold-light">Shivaji Nagar, Kannad</span>
-        <button type="button" onclick="openWhatsAppConcierge()" class="text-gold-light hover:text-white font-semibold transition">
-          WhatsApp: 8390020346 &rarr;
-        </button>
-      </div>
+      <button type="button" onclick="openWhatsAppConcierge()" class="text-sky-300 hover:text-white font-semibold shrink-0 transition">
+        WhatsApp: +91 83900 20346 &rarr;
+      </button>
     </div>
+  </div>
 
-  <!-- Minimal Luxury Navigation (Clean, No Admin Clutter) -->
-  <header class="sticky top-0 z-50 bg-ivorySilk/85 backdrop-blur-xl border-b border-stoneBorder">
+  <!-- Clean White Sticky Header -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-      <a href="#scene-hero" class="flex items-center gap-3.5 shrink-0">
-        <div class="w-11 h-11 rounded-2xl bg-obsidian text-gold-light flex items-center justify-center border border-gold/50 shadow-md font-display font-bold text-xl">
+      <a href="#hero-slider" class="flex items-center gap-3 shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-brandBlue text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
           SC
         </div>
         <div>
-          <span class="font-display font-semibold text-xl tracking-[0.06em] text-obsidian uppercase block leading-none">
+          <span class="font-extrabold text-lg tracking-tight text-brandInk block leading-none">
             Siya Cosmoderma
           </span>
-          <span class="text-[10px] uppercase tracking-[0.24em] text-gold-bronze font-semibold block mt-1.5">
-            Hub Clinic &bull; Kannad
+          <span class="text-[11px] font-semibold text-brandBlue block mt-0.5">
+            by Dr. Vaishnavi Gayake
           </span>
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-8 text-xs uppercase tracking-[0.16em] font-semibold text-obsidian/80">
-        <a href="#scene-3d-anatomy" class="hover:text-gold-bronze transition">3D Diagnostics</a>
-        <a href="#scene-protocols" class="hover:text-gold-bronze transition">Treatments</a>
-        <a href="#scene-doctor" class="hover:text-gold-bronze transition">Dr. Vaishnavi Gayake</a>
-        <a href="#scene-journey" class="hover:text-gold-bronze transition">Patient Care</a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+        <a href="#conditions" class="hover:text-brandBlue transition">Conditions</a>
+        <a href="#results" class="hover:text-brandBlue transition">Results</a>
+        <a href="#factors" class="hover:text-brandBlue transition">Approach</a>
+        <a href="#journey" class="hover:text-brandBlue transition">How It Works</a>
+        <a href="#booking" class="hover:text-brandBlue transition">Contact</a>
       </nav>
 
       <div class="flex items-center gap-3 shrink-0">
-        <a href="#scene-booking" class="px-6 py-3 rounded-full bg-obsidian hover:bg-obsidian-light text-gold-light border border-gold/50 text-xs font-bold uppercase tracking-[0.16em] shadow-md transition">
+        <a href="#booking" class="px-5 py-2.5 rounded-full bg-brandBlue hover:bg-brandBlue-dark text-white text-sm font-bold shadow-sm transition">
           Book Visit
+        </a>
+        <a href="admin.html" title="Doctor Portal" class="w-10 h-10 rounded-full border border-slate-200 hover:border-brandBlue flex items-center justify-center text-slate-600 hover:text-brandBlue transition">
+          <i data-lucide="user" class="w-4 h-4"></i>
         </a>
       </div>
     </div>
   </header>
 
-  <!-- ==================== 1. HERO WITH LIVE 3D CELLULAR COLLAGEN SCULPTURE ==================== -->
-  <section id="scene-hero" class="relative pt-10 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+  <!-- ==================== 1. AUTO-ROTATING HERO SLIDER ==================== -->
+  <section id="hero-slider" class="relative overflow-hidden bg-slate-50 border-b border-slate-200">
+    <div class="relative min-h-[540px] lg:min-h-[600px] max-w-7xl mx-auto">
 
-        <!-- Left Editorial Typography -->
-        <div class="lg:col-span-6 space-y-7 hero-stagger">
-          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-gold/45 text-gold-bronze text-[11px] uppercase tracking-[0.22em] font-semibold shadow-sm">
-            <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
-            <span>Clinical Dermatology &bull; Lasers &bull; Trichology</span>
-          </div>
-
-          <h1 class="font-display text-5xl sm:text-6xl lg:text-[4.25rem] text-obsidian font-medium leading-[1.06] tracking-[-0.01em]">
-            Bespoke Skin &amp; Hair Architecture in <span class="italic gold-shimmer-text">Kannad.</span>
+      <!-- Slide 1: Acne & Breakouts -->
+      <div class="hero-slide absolute inset-0 opacity-100 z-10 flex items-center" data-slide="0">
+        <img src="images/hero-acne.jpg" onerror="this.src='https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=1400&q=80'" alt="Acne treatment at Siya Cosmoderma" class="absolute inset-0 w-full h-full object-cover object-right" />
+        <div class="absolute inset-0 bg-gradient-to-r from-white via-white/95 to-white/25 lg:to-transparent"></div>
+        <div class="relative z-10 max-w-2xl px-6 sm:px-10 lg:px-12 py-16 space-y-5">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brandBlue-light text-brandBlue text-xs font-bold uppercase tracking-wider">
+            Medical Dermatology &bull; Kannad
+          </span>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brandInk leading-[1.1] tracking-tight">
+            Treat your <span class="text-brandBlue">Acne</span> at its root.
           </h1>
-
-          <p class="text-base sm:text-lg text-mutedInk leading-relaxed max-w-xl">
-            Led by <strong class="text-obsidian font-semibold">Dr. Vaishnavi Gayake</strong>, Siya Cosmoderma Hub Clinic combines US-FDA certified laser technology, regenerative trichology, and evidence-based medical dermatology in a calm private sanctuary.
+          <p class="text-base sm:text-lg text-brandMuted leading-relaxed max-w-lg">
+            Doctor-led diagnosis and customized clinical treatments by <strong>Dr. Vaishnavi Gayake</strong> to clear breakouts, fade scars, and prevent recurrence.
           </p>
-
-          <div class="flex flex-wrap items-center gap-4 pt-1">
-            <a href="#scene-booking" class="px-8 py-4 rounded-full bg-obsidian hover:bg-obsidian-light text-gold-light border border-gold/60 text-xs font-bold uppercase tracking-[0.18em] shadow-xl transition">
-              Reserve Consultation
-            </a>
-            <a href="#scene-3d-anatomy" class="px-7 py-4 rounded-full bg-white hover:bg-alabasterCard text-obsidian border border-stoneBorder text-xs font-bold uppercase tracking-[0.16em] transition inline-flex items-center gap-2">
-              <i data-lucide="box" class="w-4 h-4 text-gold-bronze"></i>
-              <span>Explore 3D Skin Model</span>
+          <div class="flex items-center gap-2 text-sm font-semibold text-brandInk">
+            <span class="text-amber-500">★</span> <span>4.9 / 5 &bull; Trusted by patients across Kannad</span>
+          </div>
+          <div class="pt-1">
+            <a href="#booking" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-brandBlue hover:bg-brandBlue-dark text-white text-sm font-bold uppercase tracking-wider shadow-lg transition">
+              Book My Consultation <i data-lucide="chevron-right" class="w-4 h-4"></i>
             </a>
           </div>
-
-          <!-- Clean Trust Metrics -->
-          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-stoneBorder max-w-lg">
-            <div>
-              <span class="font-display text-3xl font-bold text-obsidian block">US-FDA</span>
-              <span class="text-[11px] uppercase tracking-wider text-mutedInk">Laser Platforms</span>
-            </div>
-            <div>
-              <span class="font-display text-3xl font-bold text-obsidian block">100%</span>
-              <span class="text-[11px] uppercase tracking-wider text-mutedInk">Doctor-Led Care</span>
-            </div>
-            <div>
-              <span class="font-display text-3xl font-bold text-obsidian block">Digital</span>
-              <span class="text-[11px] uppercase tracking-wider text-mutedInk">A4 Rx &amp; Records</span>
-            </div>
+          <div class="flex flex-wrap items-center gap-6 pt-4 text-xs font-bold text-slate-600 uppercase tracking-wide">
+            <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 text-brandBlue"></i> Dermatologist Led</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="sparkles" class="w-4 h-4 text-brandBlue"></i> Indian Skin Safe</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="lock" class="w-4 h-4 text-brandBlue"></i> Private &amp; Secure</span>
           </div>
         </div>
+      </div>
 
-        <!-- Right Interactive Real-Time 3D WebGL Sculpture -->
-        <div class="lg:col-span-6 hero-stagger">
-          <div class="relative rounded-[2.25rem] obsidian-vault p-5 sm:p-7 overflow-hidden">
-            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-gold-light/90 mb-3">
-              <span class="inline-flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                Interactive 3D Cellular Collagen Matrix
-              </span>
-              <span class="font-mono text-[10px] text-ivorySilk/60">Move Cursor / Drag</span>
-            </div>
-
-            <!-- Live Three.js Canvas -->
-            <div id="heroThreeCanvas" class="w-full h-[360px] sm:h-[430px] rounded-2xl overflow-hidden cursor-grab active:cursor-grabbing"></div>
-
-            <!-- Floating Glass Clinic Badge -->
-            <div class="mt-4 rounded-2xl bg-white/10 backdrop-blur-md border border-gold/30 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-ivorySilk">
-              <div>
-                <span class="text-[10px] uppercase tracking-[0.2em] text-gold-light block">Chief Dermatologist &amp; Cosmetologist</span>
-                <strong class="font-display text-xl text-white">Dr. Vaishnavi Gayake</strong>
-              </div>
-              <span class="text-xs text-ivorySilk/80 sm:text-right">
-                Shivaji Nagar, Near Ummang English School, Kannad
-              </span>
-            </div>
+      <!-- Slide 2: Pigmentation & Melasma -->
+      <div class="hero-slide absolute inset-0 opacity-0 z-0 flex items-center" data-slide="1">
+        <img src="images/hero-pigmentation.jpg" onerror="this.src='https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1400&q=80'" alt="Pigmentation and glowing skin treatment" class="absolute inset-0 w-full h-full object-cover object-right" />
+        <div class="absolute inset-0 bg-gradient-to-r from-white via-white/95 to-white/25 lg:to-transparent"></div>
+        <div class="relative z-10 max-w-2xl px-6 sm:px-10 lg:px-12 py-16 space-y-5">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brandBlue-light text-brandBlue text-xs font-bold uppercase tracking-wider">
+            Pigmentation &amp; Glow Care
+          </span>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brandInk leading-[1.1] tracking-tight">
+            Treat your <span class="text-brandBlue">Dark Spots</span> safely.
+          </h1>
+          <p class="text-base sm:text-lg text-brandMuted leading-relaxed max-w-lg">
+            Evidence-based melasma protocols, gentle clinical peels, and pico-toning calibrated specifically for Indian skin tones.
+          </p>
+          <div class="flex items-center gap-2 text-sm font-semibold text-brandInk">
+            <span class="text-amber-500">★</span> <span>Personalized A4 Digital Prescriptions</span>
+          </div>
+          <div class="pt-1">
+            <a href="#booking" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-brandBlue hover:bg-brandBlue-dark text-white text-sm font-bold uppercase tracking-wider shadow-lg transition">
+              Start My Treatment <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </a>
           </div>
         </div>
+      </div>
 
+      <!-- Slide 3: Hair Fall & Trichology -->
+      <div class="hero-slide absolute inset-0 opacity-0 z-0 flex items-center" data-slide="2">
+        <img src="images/hero-hair.jpg" onerror="this.src='https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=80'" alt="Hair fall and PRP treatment" class="absolute inset-0 w-full h-full object-cover object-right" />
+        <div class="absolute inset-0 bg-gradient-to-r from-white via-white/95 to-white/25 lg:to-transparent"></div>
+        <div class="relative z-10 max-w-2xl px-6 sm:px-10 lg:px-12 py-16 space-y-5">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brandBlue-light text-brandBlue text-xs font-bold uppercase tracking-wider">
+            Trichology &amp; PRP Suite
+          </span>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brandInk leading-[1.1] tracking-tight">
+            Restore your <span class="text-brandBlue">Hair Density</span> naturally.
+          </h1>
+          <p class="text-base sm:text-lg text-brandMuted leading-relaxed max-w-lg">
+            Root-cause scalp evaluation, dandruff care, and medical PRP growth-factor therapy designed to stop active hair fall.
+          </p>
+          <div class="flex items-center gap-2 text-sm font-semibold text-brandInk">
+            <span class="text-amber-500">★</span> <span>Mon – Sat &bull; 10:30 AM – 8:30 PM</span>
+          </div>
+          <div class="pt-1">
+            <a href="#booking" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-brandBlue hover:bg-brandBlue-dark text-white text-sm font-bold uppercase tracking-wider shadow-lg transition">
+              Book Scalp Checkup <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slider Dots -->
+      <div class="absolute bottom-6 left-6 sm:left-10 lg:left-12 z-20 flex items-center gap-2">
+        <button type="button" onclick="goHeroSlide(0)" class="hero-dot h-2.5 w-8 rounded-full bg-brandBlue transition-all"></button>
+        <button type="button" onclick="goHeroSlide(1)" class="hero-dot h-2.5 w-2.5 rounded-full bg-slate-300 transition-all"></button>
+        <button type="button" onclick="goHeroSlide(2)" class="hero-dot h-2.5 w-2.5 rounded-full bg-slate-300 transition-all"></button>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 2. INTERACTIVE 3D ROTATABLE ANATOMICAL DIAGNOSTIC MODEL ==================== -->
-  <section id="scene-3d-anatomy" class="py-20 lg:py-28 bg-alabasterCard/60 border-y border-stoneBorder">
+  <!-- ==================== 2. QUICK CONDITION PHOTO CARDS ==================== -->
+  <section id="conditions" class="py-12 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl mb-12">
-        <span class="text-[11px] uppercase tracking-[0.22em] text-gold-bronze font-bold block mb-2">Interactive 3D Clinical Mapping</span>
-        <h2 class="font-display text-4xl sm:text-5xl text-obsidian font-medium leading-tight">
-          Rotate &amp; Inspect Targeted Dermal Protocols
+      <div class="flex overflow-x-auto no-scrollbar gap-4 pb-2 snap-x">
+        <a href="#booking" onclick="preselectProtocol('01 • Medical Acne & Scar Remodeling')" class="snap-start shrink-0 w-48 rounded-2xl border border-slate-200 overflow-hidden bg-white hover:shadow-md hover:border-brandBlue transition group">
+          <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=400&q=80" alt="Acne or Pimples" class="w-full h-32 object-cover group-hover:scale-105 transition" />
+          <div class="p-3.5 flex items-center justify-between text-xs font-bold text-brandInk">
+            <span>Acne or Pimples</span><i data-lucide="chevron-right" class="w-4 h-4 text-brandBlue"></i>
+          </div>
+        </a>
+        <a href="#booking" onclick="preselectProtocol('02 • Melasma & Cellular Brightening')" class="snap-start shrink-0 w-48 rounded-2xl border border-slate-200 overflow-hidden bg-white hover:shadow-md hover:border-brandBlue transition group">
+          <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=400&q=80" alt="Dark Spots" class="w-full h-32 object-cover group-hover:scale-105 transition" />
+          <div class="p-3.5 flex items-center justify-between text-xs font-bold text-brandInk">
+            <span>Dark Spots / Melasma</span><i data-lucide="chevron-right" class="w-4 h-4 text-brandBlue"></i>
+          </div>
+        </a>
+        <a href="#booking" onclick="preselectProtocol('00 • Private Dermatology Consultation')" class="snap-start shrink-0 w-48 rounded-2xl border border-slate-200 overflow-hidden bg-white hover:shadow-md hover:border-brandBlue transition group">
+          <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=400&q=80" alt="Eczema and Dermatitis" class="w-full h-32 object-cover group-hover:scale-105 transition" />
+          <div class="p-3.5 flex items-center justify-between text-xs font-bold text-brandInk">
+            <span>Eczema / Rashes</span><i data-lucide="chevron-right" class="w-4 h-4 text-brandBlue"></i>
+          </div>
+        </a>
+        <a href="#booking" onclick="preselectProtocol('05 • PRP & Exosome Hair Restoration')" class="snap-start shrink-0 w-48 rounded-2xl border border-slate-200 overflow-hidden bg-white hover:shadow-md hover:border-brandBlue transition group">
+          <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=400&q=80" alt="Hair Fall" class="w-full h-32 object-cover group-hover:scale-105 transition" />
+          <div class="p-3.5 flex items-center justify-between text-xs font-bold text-brandInk">
+            <span>Hair Fall / Dandruff</span><i data-lucide="chevron-right" class="w-4 h-4 text-brandBlue"></i>
+          </div>
+        </a>
+        <a href="#booking" onclick="preselectProtocol('03 • Hydra-Infusion Glass Skin Ritual')" class="snap-start shrink-0 w-48 rounded-2xl border border-slate-200 overflow-hidden bg-white hover:shadow-md hover:border-brandBlue transition group">
+          <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=400&q=80" alt="Hydra Glow" class="w-full h-32 object-cover group-hover:scale-105 transition" />
+          <div class="p-3.5 flex items-center justify-between text-xs font-bold text-brandInk">
+            <span>Dull Skin &amp; Glow</span><i data-lucide="chevron-right" class="w-4 h-4 text-brandBlue"></i>
+          </div>
+        </a>
+        <button type="button" onclick="openWhatsAppConcierge()" class="snap-start shrink-0 w-48 rounded-2xl border border-brandBlue/30 bg-brandBlue-light/50 p-5 flex flex-col items-center justify-center text-center gap-2 hover:bg-brandBlue-light transition">
+          <div class="w-11 h-11 rounded-full bg-brandBlue text-white flex items-center justify-center">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+          </div>
+          <span class="text-xs font-bold text-brandInk">Not sure?</span>
+          <span class="text-[11px] font-bold text-brandBlue">Chat on WhatsApp &rarr;</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. WHAT ACTUALLY CHANGES (BLUE SECTION) ==================== -->
+  <section id="results" class="py-16 lg:py-20 bg-brandBlue text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-xl mb-10">
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">What actually changes?</h2>
+        <p class="text-sky-100 mt-2 text-sm sm:text-base">
+          Structured, doctor-monitored progress when root causes are treated instead of temporary salon fixes.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white text-brandInk rounded-2xl p-4 shadow-lg space-y-3">
+          <div class="grid grid-cols-2 gap-1 rounded-xl overflow-hidden h-40">
+            <div class="bg-slate-200 relative flex items-end p-2">
+              <span class="text-[10px] font-bold bg-black/60 text-white px-2 py-0.5 rounded">Week 1</span>
+            </div>
+            <div class="bg-brandBlue-light relative flex items-end p-2">
+              <span class="text-[10px] font-bold bg-brandBlue text-white px-2 py-0.5 rounded">Week 8</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <strong class="font-bold">Acne &amp; Redness</strong>
+            <span class="text-brandBlue font-semibold">8 weeks plan</span>
+          </div>
+        </div>
+
+        <div class="bg-white text-brandInk rounded-2xl p-4 shadow-lg space-y-3">
+          <div class="grid grid-cols-2 gap-1 rounded-xl overflow-hidden h-40">
+            <div class="bg-slate-200 relative flex items-end p-2">
+              <span class="text-[10px] font-bold bg-black/60 text-white px-2 py-0.5 rounded">Before</span>
+            </div>
+            <div class="bg-brandBlue-light relative flex items-end p-2">
+              <span class="text-[10px] font-bold bg-brandBlue text-white px-2 py-0.5 rounded">After</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <strong class="font-bold">Melasma &amp; Spots</strong>
+            <span class="text-brandBlue font-semibold">6 weeks plan</span>
+          </div>
+        </div>
+
+        <div class="bg-white text-brandInk rounded-2xl p-4 shadow-lg space-y-3">
+          <div class="grid grid-cols-2 gap-1 rounded-xl overflow-hidden h-40">
+            <div class="bg-slate-200 relative flex items-end p-2">
+              <span class="text-[10px] font-bold bg-black/60 text-white px-2 py-0.5 rounded">Before</span>
+            </div>
+            <div class="bg-brandBlue-light relative flex items-end p-2">
+              <span class="text-[10px] font-bold bg-brandBlue text-white px-2 py-0.5 rounded">After</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <strong class="font-bold">Scalp &amp; Hair Fall</strong>
+            <span class="text-brandBlue font-semibold">12 weeks plan</span>
+          </div>
+        </div>
+
+        <div class="bg-white text-brandInk rounded-2xl p-4 shadow-lg space-y-3">
+          <div class="grid grid-cols-2 gap-1 rounded-xl overflow-hidden h-40">
+            <div class="bg-slate-200 relative flex items-end p-2">
+              <span class="text-[10px] font-bold bg-black/60 text-white px-2 py-0.5 rounded">Before</span>
+            </div>
+            <div class="bg-brandBlue-light relative flex items-end p-2">
+              <span class="text-[10px] font-bold bg-brandBlue text-white px-2 py-0.5 rounded">After</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <strong class="font-bold">Bridal Radiance</strong>
+            <span class="text-brandBlue font-semibold">4 weeks plan</span>
+          </div>
+        </div>
+      </div>
+      <p class="text-[11px] text-sky-100/80 mt-5">
+        * Replace these placeholder boxes with Dr. Vaishnavi Gayake’s actual clinic Before/After patient photos (with patient consent) for maximum local trust.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== 4. ROOT-CAUSE FACTORS (SOFT BLUE) ==================== -->
+  <section id="factors" class="py-16 lg:py-20 bg-brandBlue-light/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-brandBlue">Why Siya Cosmoderma</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-brandInk mt-2">
+          Your skin is a system. Its care shouldn’t be <span class="text-brandBlue">fragmented.</span>
         </h2>
-        <p class="text-sm sm:text-base text-mutedInk mt-3">
-          Drag the 3D model to inspect in 360&deg; or select a clinical concern below to focus the 3D laser marker and view Dr. Vaishnavi Gayake’s recommended protocol.
+        <p class="text-sm sm:text-base text-brandMuted mt-2">
+          We look beyond surface symptoms to understand the real triggers before prescribing treatment.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <!-- Left 3D Rotatable WebGL Model -->
-        <div class="lg:col-span-7">
-          <div class="rounded-[2.25rem] obsidian-vault p-5 sm:p-6 relative">
-            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-gold-light mb-2">
-              <span id="threeActiveZoneLabel">Zone 01 &bull; Epidermal Clarity</span>
-              <span class="text-ivorySilk/60 text-[10px]">360&deg; Drag Orbit</span>
-            </div>
-            <div id="faceThreeCanvas" class="w-full h-[380px] sm:h-[460px] rounded-2xl overflow-hidden cursor-grab active:cursor-grabbing"></div>
-          </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-2">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-brandBlue">Factor 01</span>
+          <h3 class="text-lg font-bold text-brandInk">Hormonal Patterns</h3>
+          <p class="text-xs text-brandMuted leading-relaxed">Shifts can trigger excess oil, jawline acne, and sudden hair thinning.</p>
         </div>
-
-        <!-- Right Clean Clinical Protocol Inspector -->
-        <div class="lg:col-span-5 space-y-6">
-          <div id="anatomyZonePills" class="flex flex-wrap gap-2"></div>
-
-          <div class="rounded-[2rem] glass-editorial p-7 sm:p-8 space-y-5">
-            <span id="zoneTag" class="inline-block px-3.5 py-1 rounded-full bg-gold-pale border border-gold/40 text-gold-bronze text-[10px] uppercase tracking-[0.2em] font-bold">
-              Zone 01 &bull; Acne &amp; Sebum Architecture
-            </span>
-            <h3 id="zoneTitle" class="font-display text-3xl text-obsidian font-semibold">
-              Medical Acne &amp; Scar Remodeling
-            </h3>
-            <p id="zoneDesc" class="text-sm text-mutedInk leading-relaxed">
-              Targeted comedone extraction, salicylic-mandelic chemical resurfacing, and fractional collagen induction to clear active breakouts and smooth dermal texture.
-            </p>
-            <div class="p-4 rounded-2xl bg-ivorySilk border border-stoneBorder space-y-1">
-              <span class="text-[10px] uppercase tracking-wider text-mutedInk block">Recommended Clinical Protocol</span>
-              <strong id="zoneProtocol" class="text-sm text-obsidian font-bold block">01 &bull; Medical Acne &amp; Scar Remodeling</strong>
-            </div>
-            <button type="button" onclick="bookSelectedZoneProtocol()" class="w-full py-4 px-6 rounded-full bg-obsidian hover:bg-obsidian-light text-gold-light border border-gold/50 text-xs font-bold uppercase tracking-[0.16em] transition">
-              Select This Treatment for Booking &rarr;
-            </button>
-          </div>
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-2">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-brandBlue">Factor 02</span>
+          <h3 class="text-lg font-bold text-brandInk">Barrier &amp; Pores</h3>
+          <p class="text-xs text-brandMuted leading-relaxed">Damaged skin barriers from harsh creams worsen redness and melasma.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-2">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-brandBlue">Factor 03</span>
+          <h3 class="text-lg font-bold text-brandInk">Skincare / Cosmetics</h3>
+          <p class="text-xs text-brandMuted leading-relaxed">We audit your current products so nothing clogs pores or irritates skin.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-2">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-brandBlue">Factor 04</span>
+          <h3 class="text-lg font-bold text-brandInk">Stress, Sleep &amp; Diet</h3>
+          <p class="text-xs text-brandMuted leading-relaxed">Practical lifestyle guidance alongside safe medical prescriptions.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 3. SIGNATURE TREATMENTS (3D TILT CARDS) ==================== -->
-  <section id="scene-protocols" class="py-20 lg:py-28">
+  <!-- ==================== 5. 5-STEP PATIENT JOURNEY ==================== -->
+  <section id="journey" class="py-16 lg:py-20 bg-brandBlue text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-        <div class="max-w-2xl">
-          <span class="text-[11px] uppercase tracking-[0.22em] text-gold-bronze font-bold block mb-2">Curated Clinical Menu</span>
-          <h2 class="font-display text-4xl sm:text-5xl text-obsidian font-medium">Signature Dermatology &amp; Aesthetic Suites</h2>
-        </div>
-        <p class="text-xs sm:text-sm text-mutedInk max-w-sm">
-          Every protocol begins with a clinical dermoscopy evaluation by Dr. Vaishnavi Gayake to ensure safe, Indian-skin-calibrated parameters.
-        </p>
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-sky-200">Your Journey to Healthier Skin</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Simple, transparent clinic care</h2>
       </div>
 
-      <div id="protocolsGrid3D" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 perspective-stage"></div>
-    </div>
-  </section>
-
-  <!-- ==================== 4. DOCTOR PROFILE & CLINIC STANDARDS ==================== -->
-  <section id="scene-doctor" class="py-20 lg:py-28 bg-obsidian text-ivorySilk">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-5">
-          <div class="rounded-[2.25rem] bg-white/5 border border-gold/40 p-8 sm:p-10 space-y-6">
-            <div class="w-20 h-20 rounded-3xl bg-gold/15 border border-gold/50 flex items-center justify-center font-display text-3xl font-bold text-gold-light">
-              VG
-            </div>
-            <div>
-              <span class="text-[11px] uppercase tracking-[0.22em] text-gold-light font-semibold block">Founder &amp; Chief Consultant</span>
-              <h3 class="font-display text-4xl text-white font-medium mt-1">Dr. Vaishnavi Gayake</h3>
-              <p class="text-xs uppercase tracking-[0.16em] text-ivorySilk/70 mt-1">Dermatology &bull; Trichology &bull; Aesthetic Medicine</p>
-            </div>
-            <p class="text-sm text-ivorySilk/80 leading-relaxed">
-              Dedicated to ethical, transparent skin and hair care in Kannad. Instead of one-size-fits-all salon packages, every patient receives a structured medical diagnosis, customized topical regimen, and digitally archived prescription.
-            </p>
-            <div class="pt-4 border-t border-gold/25 flex items-center justify-between text-xs">
-              <span class="text-gold-light font-semibold">Kannad, Dist. Chhatrapati Sambhajinagar</span>
-              <span class="font-mono text-ivorySilk/80">+91 83900 20346</span>
-            </div>
-          </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="bg-white text-brandInk rounded-2xl p-5 space-y-2 shadow-md">
+          <span class="w-8 h-8 rounded-full bg-brandBlue text-white text-xs font-bold flex items-center justify-center">01</span>
+          <h3 class="font-extrabold text-sm uppercase">Understand</h3>
+          <p class="text-xs text-brandMuted">Share your concern and book a slot online in 20 seconds.</p>
+          <span class="inline-block text-[10px] font-bold bg-brandBlue-light text-brandBlue px-2 py-0.5 rounded">INSTANT PASS</span>
         </div>
-
-        <div id="scene-journey" class="lg:col-span-7 space-y-6">
-          <span class="text-[11px] uppercase tracking-[0.22em] text-gold-light font-bold block">The Clinical Standard</span>
-          <h2 class="font-display text-4xl sm:text-5xl text-white font-medium leading-tight">
-            Four Pillars of Precision Care
-          </h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
-            <div class="rounded-2xl bg-white/5 border border-gold/25 p-6 space-y-2">
-              <span class="font-mono text-xs text-gold-light font-bold">01 / DIAGNOSIS FIRST</span>
-              <h4 class="font-display text-2xl text-white">Root-Cause Evaluation</h4>
-              <p class="text-xs text-ivorySilk/75 leading-relaxed">Detailed clinical examination of skin barrier, hormonal triggers, and scalp follicular health before starting procedures.</p>
-            </div>
-            <div class="rounded-2xl bg-white/5 border border-gold/25 p-6 space-y-2">
-              <span class="font-mono text-xs text-gold-light font-bold">02 / SAFETY CALIBRATED</span>
-              <h4 class="font-display text-2xl text-white">Indian Skin Type Protocols</h4>
-              <p class="text-xs text-ivorySilk/75 leading-relaxed">Fluence and peel concentrations tailored specifically for Fitzpatrick IV–V skin to prevent post-inflammatory pigmentation.</p>
-            </div>
-            <div class="rounded-2xl bg-white/5 border border-gold/25 p-6 space-y-2">
-              <span class="font-mono text-xs text-gold-light font-bold">03 / HYGIENE &amp; PRIVACY</span>
-              <h4 class="font-display text-2xl text-white">Sterile Private Suites</h4>
-              <p class="text-xs text-ivorySilk/75 leading-relaxed">Hospital-grade sterilization, single-use consumables, and comfortable private consultation rooms in Shivaji Nagar.</p>
-            </div>
-            <div class="rounded-2xl bg-white/5 border border-gold/25 p-6 space-y-2">
-              <span class="font-mono text-xs text-gold-light font-bold">04 / CONTINUITY</span>
-              <h4 class="font-display text-2xl text-white">Digital Rx &amp; Follow-Ups</h4>
-              <p class="text-xs text-ivorySilk/75 leading-relaxed">Every visit, diagnosis, and medication plan is securely archived so your follow-up adjustments are seamless.</p>
-            </div>
-          </div>
+        <div class="bg-white text-brandInk rounded-2xl p-5 space-y-2 shadow-md">
+          <span class="w-8 h-8 rounded-full bg-brandBlue text-white text-xs font-bold flex items-center justify-center">02</span>
+          <h3 class="font-extrabold text-sm uppercase">Review</h3>
+          <p class="text-xs text-brandMuted">In-clinic examination by Dr. Vaishnavi Gayake.</p>
+          <span class="inline-block text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded">₹800 OPD</span>
+        </div>
+        <div class="bg-white text-brandInk rounded-2xl p-5 space-y-2 shadow-md">
+          <span class="w-8 h-8 rounded-full bg-brandBlue text-white text-xs font-bold flex items-center justify-center">03</span>
+          <h3 class="font-extrabold text-sm uppercase">Treat</h3>
+          <p class="text-xs text-brandMuted">Custom A4 digital prescription &amp; safe procedures.</p>
+          <span class="inline-block text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded">CUSTOM PLAN</span>
+        </div>
+        <div class="bg-white text-brandInk rounded-2xl p-5 space-y-2 shadow-md">
+          <span class="w-8 h-8 rounded-full bg-brandBlue text-white text-xs font-bold flex items-center justify-center">04</span>
+          <h3 class="font-extrabold text-sm uppercase">Manage</h3>
+          <p class="text-xs text-brandMuted">Root-cause tracking &amp; digital visit history.</p>
+        </div>
+        <div class="bg-white text-brandInk rounded-2xl p-5 space-y-2 shadow-md">
+          <span class="w-8 h-8 rounded-full bg-brandBlue text-white text-xs font-bold flex items-center justify-center">05</span>
+          <h3 class="font-extrabold text-sm uppercase">Restore</h3>
+          <p class="text-xs text-brandMuted">Long-term skin &amp; hair maintenance routine.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 5. STREAMLINED APPOINTMENT BOOKING ==================== -->
-<!-- ==================== 5. SINGLE-SCREEN FAST APPOINTMENT BOOKING ==================== -->
-  <section id="scene-booking" class="py-20 lg:py-28 pb-28 md:pb-20">
+  <!-- ==================== 6. SINGLE-SCREEN BOOKING FORM ==================== -->
+  <section id="booking" class="py-16 lg:py-24 bg-brandCream pb-28 md:pb-20">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-xl mx-auto mb-10">
-        <span class="text-[11px] uppercase tracking-[0.22em] text-gold-bronze font-bold block mb-2">Priority Suite Reservation</span>
-        <h2 class="font-display text-4xl sm:text-5xl text-obsidian font-medium">Book Your Consultation</h2>
-        <p class="text-sm text-mutedInk mt-2">Choose your treatment, pick a slot, and get your clinic pass instantly—no multi-step forms.</p>
+        <span class="text-xs font-bold uppercase tracking-widest text-brandBlue">Siya Cosmoderma Hub Clinic &bull; Kannad</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-brandInk mt-2">Book Your Consultation</h2>
+        <p class="text-sm text-brandMuted mt-2">Select your concern, date, and preferred time window for an instant clinic pass.</p>
       </div>
 
-      <div class="rounded-[2.25rem] glass-editorial p-6 sm:p-10">
-        <!-- Single-Screen Booking Form -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-10">
         <form id="singleScreenBookingForm" onsubmit="submitSingleScreenBooking(event)" class="space-y-5">
           <div>
-            <label for="wizProtocolSelect" class="block text-[11px] uppercase tracking-wider font-semibold text-obsidian mb-2">Treatment / Consultation *</label>
-            <select id="wizProtocolSelect" onchange="selectedWizardProtocol = this.value; updateBookingFeePreview();" class="w-full px-4 py-3.5 rounded-xl bg-white border border-stoneBorder text-sm font-medium text-obsidian focus:outline-none focus:border-gold"></select>
+            <label for="wizProtocolSelect" class="block text-xs font-bold uppercase tracking-wider text-brandInk mb-2">Treatment / Consultation *</label>
+            <select id="wizProtocolSelect" onchange="selectedWizardProtocol = this.value; updateBookingFeePreview();" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-brandInk focus:outline-none focus:border-brandBlue"></select>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="wizDate" class="block text-[11px] uppercase tracking-wider font-semibold text-obsidian mb-2">Preferred Date *</label>
-              <input type="date" id="wizDate" required class="w-full px-4 py-3.5 rounded-xl bg-white border border-stoneBorder text-sm focus:outline-none focus:border-gold" />
+              <label for="wizDate" class="block text-xs font-bold uppercase tracking-wider text-brandInk mb-2">Preferred Date *</label>
+              <input type="date" id="wizDate" required class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-brandBlue" />
             </div>
             <div>
-              <label for="wizSlot" class="block text-[11px] uppercase tracking-wider font-semibold text-obsidian mb-2">Suite Time Window *</label>
-              <select id="wizSlot" class="w-full px-4 py-3.5 rounded-xl bg-white border border-stoneBorder text-sm focus:outline-none focus:border-gold">
+              <label for="wizSlot" class="block text-xs font-bold uppercase tracking-wider text-brandInk mb-2">Time Window *</label>
+              <select id="wizSlot" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-brandBlue">
                 <option value="Morning Suite (10:30 AM – 1:30 PM)">Morning (10:30 AM – 1:30 PM)</option>
                 <option value="Afternoon Suite (2:00 PM – 5:00 PM)">Afternoon (2:00 PM – 5:00 PM)</option>
                 <option value="Evening Suite (5:30 PM – 8:30 PM)">Evening (5:30 PM – 8:30 PM)</option>
@@ -330,51 +424,47 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="wizName" class="block text-[11px] uppercase tracking-wider font-semibold text-obsidian mb-2">Full Name *</label>
-              <input type="text" id="wizName" required placeholder="e.g., Ananya Kulkarni" class="w-full px-4 py-3.5 rounded-xl bg-white border border-stoneBorder text-sm focus:outline-none focus:border-gold" />
+              <label for="wizName" class="block text-xs font-bold uppercase tracking-wider text-brandInk mb-2">Full Name *</label>
+              <input type="text" id="wizName" required placeholder="e.g., Ananya Kulkarni" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-brandBlue" />
             </div>
             <div>
-              <label for="wizPhone" class="block text-[11px] uppercase tracking-wider font-semibold text-obsidian mb-2">Mobile / WhatsApp Number *</label>
-              <input type="tel" id="wizPhone" required placeholder="10-digit mobile number" class="w-full px-4 py-3.5 rounded-xl bg-white border border-stoneBorder text-sm focus:outline-none focus:border-gold" />
+              <label for="wizPhone" class="block text-xs font-bold uppercase tracking-wider text-brandInk mb-2">Mobile / WhatsApp Number *</label>
+              <input type="tel" id="wizPhone" required placeholder="10-digit mobile number" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-brandBlue" />
             </div>
           </div>
 
           <div>
-            <label for="wizNotes" class="block text-[11px] uppercase tracking-wider font-semibold text-obsidian mb-2">Skin / Hair Concern (Optional)</label>
-            <input type="text" id="wizNotes" placeholder="Briefly describe your concern..." class="w-full px-4 py-3.5 rounded-xl bg-white border border-stoneBorder text-sm focus:outline-none focus:border-gold" />
+            <label for="wizNotes" class="block text-xs font-bold uppercase tracking-wider text-brandInk mb-2">Skin / Hair Concern (Optional)</label>
+            <input type="text" id="wizNotes" placeholder="Briefly describe your concern..." class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-brandBlue" />
           </div>
 
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-stoneBorder">
-            <div class="text-xs text-mutedInk">
-              Estimated Consultation Fee:
-              <strong id="bookingFeePreview" class="text-obsidian font-display text-xl ml-1">₹800</strong>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-slate-200">
+            <div class="text-xs text-brandMuted">
+              Estimated Fee: <strong id="bookingFeePreview" class="text-brandInk text-xl font-extrabold ml-1">₹800</strong>
             </div>
-            <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-full bg-obsidian hover:bg-obsidian-light text-gold-light border border-gold/60 text-xs font-bold uppercase tracking-[0.16em] shadow-lg transition">
+            <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-full bg-brandBlue hover:bg-brandBlue-dark text-white text-sm font-bold uppercase tracking-wider shadow-lg transition">
               Confirm &amp; Generate Pass &rarr;
             </button>
           </div>
         </form>
 
-        <!-- Instant Confirmation Pass -->
+        <!-- Confirmation Pass -->
         <div id="bookingPassConfirmation" class="hidden space-y-6">
-          <div class="rounded-3xl bg-obsidian text-ivorySilk p-6 sm:p-8 border border-gold/50 space-y-5">
-            <div class="flex items-center justify-between border-b border-gold/25 pb-4">
+          <div class="rounded-2xl bg-brandInk text-white p-6 sm:p-8 space-y-4">
+            <div class="flex items-center justify-between border-b border-white/15 pb-4">
               <div>
-                <span class="text-[10px] uppercase tracking-[0.2em] text-gold-light block">Confirmed Appointment Pass</span>
-                <h3 id="wizPassId" class="font-mono text-2xl font-bold text-white mt-0.5">#SCH-0000</h3>
+                <span class="text-[10px] uppercase tracking-widest text-sky-300 block">Confirmed Appointment Pass</span>
+                <h3 id="wizPassId" class="font-mono text-2xl font-bold mt-0.5">#SCH-0000</h3>
               </div>
-              <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-semibold">
-                Reserved
-              </span>
+              <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">Reserved</span>
             </div>
             <div id="wizPassSummary" class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs"></div>
           </div>
-
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <button type="button" onclick="resetSingleScreenBooking()" class="px-6 py-3 rounded-full border border-stoneBorder text-xs font-semibold">
+            <button type="button" onclick="resetSingleScreenBooking()" class="px-6 py-3 rounded-full border border-slate-300 text-xs font-bold text-brandInk">
               Book Another Visit
             </button>
-            <button type="button" onclick="confirmPassViaWhatsApp()" class="px-7 py-3.5 rounded-full bg-obsidian text-gold-light border border-gold/50 text-xs font-bold uppercase tracking-[0.15em]">
+            <button type="button" onclick="confirmPassViaWhatsApp()" class="px-7 py-3.5 rounded-full bg-brandBlue text-white text-xs font-bold uppercase tracking-wider">
               Send Pass on WhatsApp &rarr;
             </button>
           </div>
@@ -383,33 +473,65 @@
     </div>
   </section>
 
-  <!-- ==================== FOOTER (INCLUDES DOCTOR PORTAL LINK) ==================== -->
-  <footer class="bg-obsidian-deep text-ivorySilk/80 border-t border-gold/30 py-14">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-      <div class="space-y-2">
-        <span class="font-display text-2xl text-white font-semibold tracking-wide block">Siya Cosmoderma Hub Clinic</span>
-        <p class="text-xs text-ivorySilk/70">Dr. Vaishnavi Gayake &bull; Shivaji Nagar, Near Ummang English School, Kannad, Dist. Chhatrapati Sambhajinagar</p>
-        <p class="text-xs text-gold-light font-mono">Appointments &amp; WhatsApp: +91 83900 20346</p>
+  <!-- Footer -->
+  <footer class="bg-brandInk text-white/80 py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-1.5">
+        <strong class="text-white text-lg font-extrabold block">Siya Cosmoderma Hub Clinic</strong>
+        <p class="text-xs text-white/70">Dr. Vaishnavi Gayake &bull; Shivaji Nagar, Near Ummang English School, Kannad, Maharashtra</p>
+        <p class="text-xs text-sky-300 font-semibold">Phone / WhatsApp: +91 83900 20346</p>
       </div>
-
-      <div class="flex flex-wrap items-center gap-4 text-xs">
-        <a href="#scene-booking" class="px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition">Book Appointment</a>
-        <a href="admin.html" class="px-4 py-2 rounded-full bg-gold/15 hover:bg-gold/25 text-gold-light border border-gold/40 font-semibold transition">
-          Doctor / Clinic Portal
-        </a>
+      <div class="flex items-center gap-3 text-xs">
+        <a href="#booking" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold transition">Book Visit</a>
+        <a href="admin.html" class="px-4 py-2 rounded-full bg-brandBlue hover:bg-brandBlue-dark text-white font-bold transition">Doctor Portal</a>
       </div>
     </div>
   </footer>
-<!-- Sticky Mobile Quick-Action Bar (Phones Only) -->
-  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-obsidian-deep/95 backdrop-blur-lg border-t border-gold/30 px-4 py-3 flex items-center gap-3 shadow-2xl">
-    <button type="button" onclick="openWhatsAppConcierge()" class="flex-1 py-3 px-4 rounded-full bg-white/10 text-ivorySilk border border-white/15 text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2">
-      <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
-      WhatsApp
+
+  <!-- Sticky Mobile Action Bar -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-lg border-t border-slate-200 px-4 py-3 flex items-center gap-3 shadow-2xl">
+    <button type="button" onclick="openWhatsAppConcierge()" class="flex-1 py-3 px-4 rounded-full bg-slate-100 text-brandInk text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2">
+      <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i> WhatsApp
     </button>
-    <a href="#scene-booking" class="flex-1 py-3 px-4 rounded-full bg-gold text-obsidian text-xs font-bold uppercase tracking-wider text-center shadow-md">
+    <a href="#booking" class="flex-1 py-3 px-4 rounded-full bg-brandBlue text-white text-xs font-bold uppercase tracking-wider text-center shadow-md">
       Book Visit
     </a>
   </div>
+
   <script src="app.js"></script>
+  <script>
+    // Auto-rotating Hero Background Slider (changes every 4.5 seconds)
+    let currentHeroSlide = 0;
+    const heroSlides = document.querySelectorAll('.hero-slide');
+    const heroDots = document.querySelectorAll('.hero-dot');
+
+    function goHeroSlide(index) {
+      currentHeroSlide = index;
+      heroSlides.forEach((s, i) => {
+        s.classList.toggle('opacity-100', i === index);
+        s.classList.toggle('z-10', i === index);
+        s.classList.toggle('opacity-0', i !== index);
+        s.classList.toggle('z-0', i !== index);
+      });
+      heroDots.forEach((d, i) => {
+        d.className = i === index
+          ? 'hero-dot h-2.5 w-8 rounded-full bg-brandBlue transition-all'
+          : 'hero-dot h-2.5 w-2.5 rounded-full bg-slate-300 transition-all';
+      });
+    }
+
+    function preselectProtocol(name) {
+      const sel = document.getElementById('wizProtocolSelect');
+      if (sel) {
+        sel.value = name;
+        if (typeof selectedWizardProtocol !== 'undefined') selectedWizardProtocol = name;
+        if (typeof updateBookingFeePreview === 'function') updateBookingFeePreview();
+      }
+    }
+
+    setInterval(() => {
+      goHeroSlide((currentHeroSlide + 1) % heroSlides.length);
+    }, 4500);
+  </script>
 </body>
 </html>
