@@ -220,7 +220,20 @@
     .med-opt strong { display: block; color: var(--ink); }
     .med-opt small { color: var(--muted); font-size: 0.74rem; }
 
-
+.grid-split > .card {
+      min-width: 0;
+    }
+    .grid-split .form-grid > div,
+    .grid-split .form-grid input,
+    .grid-split .form-grid select,
+    .grid-split .form-grid textarea {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .rx-preview-col {
+      position: sticky;
+      top: 16px;
+    } 
   </style>
 </head>
 <body>
@@ -348,8 +361,8 @@
           </div>
         </div>
 
-        <!-- Live A4 Sheet with real <img> template -->
-        <div class="card">
+       <!-- Live A4 Sheet with real <img> template -->
+        <div class="card rx-preview-col">
           <div class="rx-viewport">
             <div class="rx-sheet" id="rxSheet">
               <img class="rx-bg-img" src="images/rx-pad-marathi.jpg" alt="Prescription Pad Template" />
