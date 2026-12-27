@@ -20,7 +20,7 @@
       --teal-tint: #dff4f7;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -49,8 +49,6 @@
     .nav-links a { text-decoration: none; color: var(--ink); font-size: 0.92rem; font-weight: 600; }
     .nav-links a:hover { color: var(--blue); }
 
-    /* Language bar */
-    .lang-bar { padding: 14px 0 6px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .lang-pill {
       padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
       border: 1px solid var(--border); background: #fff; color: var(--muted); cursor: pointer;
@@ -58,7 +56,40 @@
     .lang-pill.active { background: var(--blue); color: #fff; border-color: var(--blue); }
 
     /* 1. Hero */
-    .hero { padding: 18px 0 36px; background: linear-gradient(180deg, #ffffff 0%, #f4f8ff 100%); }
+    section.hero {
+      position: relative;
+      min-height: 540px;
+      display: flex;
+      align-items: center;
+      padding: 48px 0 40px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    section.hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: var(--hero-bg, url("images/hero-dermatitis.jpg"));
+      background-size: cover;
+      background-position: right center;
+      background-repeat: no-repeat;
+      z-index: 0;
+    }
+    section.hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        #ffffff 0%,
+        rgba(255, 255, 255, 0.96) 34%,
+        rgba(255, 255, 255, 0.72) 52%,
+        rgba(255, 255, 255, 0.08) 76%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      z-index: 1;
+    }
+    section.hero > .container { position: relative; z-index: 2; width: 100%; }
     .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: center; }
     .hero h1 { font-size: clamp(2.4rem, 4.5vw, 3.6rem); line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 14px; }
     .hero h1 .accent { color: var(--blue); display: block; }
@@ -75,13 +106,21 @@
       background: #fff; border: 1px solid var(--border); border-radius: 12px;
       padding: 10px 12px; text-align: center; font-size: 0.72rem; font-weight: 700; color: var(--muted);
     }
-    .hero-media { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08); }
-    .hero-media img { width: 100%; height: 420px; object-fit: cover; display: block; }
-    .zoom-lens {
-      position: absolute; right: 20px; bottom: 20px; width: 124px; height: 124px; border-radius: 50%;
-      border: 3px solid #fff; box-shadow: 0 12px 28px rgba(0,0,0,0.22); overflow: hidden; background: #fff;
+    section.hero .hero-media {
+      position: relative;
+      min-height: 360px;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      overflow: visible;
     }
-    .zoom-lens img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.7); }
+    section.hero .hero-media > img,
+    section.hero #heroMainImg { display: none; }
+    section.hero .zoom-lens {
+      position: absolute; right: 8%; bottom: 10px; width: 136px; height: 136px; border-radius: 50%;
+      border: 4px solid #fff; box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22); overflow: hidden; background: #fff;
+    }
+    section.hero .zoom-lens img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.65); display: block; }
     .hero-dots { display: flex; gap: 6px; margin-top: 12px; }
     .hero-dot { width: 24px; height: 5px; border-radius: 999px; background: #cbd5e1; border: none; cursor: pointer; }
     .hero-dot.active { background: var(--blue); width: 38px; }
@@ -157,47 +196,20 @@
     .step-card p { font-size: 0.82rem; color: var(--muted); }
 
     /* 6. Doctor Profile + Guides Slider */
-   .doctor-section { padding: 60px 0; }
+    .doctor-section { padding: 60px 0; }
     .doctor-box {
-      display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 32px;
-      align-items: center;
+      display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: center;
       background: linear-gradient(135deg, #f3f8ff 0%, #eaf2ff 100%);
-      border: 1px solid #cfe2ff;
-      border-radius: 22px;
-      padding: 30px 34px;
-      margin-bottom: 34px;
+      border: 1px solid #cfe2ff; border-radius: 22px; padding: 30px 34px; margin-bottom: 34px;
       box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
     }
     .doctor-box img {
-      width: 220px;
-      height: 255px;
-      border-radius: 18px;
-      object-fit: cover;
-      object-position: 50% 18%;
-      border: 4px solid #fff;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12);
-      display: block;
+      width: 220px; height: 255px; border-radius: 18px; object-fit: cover; object-position: 50% 18%;
+      border: 4px solid #fff; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12); display: block;
     }
-    .doctor-box h2 {
-      font-size: 1.85rem;
-      font-weight: 800;
-      color: #0f172a;
-      line-height: 1.15;
-    }
-    .doctor-role {
-      color: var(--blue);
-      font-weight: 700;
-      font-size: 0.95rem;
-      margin: 6px 0 12px;
-    }
-    .doctor-box p {
-      max-width: 62ch;
-      line-height: 1.6;
-      color: #334155;
-      margin-bottom: 18px;
-    }
+    .doctor-box h2 { font-size: 1.85rem; font-weight: 800; color: #0f172a; line-height: 1.15; }
+    .doctor-role { color: var(--blue); font-weight: 700; font-size: 0.95rem; margin: 6px 0 12px; }
+    .doctor-box p { max-width: 62ch; line-height: 1.6; color: #334155; margin-bottom: 18px; }
     .guides-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
     .guides-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc(33.333% - 12px); gap: 18px; overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; }
     .guides-track::-webkit-scrollbar { display: none; }
@@ -219,25 +231,6 @@
     .pass-box { display: none; margin-top: 18px; background: var(--blue); color: #fff; border-radius: 14px; padding: 20px; }
     .pass-box.show { display: block; }
 
-    @media (max-width: 980px) {
-      .doctor-box {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        text-align: center;
-        padding: 24px 20px;
-        gap: 20px;
-      }
-      .doctor-box img {
-        width: 190px;
-        height: 220px;
-      }
-      .guides-track {
-        grid-auto-columns: 85%;
-      }
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-    }
     /* 7. Footer */
     footer { background: #0f172a; color: #cbd5e1; padding: 44px 0 24px; font-size: 0.88rem; }
     .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px; margin-bottom: 28px; }
@@ -259,88 +252,24 @@
     .modal-close { background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; }
 
     @media (max-width: 980px) {
-      .hero-grid, .doctor-box, .footer-grid { grid-template-columns: 1fr; }
+      section.hero { min-height: auto; padding: 36px 0; }
+      section.hero::after {
+        background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.88) 65%, rgba(255,255,255,0.55) 100%);
+      }
+      section.hero .hero-media { min-height: 180px; }
+      section.hero .zoom-lens { right: 16px; bottom: 0; width: 112px; height: 112px; }
+      .hero-grid, .footer-grid { grid-template-columns: 1fr; }
       .conditions-row { grid-template-columns: repeat(2, 1fr); }
       .factors-grid, .steps-grid { grid-template-columns: repeat(2, 1fr); }
-      .ba-track { grid-auto-columns: calc(65% - 10px); }
+      .ba-track { grid-auto-columns: 85%; }
       .guides-track { grid-auto-columns: 85%; }
+      .doctor-box { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 24px 20px; gap: 20px; }
+      .doctor-box img { width: 190px; height: 220px; }
+      .form-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
-      .form-grid { grid-template-columns: 1fr; }
       .factors-grid, .steps-grid { grid-template-columns: 1fr; }
     }
-
-
-    section.hero {
-  position: relative;
-  min-height: 540px;
-  display: flex;
-  align-items: center;
-  padding: 48px 0 40px;
-  background: #ffffff !important;
-  overflow: hidden;
-}
-
-section.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: var(--hero-bg, url("images/hero-fungal.jpg"));
-  background-size: cover;
-  background-position: right center;
-  background-repeat: no-repeat;
-  z-index: 0;
-}
-
-section.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    #ffffff 0%,
-    rgba(255, 255, 255, 0.96) 34%,
-    rgba(255, 255, 255, 0.72) 52%,
-    rgba(255, 255, 255, 0.08) 76%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  z-index: 1;
-}
-
-section.hero > .container {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-}
-
-section.hero .hero-media {
-  position: relative;
-  min-height: 360px;
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  overflow: visible !important;
-}
-
-section.hero .hero-media > img,
-section.hero #heroMainImg {
-  display: none !important;
-}
-
-section.hero .zoom-lens {
-  position: absolute;
-  right: 8%;
-  bottom: 10px;
-  width: 136px;
-  height: 136px;
-  border-radius: 50%;
-  border: 4px solid #ffffff;
-  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
-  overflow: hidden;
-  background: #ffffff;
-}
-
-
   </style>
 </head>
 <body>
@@ -361,7 +290,6 @@ section.hero .zoom-lens {
   <!-- 1. Hero Section -->
   <section class="hero" id="top">
     <div class="container">
-
       <div class="hero-grid">
         <div>
           <h1 id="heroTitle">Treat your <span class="accent" id="heroCondition">Dermatitis</span> at its root.</h1>
@@ -384,9 +312,9 @@ section.hero .zoom-lens {
         </div>
 
         <div class="hero-media">
-          <img id="heroMainImg" src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=80" alt="Dermatology consultation" />
+          <img id="heroMainImg" src="images/hero-dermatitis.jpg" alt="Dermatology consultation" />
           <div class="zoom-lens">
-            <img id="heroZoomImg" src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80" alt="Close-up skin analysis" />
+            <img id="heroZoomImg" src="images/hero-dermatitis.jpg" alt="Close-up skin analysis" />
           </div>
         </div>
       </div>
@@ -396,7 +324,7 @@ section.hero .zoom-lens {
   <!-- 2. Condition Strip -->
   <section class="conditions-strip" id="conditions">
     <div class="container">
-  <div class="conditions-row">
+      <div class="conditions-row">
         <button class="cond-card" onclick="openCondition('acne')">
           <img src="images/ACNE.JPG" alt="Acne or Pimples" />
           <div class="cond-card-foot"><span>Acne or Pimples</span><span>&rsaquo;</span></div>
@@ -422,58 +350,58 @@ section.hero .zoom-lens {
           <span>Consult Dr. Vaishnavi &rsaquo;</span>
         </div>
       </div>
-      </div>
     </div>
   </section>
 
   <!-- 3. Blue Before/After Results Carousel -->
-<section class="blue-results" id="results">
-  <div class="container">
-    <h2>What actually changes?</h2>
-    <p class="sub">See how patients have transformed their skin health with Siya Cosmoderma Hub.</p>
-    <div class="carousel-shell">
-      <button class="arrow-btn arrow-prev" onclick="slideResults(-1)" aria-label="Previous">&lsaquo;</button>
-      <div class="ba-track" id="baTrack">
-        <div class="ba-card">
-          <div class="ba-pair">
-            <img src="images/before-after-acne.jpg" alt="Patient #104, 29 - Moderate Acne Before and After" />
-            <span class="ba-weeks">8 weeks results</span>
+  <section class="blue-results" id="results">
+    <div class="container">
+      <h2>What actually changes?</h2>
+      <p class="sub">See how patients have transformed their skin health with Siya Cosmoderma Hub.</p>
+      <div class="carousel-shell">
+        <button class="arrow-btn arrow-prev" onclick="slideResults(-1)" aria-label="Previous">&lsaquo;</button>
+        <div class="ba-track" id="baTrack">
+          <div class="ba-card">
+            <div class="ba-pair">
+              <img src="images/before-after-acne.jpg" alt="Patient #104, 29 - Moderate Acne Before and After" />
+              <span class="ba-weeks">8 weeks results</span>
+            </div>
+            <div class="ba-meta"><strong>Patient #104, 29</strong><span>Moderate Acne</span></div>
           </div>
-          <div class="ba-meta"><strong>Patient #104, 29</strong><span>Moderate Acne</span></div>
-        </div>
-        <div class="ba-card">
-          <div class="ba-pair">
-            <img src="images/before-after-darkspots.jpg" alt="Patient #118, 25 - Acne and Dark Spots Before and After" />
-            <span class="ba-weeks">10 weeks results</span>
+          <div class="ba-card">
+            <div class="ba-pair">
+              <img src="images/before-after-darkspots.jpg" alt="Patient #118, 25 - Acne and Dark Spots Before and After" />
+              <span class="ba-weeks">10 weeks results</span>
+            </div>
+            <div class="ba-meta"><strong>Patient #118, 25</strong><span>Acne &amp; Dark Spots</span></div>
           </div>
-          <div class="ba-meta"><strong>Patient #118, 25</strong><span>Acne &amp; Dark Spots</span></div>
-        </div>
-        <div class="ba-card">
-          <div class="ba-pair">
-            <img src="images/before-after-melasma.jpg" alt="Patient #129, 34 - Melasma Care Before and After" />
-            <span class="ba-weeks">12 weeks results</span>
+          <div class="ba-card">
+            <div class="ba-pair">
+              <img src="images/before-after-melasma.jpg" alt="Patient #129, 34 - Melasma Care Before and After" />
+              <span class="ba-weeks">12 weeks results</span>
+            </div>
+            <div class="ba-meta"><strong>Patient #129, 34</strong><span>Melasma Care</span></div>
           </div>
-          <div class="ba-meta"><strong>Patient #129, 34</strong><span>Melasma Care</span></div>
-        </div>
-        <div class="ba-card">
-          <div class="ba-pair">
-            <img src="images/before-after-barrier.jpg" alt="Patient #142, 22 - Barrier Repair Before and After" />
-            <span class="ba-weeks">6 weeks results</span>
+          <div class="ba-card">
+            <div class="ba-pair">
+              <img src="images/before-after-barrier.jpg" alt="Patient #142, 22 - Barrier Repair Before and After" />
+              <span class="ba-weeks">6 weeks results</span>
+            </div>
+            <div class="ba-meta"><strong>Patient #142, 22</strong><span>Barrier Repair</span></div>
           </div>
-          <div class="ba-meta"><strong>Patient #142, 22</strong><span>Barrier Repair</span></div>
-        </div>
-        <div class="ba-card">
-          <div class="ba-pair">
-            <img src="images/before-after-fungal.jpg" alt="Patient #155, 27 - Fungal Clearance Before and After" />
-            <span class="ba-weeks">8 weeks results</span>
+          <div class="ba-card">
+            <div class="ba-pair">
+              <img src="images/before-after-fungal.jpg" alt="Patient #155, 27 - Fungal Clearance Before and After" />
+              <span class="ba-weeks">8 weeks results</span>
+            </div>
+            <div class="ba-meta"><strong>Patient #155, 27</strong><span>Fungal Clearance</span></div>
           </div>
-          <div class="ba-meta"><strong>Patient #155, 27</strong><span>Fungal Clearance</span></div>
         </div>
+        <button class="arrow-btn arrow-next" onclick="slideResults(1)" aria-label="Next">&rsaquo;</button>
       </div>
-      <button class="arrow-btn arrow-next" onclick="slideResults(1)" aria-label="Next">&rsaquo;</button>
     </div>
-  </div>
-</section>
+  </section>
+
   <!-- 4. Holistic Root-Cause Section -->
   <section class="holistic" id="holistic">
     <div class="container">
@@ -510,7 +438,7 @@ section.hero .zoom-lens {
     </div>
   </section>
 
-<!-- 6. Doctor Profile + Guides Slider -->
+  <!-- 6. Doctor Profile + Guides Slider -->
   <section class="doctor-section" id="doctor">
     <div class="container">
       <div class="doctor-box">
@@ -520,7 +448,7 @@ section.hero .zoom-lens {
         <div>
           <h2>Dr. Vaishnavi Gayake</h2>
           <div class="doctor-role">MD Dermatology &bull; Founder, Siya Cosmoderma Hub (Kannad)</div>
-          <p style="color: var(--muted); margin-bottom: 14px;">Focused on evidence-based medical dermatology, pigment management, acne scar remodeling, and safe barrier restoration tailored to Indian skin.</p>
+          <p>Focused on evidence-based medical dermatology, pigment management, acne scar remodeling, and safe barrier restoration tailored to Indian skin.</p>
           <div style="display: flex; flex-wrap: wrap; gap: 10px;">
             <a href="https://wa.me/918390020346" target="_blank" rel="noopener noreferrer" class="btn-blue" style="padding: 9px 18px; font-size: 0.85rem;">Chat on WhatsApp</a>
             <a href="tel:+918390020346" class="lang-pill" style="text-decoration: none; padding: 9px 16px; font-size: 0.85rem; color: var(--ink);">Call Clinic</a>
@@ -538,20 +466,21 @@ section.hero .zoom-lens {
       </div>
       <div class="guides-track" id="guidesTrack">
         <article class="guide-card">
-          <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=600&q=80" alt="Acne guide" />
+          <img src="images/ACNE.JPG" alt="Acne guide" />
           <div class="guide-card-body"><h3>Why Does Acne Keep Coming Back?</h3><p>Understanding hormonal cycles, comedogenic cleansers, and proper treatment duration.</p></div>
         </article>
         <article class="guide-card">
-          <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=600&q=80" alt="Pigmentation guide" />
+          <img src="images/2.JPG" alt="Pigmentation guide" />
           <div class="guide-card-body"><h3>Managing Melasma &amp; Dark Spots</h3><p>Why sunscreen consistency and targeted actives matter more than harsh bleaching.</p></div>
         </article>
         <article class="guide-card">
-          <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=600&q=80" alt="Fungal care guide" />
+          <img src="images/ITCHY.JPG" alt="Fungal care guide" />
           <div class="guide-card-body"><h3>Preventing Fungal Flare-Ups</h3><p>Practical hygiene, laundry habits, and completing full anti-fungal courses.</p></div>
         </article>
       </div>
     </div>
   </section>
+
   <!-- Booking Section -->
   <section class="booking-section" id="booking">
     <div class="container">
@@ -630,20 +559,20 @@ section.hero .zoom-lens {
 
   <script>
     const heroSlides = [
-  { condition: 'Dermatitis', img: 'images/hero-dermatitis.jpg' },
-  { condition: 'Acne', img: 'images/hero-acne.jpg' },
-  { condition: 'Pigmentation', img: 'images/hero-pigmentation.jpg' },
-  { condition: 'Fungal Infection', img: 'images/hero-fungal.jpg' }
-];
+      { condition: 'Dermatitis', img: 'images/hero-dermatitis.jpg' },
+      { condition: 'Acne', img: 'images/hero-acne.jpg' },
+      { condition: 'Pigmentation', img: 'images/hero-pigmentation.jpg' },
+      { condition: 'Fungal Infection', img: 'images/hero-fungal.jpg' }
+    ];
     let heroIdx = 0, modalConcern = 'Acne or Pimples';
 
     const conditionData = {
-      acne: { title: 'Acne or Pimples', concern: 'Acne or Pimples', desc: 'Targeted comedone management, anti-inflammatory care, and scar prevention tailored to your skin type.', img: 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=80' },
-      pigmentation: { title: 'Dark Spots or Patches', concern: 'Dark Spots or Pigmentation', desc: 'Focused pigment-balancing protocols for melasma, sun spots, and post-acne marks.', img: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=900&q=80' },
-      dermatitis: { title: 'Eczema / Dermatitis', concern: 'Eczema / Dermatitis', desc: 'Barrier-repairing therapies to calm redness, itching, and recurring irritation.', img: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80' },
-      fungal: { title: 'Itchy, Red & Circular Patches', concern: 'Fungal Infection', desc: 'Structured anti-fungal care and hygiene guidance to clear stubborn patches safely.', img: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=900&q=80' },
-      dryskin: { title: 'Dry Skin or Wrinkles', concern: 'Dry Skin or Wrinkles', desc: 'Hydration-first clinical routines and collagen support for smoother texture.', img: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=900&q=80' },
-      unsure: { title: 'Not Sure Which Concern?', concern: 'Acne or Pimples', desc: 'Book a general dermatology consultation with Dr. Vaishnavi Gayake for an accurate evaluation.', img: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=900&q=80' }
+      acne: { title: 'Acne or Pimples', concern: 'Acne or Pimples', desc: 'Targeted comedone management, anti-inflammatory care, and scar prevention tailored to your skin type.', img: 'images/ACNE.JPG' },
+      pigmentation: { title: 'Dark Spots or Patches', concern: 'Dark Spots or Pigmentation', desc: 'Focused pigment-balancing protocols for melasma, sun spots, and post-acne marks.', img: 'images/2.JPG' },
+      dermatitis: { title: 'Eczema / Dermatitis', concern: 'Eczema / Dermatitis', desc: 'Barrier-repairing therapies to calm redness, itching, and recurring irritation.', img: 'images/DERMATITIS.JPG' },
+      fungal: { title: 'Itchy, Red & Circular Patches', concern: 'Fungal Infection', desc: 'Structured anti-fungal care and hygiene guidance to clear stubborn patches safely.', img: 'images/ITCHY.JPG' },
+      dryskin: { title: 'Dry Skin or Wrinkles', concern: 'Dry Skin or Wrinkles', desc: 'Hydration-first clinical routines and collagen support for smoother texture.', img: 'images/DRYNESS.JPG' },
+      unsure: { title: 'Not Sure Which Concern?', concern: 'Acne or Pimples', desc: 'Book a general dermatology consultation with Dr. Vaishnavi Gayake for an accurate evaluation.', img: 'images/dr-vaishnavi.jpg' }
     };
 
     const factorTabs = {
@@ -671,32 +600,32 @@ section.hero .zoom-lens {
       pigmentation: [
         ['1 OF 4', '☀️', 'UV Exposure', 'Sunlight stimulating melanin.'],
         ['2 OF 4', '〰️', 'Melasma Depth', 'Epidermal vs dermal pigment.'],
-        ['3 OF 4', '🎯', 'Post-Acne Marks', ' lingering inflammation spots.'],
+        ['3 OF 4', '🎯', 'Post-Acne Marks', 'Lingering inflammation spots.'],
         ['4 OF 4', '💊', 'Medications', 'Photosensitizing agents.']
       ]
     };
 
-   function goHero(i) {
-  heroIdx = ((i % heroSlides.length) + heroSlides.length) % heroSlides.length;
-  const slide = heroSlides[heroIdx];
+    function goHero(i) {
+      heroIdx = ((i % heroSlides.length) + heroSlides.length) % heroSlides.length;
+      const slide = heroSlides[heroIdx];
 
-  const conditionEl = document.getElementById('heroCondition');
-  const heroEl = document.querySelector('.hero');
-  const mainImgEl = document.getElementById('heroMainImg');
-  const zoomImgEl = document.getElementById('heroZoomImg');
+      const conditionEl = document.getElementById('heroCondition');
+      const heroEl = document.querySelector('.hero');
+      const mainImgEl = document.getElementById('heroMainImg');
+      const zoomImgEl = document.getElementById('heroZoomImg');
 
-  if (conditionEl) conditionEl.textContent = slide.condition;
-  if (heroEl) heroEl.style.setProperty('--hero-bg', `url('${slide.img}')`);
-  if (mainImgEl) mainImgEl.src = slide.img;
-  if (zoomImgEl) zoomImgEl.src = slide.zoomImg || slide.img;
+      if (conditionEl) conditionEl.textContent = slide.condition;
+      if (heroEl) heroEl.style.setProperty('--hero-bg', `url('${slide.img}')`);
+      if (mainImgEl) mainImgEl.src = slide.img;
+      if (zoomImgEl) zoomImgEl.src = slide.zoomImg || slide.img;
 
-  document.querySelectorAll('.hero-dot').forEach((d, idx) => {
-    d.classList.toggle('active', idx === heroIdx);
-  });
-}
+      document.querySelectorAll('.hero-dot').forEach((d, idx) => {
+        d.classList.toggle('active', idx === heroIdx);
+      });
+    }
 
-goHero(0);
-setInterval(() => goHero(heroIdx + 1), 4500);
+    goHero(0);
+    setInterval(() => goHero(heroIdx + 1), 4500);
 
     function openCondition(key) {
       const d = conditionData[key];
