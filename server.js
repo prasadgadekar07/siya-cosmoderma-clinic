@@ -1,10 +1,12 @@
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const crypto = require('crypto');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const ADMIN_PIN = process.env.ADMIN_PIN || '1234';
+const DOCTOR_TOKEN_SECRET = process.env.DOCTOR_TOKEN_SECRET || 'dev-secret-change-me';
 
 app.use(cors());
 app.use(express.json());
@@ -13,6 +15,22 @@ app.use(express.static(__dirname));
 const usePostgres = Boolean(process.env.DATABASE_URL);
 let pgPool = null;
 let sqliteDb = null;
+
+function signDoctorToken() {
+  const payload = Buffer.from(JSON.stringify({ role: 'doctor', iat: Date.now() })).toString('base64url');
+  const sig = crypto.createHmac('sha256', DOCTOR_TOKEN_SECRET).update(payload).digest('base64url');
+  return `${payload}.${sig}`;
+}
+
+function requireDoctorAuth(req, res, next) {
+  const auth = req.headers.authorization || '';
+  const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
+  const [payload, sig] = token.split('.');
+  if (!payload || !sig) return res.status(401).json({ error: 'Unauthorized' });
+  const expected = crypto.createHmac('sha256', DOCTOR_TOKEN_SECRET).update(payload).digest('base64url');
+  if (sig !== expected) return res.status(401).json({ error: 'Unauthorized' });
+  next();
+}
 
 async function initDatabase() {
   if (usePostgres) {
@@ -101,6 +119,63 @@ app.post('/api/admin/verify', (req, res) => {
     return res.json({ success: true });
   }
   return res.status(401).json({ success: false, error: 'Invalid Admin PIN' });
+});
+
+// Doctor Portal login (matches admin.html)
+app.post('/api/doctor/login', (req, res) => {
+  const passcode = String(req.body?.passcode || req.body?.pin || '').trim();
+  if (passcode !== String(ADMIN_PIN)) {
+    return res.status(401).json({ success: false, error: 'Invalid passcode' });
+  }
+  return res.json({ success: true, token: signDoctorToken() });
+});
+
+// Doctor queue endpoint (matches admin.html)
+app.get('/api/doctor/appointments', requireDoctorAuth, async (req, res) => {
+  const { date } = req.query;
+  try {
+    if (usePostgres) {
+      const sql = date
+        ? 'SELECT id, passid AS pass_code, name, phone, protocol AS concern, slot, status, notes AS doctor_notes FROM appointments WHERE date = $1 ORDER BY id DESC'
+        : 'SELECT id, passid AS pass_code, name, phone, protocol AS concern, slot, status, notes AS doctor_notes FROM appointments ORDER BY id DESC';
+      const { rows } = await pgPool.query(sql, date ? [date] : []);
+      return res.json(rows);
+    }
+    const sql = date
+      ? 'SELECT id, passId AS pass_code, name, phone, protocol AS concern, slot, status, notes AS doctor_notes FROM appointments WHERE date = ? ORDER BY id DESC'
+      : 'SELECT id, passId AS pass_code, name, phone, protocol AS concern, slot, status, notes AS doctor_notes FROM appointments ORDER BY id DESC';
+    sqliteDb.all(sql, date ? [date] : [], (err, rows) => {
+      if (err) return res.status(500).json({ error: err.message });
+      res.json(rows);
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Doctor status / notes update endpoint (matches admin.html)
+app.patch('/api/doctor/appointments/:id', requireDoctorAuth, async (req, res) => {
+  const { id } = req.params;
+  const { status, doctor_notes } = req.body || {};
+  try {
+    if (usePostgres) {
+      await pgPool.query(
+        'UPDATE appointments SET status = COALESCE($1, status), notes = COALESCE($2, notes) WHERE id = $3',
+        [status ?? null, doctor_notes ?? null, id]
+      );
+      return res.json({ success: true });
+    }
+    sqliteDb.run(
+      'UPDATE appointments SET status = COALESCE(?, status), notes = COALESCE(?, notes) WHERE id = ?',
+      [status ?? null, doctor_notes ?? null, id],
+      (err) => {
+        if (err) return res.status(500).json({ error: err.message });
+        res.json({ success: true });
+      }
+    );
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 // Get all appointments
