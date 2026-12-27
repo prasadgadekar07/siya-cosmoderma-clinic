@@ -761,11 +761,6 @@ async function submitBooking(e) {
       dateEl.value = today;
     }
 
-    if (box) {
-      box.innerHTML = `<strong>Pass #${code} Saved</strong><br/>Patient: ${name} &bull; ${protocol}<br/>Schedule: ${date} (${slot})`;
-      box.classList.add('show');
-    }
-
     showBookingToast(
       'Appointment booked successfully',
       `Pass #${code} for ${name} (${date} • ${slot}). Fields refreshed.`
