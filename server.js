@@ -130,21 +130,22 @@ app.post('/api/doctor/login', (req, res) => {
   return res.json({ success: true, token: signDoctorToken() });
 });
 
-// Doctor queue endpoint (matches admin.html)
+// Doctor queue endpoint (matches admin.html; supports ?date=YYYY-MM-DD or ?date=all)
 app.get('/api/doctor/appointments', requireDoctorAuth, async (req, res) => {
-  const { date } = req.query;
+  const rawDate = req.query.date ? String(req.query.date).trim() : '';
+  const filterDate = rawDate && rawDate.toLowerCase() !== 'all' ? rawDate : '';
   try {
     if (usePostgres) {
-      const sql = date
-        ? 'SELECT id, passid AS pass_code, name, phone, protocol AS concern, slot, status, notes AS doctor_notes FROM appointments WHERE date = $1 ORDER BY id DESC'
-        : 'SELECT id, passid AS pass_code, name, phone, protocol AS concern, slot, status, notes AS doctor_notes FROM appointments ORDER BY id DESC';
-      const { rows } = await pgPool.query(sql, date ? [date] : []);
+      const sql = filterDate
+        ? 'SELECT id, passid AS pass_code, name, phone, protocol AS concern, date, slot, status, notes AS doctor_notes FROM appointments WHERE date = $1 ORDER BY id DESC'
+        : 'SELECT id, passid AS pass_code, name, phone, protocol AS concern, date, slot, status, notes AS doctor_notes FROM appointments ORDER BY id DESC';
+      const { rows } = await pgPool.query(sql, filterDate ? [filterDate] : []);
       return res.json(rows);
     }
-    const sql = date
-      ? 'SELECT id, passId AS pass_code, name, phone, protocol AS concern, slot, status, notes AS doctor_notes FROM appointments WHERE date = ? ORDER BY id DESC'
-      : 'SELECT id, passId AS pass_code, name, phone, protocol AS concern, slot, status, notes AS doctor_notes FROM appointments ORDER BY id DESC';
-    sqliteDb.all(sql, date ? [date] : [], (err, rows) => {
+    const sql = filterDate
+      ? 'SELECT id, passId AS pass_code, name, phone, protocol AS concern, date, slot, status, notes AS doctor_notes FROM appointments WHERE date = ? ORDER BY id DESC'
+      : 'SELECT id, passId AS pass_code, name, phone, protocol AS concern, date, slot, status, notes AS doctor_notes FROM appointments ORDER BY id DESC';
+    sqliteDb.all(sql, filterDate ? [filterDate] : [], (err, rows) => {
       if (err) return res.status(500).json({ error: err.message });
       res.json(rows);
     });

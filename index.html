@@ -663,17 +663,46 @@
     }
     setFactorTab('pigmentation', document.querySelectorAll('.tab-btn')[3]);
 
-    function submitBooking(e) {
-      e.preventDefault();
-      const code = 'SCH-' + Math.floor(1000 + Math.random() * 9000);
-      const name = document.getElementById('ptName').value.trim();
-      const concern = document.getElementById('ptConcern').value;
-      const date = document.getElementById('ptDate').value;
-      const slot = document.getElementById('ptSlot').value;
-      const box = document.getElementById('passBox');
-      box.innerHTML = `<strong>Pass #${code} Generated</strong><br/>Patient: ${name} &bull; ${concern}<br/>Schedule: ${date} (${slot})`;
-      box.classList.add('show');
-    }
+   async function submitBooking(e) {
+  e.preventDefault();
+  const code = 'SCH-' + Math.floor(1000 + Math.random() * 9000);
+  const name = document.getElementById('ptName').value.trim();
+  const phone = document.getElementById('ptPhone').value.trim();
+  const protocol = document.getElementById('ptConcern').value;
+  const date = document.getElementById('ptDate').value;
+  const slot = document.getElementById('ptSlot').value;
+  const notes = document.getElementById('ptNotes').value.trim();
+  const box = document.getElementById('passBox');
+
+  const payload = {
+    passId: code,
+    name,
+    phone,
+    protocol,
+    date,
+    slot,
+    notes,
+    fee: 800,
+    status: 'Pending'
+  };
+
+  try {
+    const res = await fetch('/api/appointments', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error('API error');
+
+    box.innerHTML = `<strong>Pass #${code} Saved</strong><br/>Patient: ${name} &bull; ${protocol}<br/>Schedule: ${date} (${slot})`;
+    box.classList.add('show');
+    document.getElementById('bookingForm').reset();
+    document.getElementById('ptDate').min = new Date().toISOString().split('T')[0];
+  } catch (err) {
+    box.innerHTML = `<strong>Pass #${code} Created (Offline)</strong><br/>Could not sync to clinic server. Please call 8390020346.`;
+    box.classList.add('show');
+  }
+}
 
     document.getElementById('ptDate').min = new Date().toISOString().split('T')[0];
   </script>
