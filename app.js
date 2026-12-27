@@ -7,6 +7,7 @@ const STORAGE_KEY_RX = 'siya_clinic_prescriptions';
 let latestPassData = null;
 let selectedWizardProtocol = '00 • Private Dermatology Consultation';
 let activeZoneIndex = 0;
+let activeWalkthroughHeroIdx = 0;
 
 // Three.js 3D Scene References
 let heroThreeCtrl = null;
@@ -28,17 +29,7 @@ const protocolFeeMap = {
   '08 • Anti-Aging & Collagen Lift': 5500
 };
 
-const wizardProtocolsList = [
-  '00 • Private Dermatology Consultation',
-  '01 • Medical Acne & Scar Remodeling',
-  '02 • Melasma & Cellular Brightening',
-  '03 • Hydra-Infusion Glass Skin Ritual',
-  '04 • Bridal Radiance Couture Program',
-  '05 • PRP & Exosome Hair Restoration',
-  '06 • Triple-Wavelength Laser Hair Reduction',
-  '07 • Pico-Laser Pigmentation & Rejuvenation',
-  '08 • Anti-Aging & Collagen Lift'
-];
+const wizardProtocolsList = Object.keys(protocolFeeMap);
 
 const signatureProtocolsCards = [
   { code: '01', title: 'Medical Acne & Scar Remodeling', fee: '₹2,500', duration: '45 Mins', desc: 'Salicylic-mandelic clinical peels, comedone care, and fractional RF collagen remodeling for active acne and atrophic scars.', protocol: '01 • Medical Acne & Scar Remodeling' },
@@ -107,6 +98,86 @@ const anatomy3DZones = [
   }
 ];
 
+const walkthroughHeroSlides = [
+  {
+    label: 'Acne',
+    caption: 'ॲक्ने व मुरुमे — मुळापासून वैज्ञानिक उपचार',
+    protocol: '01 • Medical Acne & Scar Remodeling'
+  },
+  {
+    label: 'Fungal Infection',
+    caption: 'फंगल इन्फेक्शन — दाद व खाज नियंत्रणासाठी अचूक थेरपी',
+    protocol: '00 • Private Dermatology Consultation'
+  },
+  {
+    label: 'Dermatitis',
+    caption: 'एक्झिमा / डर्मेटायटिस — स्किन बॅरिअर दुरुस्ती व आराम',
+    protocol: '03 • Hydra-Infusion Glass Skin Ritual'
+  },
+  {
+    label: 'Pigmentation',
+    caption: 'पिगमेंटेशन व वांग — पीको-लेझर व ब्रायटनिंग प्रोटोकॉल',
+    protocol: '07 • Pico-Laser Pigmentation & Rejuvenation'
+  }
+];
+
+const walkthroughConditionDetails = {
+  acne: {
+    title: 'Acne or Pimples — ॲक्ने व मुरुमांचे उपचार',
+    desc: 'हार्मोनल बदल, बंद रंध्रे आणि तेलकट त्वचेसाठी डॉ. वैष्णवी गायके वैयक्तिक क्लिनिकल उपचार व स्कार रिमॉडेलिंग योजना तयार करतात.',
+    protocol: '01 • Medical Acne & Scar Remodeling'
+  },
+  pigmentation: {
+    title: 'Dark Spots & Pigmentation — वांग व काळे डाग',
+    desc: 'उन्हामुळे किंवा मुरुमांनंतर राहणारे डाग सुरक्षित पीको-लेझर व मेडीकेटेड अ‍ॅक्टिव्ह्सद्वारे कमी केले जातात.',
+    protocol: '07 • Pico-Laser Pigmentation & Rejuvenation'
+  },
+  dermatitis: {
+    title: 'Eczema / Dermatitis — त्वचेची जळजळ व कोरडेपणा',
+    desc: 'त्वचेचा नैसर्गिक बॅरिअर मजबूत करण्यासाठी सूदिंग इन्फ्यूजन आणि प्रिसक्रिप्शन केअर दिली जाते.',
+    protocol: '03 • Hydra-Infusion Glass Skin Ritual'
+  },
+  fungal: {
+    title: 'Itchy, Red & Circular Patches — फंगल इन्फेक्शन',
+    desc: 'वारंवार होणाऱ्या दाद व बुरशीजन्य संसर्गासाठी योग्य कालावधीचा कोर्स आणि स्वच्छता मार्गदर्शन दिले जाते.',
+    protocol: '00 • Private Dermatology Consultation'
+  },
+  dryskin: {
+    title: 'Dry Skin or Wrinkles — हायड्रेशन व अँटी-एजिंग',
+    desc: 'कोलेजन लिफ्ट व डीप हायड्रेशन प्रोटोकॉलद्वारे त्वचेचा लवचिकपणा आणि चमक टिकवली जाते.',
+    protocol: '08 • Anti-Aging & Collagen Lift'
+  }
+};
+
+const holisticFactorsByTab = {
+  acne: [
+    { tag: '1 OF 6', title: 'Hormonal patterns', desc: 'हार्मोनल बदलांमुळे सीबमचे प्रमाण वाढून पुळ्या येतात.' },
+    { tag: '2 OF 6', title: 'Oil + clogged pores', desc: 'तेलकट त्वचा आणि बंद झालेली रंध्रे मुरुमांना कारणीभूत ठरतात.' },
+    { tag: '3 OF 6', title: 'Skincare / cosmetics', desc: 'अयोग्य उत्पादनांमुळे त्वचेवर रिॲक्शन येऊ शकते.' },
+    { tag: '4 OF 6', title: 'Stress + sleep', desc: 'ताण आणि अपुऱ्या झोपेमुळे ब्रेकआउट्स वाढतात.' },
+    { tag: '5 OF 6', title: 'Diet / metabolic', desc: 'जास्त गोड आणि तेलकट आहाराचा त्वचेवर थेट परिणाम होतो.' },
+    { tag: '6 OF 6', title: 'Friction / sweat / picking', desc: 'घाम, घर्षण किंवा पुळ्या फोडल्याने डाग कायम राहतात.' }
+  ],
+  dermatitis: [
+    { tag: '1 OF 4', title: 'Irritants + allergens', desc: 'कडक साबण किंवा रसायनांमुळे ॲलर्जी होऊ शकते.' },
+    { tag: '2 OF 4', title: 'Dry skin barrier', desc: 'ओलाव्याच्या अभावामुळे त्वचा कोरडी आणि संवेदनशील होते.' },
+    { tag: '3 OF 4', title: 'Weather changes', desc: 'थंडी किंवा कोरड्या हवामानात त्रास वाढतो.' },
+    { tag: '4 OF 4', title: 'Stress triggers', desc: 'मानसिक ताणामुळे खाज आणि लालसरपणा वाढतो.' }
+  ],
+  fungal: [
+    { tag: '1 OF 4', title: 'Heat, sweat + humidity', desc: 'दमट हवामान आणि घामात बुरशी वेगाने वाढते.' },
+    { tag: '2 OF 4', title: 'Shared items', desc: 'इतरांचे टॉवेल किंवा कपडे वापरल्याने संसर्ग पसरतो.' },
+    { tag: '3 OF 4', title: 'Tight clothing', desc: 'घट्ट कपड्यांमुळे त्वचेला हवा मिळत नाही.' },
+    { tag: '4 OF 4', title: 'Incomplete course', desc: 'उपचार अर्धवट सोडल्यास संसर्ग पुन्हा होतो.' }
+  ],
+  pigmentation: [
+    { tag: '1 OF 4', title: 'Sun exposure', desc: 'अतिनील किरणांमुळे मेलेनिन वाढून डाग गडद होतात.' },
+    { tag: '2 OF 4', title: 'Hormonal melasma', desc: 'हार्मोनल बदलांमुळे चेहऱ्यावर वांग येऊ शकते.' },
+    { tag: '3 OF 4', title: 'Post-acne marks', desc: 'मुरुमे बरी झाल्यावर मागे काळे डाग राहतात.' },
+    { tag: '4 OF 4', title: 'Medications / skincare', desc: 'काही औषधे किंवा चुकीच्या क्रीम्समुळे काळेपणा वाढतो.' }
+  ]
+};
+
 const quickDermatologyMeds = [
   { label: 'Tab. Doxycycline 100mg', name: 'Tab. Doxycycline 100mg', freq: '1 - 0 - 1 (Morning & Night)', duration: '15 Days', instruction: 'After food with full glass of water' },
   { label: 'Cap. Isotretinoin 20mg', name: 'Cap. Isotretinoin 20mg', freq: '0 - 0 - 1 (At Bedtime)', duration: '30 Days', instruction: 'After dinner; keep lips & skin moisturized' },
@@ -129,7 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
       wizDate.min = today;
       wizDate.value = today;
       updateLiveClinicStatusBadge();
-    setInterval(updateLiveClinicStatusBadge, 60000);
+      setInterval(updateLiveClinicStatusBadge, 60000);
     }
 
     initHeroThreeSculpture();
@@ -138,6 +209,8 @@ document.addEventListener('DOMContentLoaded', () => {
     selectAnatomyZone(0);
     renderSignatureProtocols3D();
     renderWizardTreatments();
+    renderHolisticFactors('acne');
+    initWalkthroughHeroSync();
     initGsapScrollAnimations();
   }
 
@@ -157,6 +230,75 @@ document.addEventListener('DOMContentLoaded', () => {
   if (window.lucide) lucide.createIcons();
 });
 
+// ==================== WALKTHROUGH HERO SYNC, MODALS & TRACKS ====================
+function initWalkthroughHeroSync() {
+  if (!document.getElementById('walkthroughHeroCaption')) return;
+  selectWalkthroughHero(0);
+  setInterval(() => {
+    selectWalkthroughHero((activeWalkthroughHeroIdx + 1) % walkthroughHeroSlides.length);
+  }, 4000);
+}
+
+function selectWalkthroughHero(idx) {
+  activeWalkthroughHeroIdx = ((idx % walkthroughHeroSlides.length) + walkthroughHeroSlides.length) % walkthroughHeroSlides.length;
+  const slide = walkthroughHeroSlides[activeWalkthroughHeroIdx];
+  const captionEl = document.getElementById('walkthroughHeroCaption');
+  if (captionEl) captionEl.textContent = slide.caption;
+
+  document.querySelectorAll('[data-hero-pill]').forEach((btn, i) => {
+    btn.className = i === activeWalkthroughHeroIdx
+      ? 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-obsidian text-gold-light border border-gold transition'
+      : 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-obsidian border border-stoneBorder hover:border-gold transition';
+  });
+}
+
+function openWalkthroughConditionModal(key) {
+  const modal = document.getElementById('walkthroughConditionModal');
+  const data = walkthroughConditionDetails[key];
+  if (!modal || !data) return;
+
+  document.getElementById('walkthroughModalTitle').textContent = data.title;
+  document.getElementById('walkthroughModalDesc').textContent = data.desc;
+  const bookBtn = document.getElementById('walkthroughModalBookBtn');
+  if (bookBtn) {
+    bookBtn.onclick = () => {
+      closeWalkthroughConditionModal();
+      quickSelectProtocolAndScroll(data.protocol);
+    };
+  }
+  modal.classList.remove('hidden');
+}
+
+function closeWalkthroughConditionModal() {
+  document.getElementById('walkthroughConditionModal')?.classList.add('hidden');
+}
+
+function scrollLuxTrack(trackId, distance) {
+  document.getElementById(trackId)?.scrollBy({ left: distance, behavior: 'smooth' });
+}
+
+function renderHolisticFactors(condition, activeBtn) {
+  const track = document.getElementById('holisticFactorTrack');
+  const items = holisticFactorsByTab[condition];
+  if (!track || !items) return;
+
+  if (activeBtn) {
+    document.querySelectorAll('[data-holistic-tab]').forEach((b) => {
+      b.className = 'px-4 py-2 rounded-full text-xs font-semibold bg-white text-obsidian border border-stoneBorder hover:border-gold transition';
+    });
+    activeBtn.className = 'px-4 py-2 rounded-full text-xs font-bold bg-obsidian text-gold-light border border-gold transition';
+  }
+
+  track.innerHTML = items.map((item) => `
+    <div class="min-w-[260px] shrink-0 rounded-2xl glass-editorial p-5 space-y-2">
+      <span class="text-[11px] font-mono font-bold text-gold-bronze uppercase">${escapeHtml(item.tag)}</span>
+      <h4 class="font-display text-xl text-obsidian font-semibold">${escapeHtml(item.title)}</h4>
+      <p class="text-xs text-mutedInk leading-relaxed">${escapeHtml(item.desc)}</p>
+    </div>
+  `).join('');
+  track.scrollLeft = 0;
+}
+
 // ==================== REAL THREE.JS 3D HERO SCULPTURE ====================
 function initHeroThreeSculpture() {
   const container = document.getElementById('heroThreeCanvas');
@@ -174,9 +316,7 @@ function initHeroThreeSculpture() {
   container.innerHTML = '';
   container.appendChild(renderer.domElement);
 
-  // Studio Three-Point Lighting
-  const ambientLight = new THREE.AmbientLight(0xfbf9f5, 0.65);
-  scene.add(ambientLight);
+  scene.add(new THREE.AmbientLight(0xfbf9f5, 0.65));
 
   const keyLight = new THREE.DirectionalLight(0xffe6b3, 2.2);
   keyLight.position.set(4, 5, 6);
@@ -193,50 +333,41 @@ function initHeroThreeSculpture() {
   const group = new THREE.Group();
   scene.add(group);
 
-  // 1. Translucent Glass-Skin Outer Sphere
-  const glassGeo = new THREE.IcosahedronGeometry(1.55, 4);
-  const glassMat = new THREE.MeshPhysicalMaterial({
-    color: 0xe6ce9a,
-    metalness: 0.12,
-    roughness: 0.08,
-    transmission: 0.72,
-    transparent: true,
-    opacity: 0.78,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.06
-  });
-  const glassOrb = new THREE.Mesh(glassGeo, glassMat);
+  const glassOrb = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(1.55, 4),
+    new THREE.MeshPhysicalMaterial({
+      color: 0xe6ce9a,
+      metalness: 0.12,
+      roughness: 0.08,
+      transmission: 0.72,
+      transparent: true,
+      opacity: 0.78,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.06
+    })
+  );
   group.add(glassOrb);
 
-  // 2. Inner Golden Cellular Core
-  const coreGeo = new THREE.OctahedronGeometry(0.82, 2);
-  const coreMat = new THREE.MeshStandardMaterial({
-    color: 0xc5a059,
-    metalness: 0.88,
-    roughness: 0.18,
-    wireframe: false
-  });
-  const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+  const coreMesh = new THREE.Mesh(
+    new THREE.OctahedronGeometry(0.82, 2),
+    new THREE.MeshStandardMaterial({ color: 0xc5a059, metalness: 0.88, roughness: 0.18 })
+  );
   group.add(coreMesh);
 
-  // 3. Precision Gold & Cyan Orbital Rings
   const ring1 = new THREE.Mesh(
     new THREE.TorusGeometry(2.15, 0.022, 16, 120),
     new THREE.MeshStandardMaterial({ color: 0xe6ce9a, metalness: 0.9, roughness: 0.2 })
   );
-  ring1.rotation.x = Math.PI * 0.35;
-  ring1.rotation.y = Math.PI * 0.15;
+  ring1.rotation.set(Math.PI * 0.35, Math.PI * 0.15, 0);
   group.add(ring1);
 
   const ring2 = new THREE.Mesh(
     new THREE.TorusGeometry(2.42, 0.014, 16, 120),
     new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.7, roughness: 0.25 })
   );
-  ring2.rotation.x = -Math.PI * 0.28;
-  ring2.rotation.y = -Math.PI * 0.22;
+  ring2.rotation.set(-Math.PI * 0.28, -Math.PI * 0.22, 0);
   group.add(ring2);
 
-  // 4. Floating Peptide Micro-Spheres
   const peptideGroup = new THREE.Group();
   const sphereGeo = new THREE.SphereGeometry(0.055, 16, 16);
   const sphereMat = new THREE.MeshStandardMaterial({ color: 0xf0dda8, metalness: 0.85, roughness: 0.15 });
@@ -254,7 +385,6 @@ function initHeroThreeSculpture() {
   }
   group.add(peptideGroup);
 
-  // Interactive Mouse / Touch Drag Parallax
   let targetRotX = 0;
   let targetRotY = 0;
   let isDragging = false;
@@ -276,10 +406,8 @@ function initHeroThreeSculpture() {
     } else {
       const rect = container.getBoundingClientRect();
       if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
-        const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 0.65;
-        const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 0.45;
-        targetRotY = nx;
-        targetRotX = ny;
+        targetRotY = ((e.clientX - rect.left) / rect.width - 0.5) * 0.65;
+        targetRotX = ((e.clientY - rect.top) / rect.height - 0.5) * 0.45;
       }
     }
   });
@@ -340,31 +468,28 @@ function initAnatomyThreeSculpture() {
   const bustGroup = new THREE.Group();
   scene.add(bustGroup);
 
-  // Sculpted 3D Cranial & Facial Form (Smooth Gold-Champagne Metallic Mesh + Wireframe Lattice)
   const headGeo = new THREE.SphereGeometry(1.0, 48, 48);
   headGeo.scale(0.84, 1.16, 0.94);
 
-  const solidMat = new THREE.MeshPhysicalMaterial({
-    color: 0x1a352c,
-    metalness: 0.35,
-    roughness: 0.25,
-    clearcoat: 0.9,
-    clearcoatRoughness: 0.12
-  });
-  const headSolid = new THREE.Mesh(headGeo, solidMat);
+  const headSolid = new THREE.Mesh(
+    headGeo,
+    new THREE.MeshPhysicalMaterial({
+      color: 0x1a352c,
+      metalness: 0.35,
+      roughness: 0.25,
+      clearcoat: 0.9,
+      clearcoatRoughness: 0.12
+    })
+  );
   bustGroup.add(headSolid);
 
   const wireGeo = new THREE.SphereGeometry(1.012, 24, 24);
   wireGeo.scale(0.84, 1.16, 0.94);
-  const wireMat = new THREE.MeshBasicMaterial({
-    color: 0xc5a059,
-    wireframe: true,
-    transparent: true,
-    opacity: 0.22
-  });
-  bustGroup.add(new THREE.Mesh(wireGeo, wireMat));
+  bustGroup.add(new THREE.Mesh(
+    wireGeo,
+    new THREE.MeshBasicMaterial({ color: 0xc5a059, wireframe: true, transparent: true, opacity: 0.22 })
+  ));
 
-  // Orbital Scanner Halo
   const scanHalo = new THREE.Mesh(
     new THREE.TorusGeometry(1.38, 0.012, 16, 100),
     new THREE.MeshBasicMaterial({ color: 0xe6ce9a, transparent: true, opacity: 0.55 })
@@ -372,7 +497,6 @@ function initAnatomyThreeSculpture() {
   scanHalo.rotation.x = Math.PI / 2;
   bustGroup.add(scanHalo);
 
-  // 3D Target Marker Nodes for Each Clinical Zone
   const markerMeshes = anatomy3DZones.map((z) => {
     const markerGroup = new THREE.Group();
     markerGroup.position.set(z.pos[0], z.pos[1], z.pos[2]);
@@ -389,13 +513,12 @@ function initAnatomyThreeSculpture() {
     markerGroup.add(core);
     markerGroup.add(halo);
     bustGroup.add(markerGroup);
-    return { group: markerGroup, core, halo };
+    return { group: markerGroup };
   });
 
-  // Orbit Drag Controls
   let rotY = 0;
   let rotX = 0;
-  let targetCamPos = new THREE.Vector3(0, 0.15, 3.2);
+  const targetCamPos = new THREE.Vector3(0, 0.15, 3.2);
   let dragging = false;
   let lastX = 0;
   let lastY = 0;
@@ -440,8 +563,7 @@ function initAnatomyThreeSculpture() {
 
     markerMeshes.forEach((m, idx) => {
       const active = idx === activeZoneIndex;
-      const scale = active ? 1.45 + Math.sin(t * 5) * 0.15 : 0.85;
-      m.group.scale.setScalar(scale);
+      m.group.scale.setScalar(active ? 1.45 + Math.sin(t * 5) * 0.15 : 0.85);
     });
 
     renderer.render(scene, camera);
@@ -482,11 +604,15 @@ function selectAnatomyZone(idx) {
       : 'px-4 py-2 rounded-full text-xs font-semibold bg-white text-obsidian border border-stoneBorder hover:border-gold transition';
   });
 
-  document.getElementById('threeActiveZoneLabel').textContent = z.label;
-  document.getElementById('zoneTag').textContent = z.tag;
-  document.getElementById('zoneTitle').textContent = z.title;
-  document.getElementById('zoneDesc').textContent = z.desc;
-  document.getElementById('zoneProtocol').textContent = z.protocol;
+  const setText = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  };
+  setText('threeActiveZoneLabel', z.label);
+  setText('zoneTag', z.tag);
+  setText('zoneTitle', z.title);
+  setText('zoneDesc', z.desc);
+  setText('zoneProtocol', z.protocol);
 
   if (faceThreeCtrl) faceThreeCtrl.focusZone(idx);
 }
@@ -526,7 +652,6 @@ function renderSignatureProtocols3D() {
     </div>
   `).join('');
 
-  // Interactive 3D Mouse Tilt
   grid.querySelectorAll('.card-3d-tilt').forEach((card) => {
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
@@ -590,34 +715,33 @@ function generateRxCode() {
   return 'RX-' + Math.floor(1000 + Math.random() * 9000);
 }
 
-// ==================== BOOKING WIZARD ====================
+// ==================== BOOKING HELPERS ====================
 function renderWizardTreatments() {
-  const wrap = document.getElementById('wizardTreatmentCards');
-  if (!wrap) return;
-  wrap.innerHTML = wizardProtocolsList.map((p) => {
-    const active = p === selectedWizardProtocol;
-    return `
-      <button type="button" onclick="chooseWizardProtocol('${p.replace(/'/g, "\\'")}')" class="text-left p-4 rounded-2xl border text-xs transition ${active ? 'bg-obsidian text-gold-light border-gold font-bold shadow-md' : 'bg-white border-stoneBorder text-obsidian font-semibold hover:border-gold'}">
-        ${escapeHtml(p)}
-      </button>
-    `;
-  }).join('');
+  const select = document.getElementById('wizProtocolSelect');
+  if (select) {
+    select.innerHTML = wizardProtocolsList.map((p) => {
+      const fee = protocolFeeMap[p] || 800;
+      const selected = p === selectedWizardProtocol ? 'selected' : '';
+      return `<option value="${escapeHtml(p)}" ${selected}>${escapeHtml(p)} — ₹${fee.toLocaleString('en-IN')}</option>`;
+    }).join('');
+    updateBookingFeePreview();
+  }
 }
 
-function chooseWizardProtocol(p) {
-  selectedWizardProtocol = p;
-  renderWizardTreatments();
+function updateBookingFeePreview() {
+  const select = document.getElementById('wizProtocolSelect');
+  if (select) selectedWizardProtocol = select.value;
+  const feeEl = document.getElementById('bookingFeePreview');
+  if (!feeEl) return;
+  const fee = protocolFeeMap[selectedWizardProtocol] || 800;
+  feeEl.textContent = '₹' + fee.toLocaleString('en-IN');
 }
 
-function goWizardStep(stepNum) {
-  [1, 2, 3, 4].forEach((n) => {
-    document.getElementById(`wiz-step-${n}`)?.classList.toggle('hidden', n !== stepNum);
-    const ind = document.getElementById(`wiz-ind-${n}`);
-    if (ind) ind.className = n <= stepNum ? 'text-obsidian font-bold' : 'text-mutedInk';
-  });
-}
+function submitSingleScreenBooking(e) {
+  e.preventDefault();
+  const select = document.getElementById('wizProtocolSelect');
+  if (select) selectedWizardProtocol = select.value;
 
-function finalizeLuxuryBooking() {
   const name = document.getElementById('wizName').value.trim();
   const phone = document.getElementById('wizPhone').value.trim();
   const date = document.getElementById('wizDate').value;
@@ -627,12 +751,6 @@ function finalizeLuxuryBooking() {
   if (!name || phone.replace(/\D/g, '').length < 10) {
     alert('Please enter your Full Name and valid 10-digit Phone / WhatsApp number.');
     return;
-  }
-
-  const existingCount = getAppointments().filter((a) => a.date === date && a.slot === slot && a.status !== 'Cancelled').length;
-  if (existingCount >= 3) {
-    const proceed = confirm(`Note: ${existingCount} consultations are already scheduled for ${date} (${slot}). Do you still want to request a priority slot?`);
-    if (!proceed) return;
   }
 
   const passId = 'SCH-' + Math.floor(1000 + Math.random() * 9000);
@@ -649,7 +767,6 @@ function finalizeLuxuryBooking() {
   };
 
   latestPassData = apptObj;
-
   const list = getAppointments();
   list.unshift(apptObj);
   saveAppointments(list);
@@ -663,10 +780,19 @@ function finalizeLuxuryBooking() {
     <div><span class="text-gold-light block text-[10px] uppercase">Date &amp; Slot</span><strong>${escapeHtml(date)} • ${escapeHtml(slot)}</strong></div>
   `;
 
-  goWizardStep(4);
+  document.getElementById('singleScreenBookingForm').classList.add('hidden');
+  document.getElementById('bookingPassConfirmation').classList.remove('hidden');
+
   if (window.confetti) {
     confetti({ particleCount: 85, spread: 70, origin: { y: 0.65 }, colors: ['#C5A059', '#E6CE9A', '#11241E', '#FBF9F5'] });
   }
+}
+
+function resetSingleScreenBooking() {
+  document.getElementById('singleScreenBookingForm').reset();
+  document.getElementById('singleScreenBookingForm').classList.remove('hidden');
+  document.getElementById('bookingPassConfirmation').classList.add('hidden');
+  renderWizardTreatments();
 }
 
 function confirmPassViaWhatsApp() {
@@ -810,8 +936,8 @@ function deleteAppointment(passId) {
   deleteAppointmentOnServer(passId);
 }
 
-function openWalkInModal() { document.getElementById('walkInModal').classList.remove('hidden'); }
-function closeWalkInModal() { document.getElementById('walkInModal').classList.add('hidden'); }
+function openWalkInModal() { document.getElementById('walkInModal')?.classList.remove('hidden'); }
+function closeWalkInModal() { document.getElementById('walkInModal')?.classList.add('hidden'); }
 
 function handleWalkInSubmit(e) {
   e.preventDefault();
@@ -1050,7 +1176,7 @@ function escapeHtml(str) {
   return div.innerHTML;
 }
 
-/* ==================== SERVER DATABASE SYNC LAYER (/api) ==================== */
+// ==================== SERVER DATABASE SYNC LAYER (/api) ====================
 async function syncClinicDataFromServer() {
   try {
     const [apptRes, rxRes] = await Promise.all([
@@ -1104,19 +1230,18 @@ async function postPrescriptionToServer(rxObj) {
   } catch (e) {}
 }
 
-/* ==================== LIVE OPEN/CLOSED BADGE (IST) ==================== */
+// ==================== LIVE OPEN/CLOSED BADGE (IST) ====================
 function updateLiveClinicStatusBadge() {
   const badge = document.getElementById('liveClinicStatusBadge');
   if (!badge) return;
 
-  // Convert current time to IST (UTC+5:30)
   const now = new Date();
   const istTime = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
-  const day = istTime.getDay(); // 0 = Sunday, 1-6 = Mon-Sat
+  const day = istTime.getDay();
   const minutes = istTime.getHours() * 60 + istTime.getMinutes();
 
-  const openMinutes = 10 * 60 + 30;  // 10:30 AM
-  const closeMinutes = 20 * 60 + 30; // 8:30 PM
+  const openMinutes = 10 * 60 + 30;
+  const closeMinutes = 20 * 60 + 30;
   const isOpen = day !== 0 && minutes >= openMinutes && minutes < closeMinutes;
 
   if (isOpen) {
@@ -1127,127 +1252,4 @@ function updateLiveClinicStatusBadge() {
     badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider bg-amber-500/15 text-amber-200 border border-amber-400/30 shrink-0';
     badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>${nextText}`;
   }
-}
-
-/* ==================== SINGLE-SCREEN BOOKING HELPERS ==================== */
-function renderWizardTreatments() {
-  const select = document.getElementById('wizProtocolSelect');
-  if (select) {
-    select.innerHTML = wizardProtocolsList.map((p) => {
-      const fee = protocolFeeMap[p] || 800;
-      const selected = p === selectedWizardProtocol ? 'selected' : '';
-      return `<option value="${escapeHtml(p)}" ${selected}>${escapeHtml(p)} — ₹${fee.toLocaleString('en-IN')}</option>`;
-    }).join('');
-    updateBookingFeePreview();
-  }
-}
-
-function updateBookingFeePreview() {
-  const feeEl = document.getElementById('bookingFeePreview');
-  if (!feeEl) return;
-  const fee = protocolFeeMap[selectedWizardProtocol] || 800;
-  feeEl.textContent = '₹' + fee.toLocaleString('en-IN');
-}
-
-function submitSingleScreenBooking(e) {
-  e.preventDefault();
-  const select = document.getElementById('wizProtocolSelect');
-  if (select) selectedWizardProtocol = select.value;
-
-  const name = document.getElementById('wizName').value.trim();
-  const phone = document.getElementById('wizPhone').value.trim();
-  const date = document.getElementById('wizDate').value;
-  const slot = document.getElementById('wizSlot').value;
-  const notes = document.getElementById('wizNotes').value.trim();
-
-  if (!name || phone.replace(/\D/g, '').length < 10) {
-    alert('Please enter your Full Name and valid 10-digit Phone / WhatsApp number.');
-    return;
-  }
-
-  const passId = 'SCH-' + Math.floor(1000 + Math.random() * 9000);
-  const apptObj = {
-    passId,
-    name,
-    phone,
-    protocol: selectedWizardProtocol,
-    date,
-    slot,
-    notes,
-    fee: protocolFeeMap[selectedWizardProtocol] || 800,
-    status: 'Pending'
-  };
-
-  latestPassData = apptObj;
-  const list = getAppointments();
-  list.unshift(apptObj);
-  saveAppointments(list);
-  postAppointmentToServer(apptObj);
-
-  document.getElementById('wizPassId').textContent = `#${passId}`;
-  document.getElementById('wizPassSummary').innerHTML = `
-    <div><span class="text-gold-light block text-[10px] uppercase">Patient</span><strong>${escapeHtml(name)}</strong></div>
-    <div><span class="text-gold-light block text-[10px] uppercase">Phone</span><strong>${escapeHtml(phone)}</strong></div>
-    <div class="sm:col-span-2"><span class="text-gold-light block text-[10px] uppercase">Protocol</span><strong>${escapeHtml(selectedWizardProtocol)}</strong></div>
-    <div><span class="text-gold-light block text-[10px] uppercase">Date &amp; Slot</span><strong>${escapeHtml(date)} • ${escapeHtml(slot)}</strong></div>
-  `;
-
-  document.getElementById('singleScreenBookingForm').classList.add('hidden');
-  document.getElementById('bookingPassConfirmation').classList.remove('hidden');
-
-  if (window.confetti) {
-    confetti({ particleCount: 85, spread: 70, origin: { y: 0.65 }, colors: ['#C5A059', '#E6CE9A', '#11241E', '#FBF9F5'] });
-  }
-}
-
-function resetSingleScreenBooking() {
-  document.getElementById('singleScreenBookingForm').reset();
-  document.getElementById('singleScreenBookingForm').classList.remove('hidden');
-  document.getElementById('bookingPassConfirmation').classList.add('hidden');
-  renderWizardTreatments();
-}
-
-
-function applyHeroLanguage(lang) {
-  currentHeroLang = HERO_TRANSLATIONS[lang] ? lang : 'en';
-  const pack = HERO_TRANSLATIONS[currentHeroLang];
-  const langOrder = ['en', 'mr', 'hi'];
-
-  document.querySelectorAll('#hero-slider .lang-pill').forEach((btn) => {
-    const idx = Array.from(btn.parentElement.children).indexOf(btn);
-    const isActive = langOrder[idx] === currentHeroLang;
-    btn.className = isActive
-      ? 'lang-pill px-3.5 py-1 rounded-full text-xs font-bold bg-brandBlue text-white'
-      : 'lang-pill px-3.5 py-1 rounded-full text-xs font-semibold border border-slate-300 bg-white/90 text-slate-700 hover:border-brandBlue';
-  });
-
-  getHeroSlides().forEach((slide, i) => {
-    const copy = pack.slides[i];
-    if (!copy) return;
-    const h1 = slide.querySelector('h1');
-    const p = slide.querySelector('p');
-    const cta = slide.querySelector('a[href="#booking"]');
-    if (h1) h1.innerHTML = copy.title;
-    if (p) p.innerHTML = copy.sub;
-    if (cta) {
-      cta.innerHTML = `${pack.cta} <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center">&rsaquo;</span>`;
-    }
-  });
-}
-
-function showHeroSlide(index, resetTimer = true) {
-  const slides = getHeroSlides();
-  if (!slides.length) return;
-  currentHeroIndex = ((index % slides.length) + slides.length) % slides.length;
-
-  slides.forEach((slide, i) => {
-    const active = i === currentHeroIndex;
-    slide.classList.toggle('opacity-100', active);
-    slide.classList.toggle('z-10', active);
-    slide.classList.toggle('opacity-0', !active);
-    slide.classList.toggle('z-0', !active);
-    slide.classList.toggle('pointer-events-none', !active);
-  });
-
-  if (resetTimer) startHeroAutoPlay();
 }
