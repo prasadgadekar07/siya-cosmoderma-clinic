@@ -234,6 +234,12 @@
       position: sticky;
       top: 16px;
     } 
+
+    #panelRx[style*="display: none"],
+#panelQueue[style*="display: none"],
+#panelArchive[style*="display: none"] {
+  display: none !important;
+}
   </style>
 </head>
 <body>
@@ -338,8 +344,6 @@
                 <button type="button" class="btn dark" style="width:100%;" onclick="addMed()">+ Add Medicine</button>
               </div>
             </div>
-            <div id="medList"></div>
-          </div>
             <div id="medList"></div>
           </div>
 
