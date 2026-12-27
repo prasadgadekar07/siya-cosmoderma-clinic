@@ -190,7 +190,7 @@
         box-shadow: none !important;
         page-break-after: avoid;
       }
-    } 
+    }
 
     .med-search-wrap { position: relative; }
     .med-dropdown {
@@ -220,9 +220,7 @@
     .med-opt strong { display: block; color: var(--ink); }
     .med-opt small { color: var(--muted); font-size: 0.74rem; }
 
-.grid-split > .card {
-      min-width: 0;
-    }
+    .grid-split > .card { min-width: 0; }
     .grid-split .form-grid > div,
     .grid-split .form-grid input,
     .grid-split .form-grid select,
@@ -230,22 +228,23 @@
       min-width: 0;
       max-width: 100%;
     }
-    .rx-preview-col {
-      position: sticky;
-      top: 16px;
-    } 
+    .rx-preview-col { position: sticky; top: 16px; }
 
     #panelRx[style*="display: none"],
-#panelQueue[style*="display: none"],
-#panelArchive[style*="display: none"] {
-  display: none !important;
-}
+    #panelQueue[style*="display: none"],
+    #panelArchive[style*="display: none"],
+    #panelHistory[style*="display: none"] {
+      display: none !important;
+    }
+    .history-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .history-bar input { max-width: 280px; }
+    .history-names { margin-bottom: 14px; font-size: 0.88rem; color: var(--muted); }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div id="loginView" class="card" style="max-width:400px;margin:64px auto;">
-      <h2>Dr. Vaishnavi Gayake — Portal</h2>
+      <h2>Dr. Vaishnavi Gayke — Portal</h2>
       <p style="color:var(--muted);font-size:0.86rem;margin:4px 0 12px;">Siya Cosmoderma Hub (Kannad)</p>
       <form id="loginForm">
         <label for="docPass">Clinic Passcode</label>
@@ -264,6 +263,7 @@
           <input type="date" id="filterDate" style="width:auto;" />
           <button class="btn" onclick="loadQueue()">Refresh</button>
           <button class="btn secondary" onclick="loadQueue('all')">Show All</button>
+          <button class="btn secondary" onclick="downloadBackup()">Backup JSON</button>
           <button class="btn secondary" onclick="logout()">Lock</button>
           <a href="index.html" class="btn secondary" style="text-decoration:none;">Website</a>
         </div>
@@ -279,6 +279,7 @@
         <button class="tab-btn active" id="tabRx" onclick="switchTab('rx')">Rx Studio &amp; Print</button>
         <button class="tab-btn" id="tabQueue" onclick="switchTab('queue')">Appointments Queue</button>
         <button class="tab-btn" id="tabArchive" onclick="switchTab('archive')">Saved Prescriptions</button>
+        <button class="tab-btn" id="tabHistory" onclick="switchTab('history')">Patient History</button>
       </div>
 
       <div id="panelRx" class="grid-split">
@@ -365,7 +366,7 @@
           </div>
         </div>
 
-       <!-- Live A4 Sheet with real <img> template -->
+        <!-- Live A4 Sheet with real <img> template -->
         <div class="card rx-preview-col">
           <div class="rx-viewport">
             <div class="rx-sheet" id="rxSheet">
@@ -409,6 +410,28 @@
           <tbody id="archiveBody"></tbody>
         </table>
       </div>
+
+      <div id="panelHistory" class="card no-print" style="display:none;">
+        <div class="history-bar">
+          <input type="tel" id="historyPhone" placeholder="Search patient by phone number" />
+          <button type="button" class="btn" onclick="searchPatientHistory()">Search History</button>
+        </div>
+        <div id="historyNames" class="history-names"></div>
+        <h3 style="margin-bottom:8px;">Appointments (Newest First)</h3>
+        <div style="overflow-x:auto;margin-bottom:18px;">
+          <table>
+            <thead><tr><th>Pass</th><th>Name</th><th>Concern</th><th>Date &amp; Slot</th><th>Status</th></tr></thead>
+            <tbody id="historyApptsBody"></tbody>
+          </table>
+        </div>
+        <h3 style="margin-bottom:8px;">Saved Prescriptions (Newest First)</h3>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Rx ID</th><th>Date</th><th>Patient</th><th>Diagnosis</th><th>Action</th></tr></thead>
+            <tbody id="historyRxBody"></tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -427,6 +450,8 @@
       (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     let meds = [];
     let queueCache = [];
+    let archiveCache = [];
+    let historyRxCache = [];
     let rxCounter = 1001;
 
     const chipsEl = document.getElementById('quickChips');
@@ -448,7 +473,7 @@
     document.getElementById('rxDate').value = todayISO;
 
     function switchTab(tab) {
-      ['rx', 'queue', 'archive'].forEach(t => {
+      ['rx', 'queue', 'archive', 'history'].forEach(t => {
         document.getElementById('panel' + t[0].toUpperCase() + t.slice(1)).style.display =
           t === tab ? (t === 'rx' ? 'grid' : 'block') : 'none';
         document.getElementById('tab' + t[0].toUpperCase() + t.slice(1)).classList.toggle('active', t === tab);
@@ -456,7 +481,8 @@
       if (tab === 'queue') loadQueue();
       if (tab === 'archive') loadArchive();
     }
-let medSearchTimer = null;
+
+    let medSearchTimer = null;
 
     function searchMeds(query) {
       clearTimeout(medSearchTimer);
@@ -510,6 +536,7 @@ let medSearchTimer = null;
         if (dd) dd.classList.remove('show');
       }
     });
+
     function addMed() {
       const name = document.getElementById('medName').value.trim();
       if (!name) return;
@@ -658,7 +685,6 @@ let medSearchTimer = null;
       });
     }
 
-    let archiveCache = [];
     async function loadArchive() {
       const res = await fetch('/api/prescriptions', { headers: { Authorization: 'Bearer ' + token } });
       if (res.status === 401) return logout();
@@ -669,6 +695,63 @@ let medSearchTimer = null;
         esc(rx.patientName) + '</td><td>' + esc(rx.diagnosis || '—') + '</td>' +
         '<td><button class="btn secondary" onclick="reopenRx(archiveCache[' + i + '])">Load</button></td></tr>'
       ).join('') || '<tr><td colspan="5">No saved prescriptions yet.</td></tr>';
+    }
+
+    async function searchPatientHistory() {
+      const phone = document.getElementById('historyPhone').value.trim();
+      if (!phone) return alert('Enter a phone number.');
+      const res = await fetch(`/api/doctor/patient-history?phone=${encodeURIComponent(phone)}`, {
+        headers: { Authorization: 'Bearer ' + token }
+      });
+      if (res.status === 401) return logout();
+      const data = await res.json();
+      if (!res.ok) return alert(data.error || 'Could not load patient history.');
+
+      const names = Array.isArray(data.names) ? data.names : [];
+      document.getElementById('historyNames').innerHTML = names.length
+        ? `<strong>Patients on this phone:</strong> ${names.map((n) => esc(n)).join(', ')}`
+        : 'No records found for this phone number.';
+
+      const appts = Array.isArray(data.appointments) ? data.appointments : [];
+      document.getElementById('historyApptsBody').innerHTML = appts.map((r) => `
+        <tr>
+          <td><strong>${esc(r.pass_code)}</strong></td>
+          <td>${esc(r.name)}</td>
+          <td>${esc(r.concern)}</td>
+          <td>${esc(r.date)} &bull; ${esc(r.slot)}</td>
+          <td>${esc(r.status)}</td>
+        </tr>
+      `).join('') || '<tr><td colspan="5">No appointments for this phone.</td></tr>';
+
+      historyRxCache = Array.isArray(data.prescriptions) ? data.prescriptions : [];
+      document.getElementById('historyRxBody').innerHTML = historyRxCache.map((rx, i) => `
+        <tr>
+          <td><strong>${esc(rx.rxId)}</strong></td>
+          <td>${esc(rx.date)}</td>
+          <td>${esc(rx.patientName)}</td>
+          <td>${esc(rx.diagnosis || '—')}</td>
+          <td><button class="btn secondary" onclick="reopenRx(historyRxCache[${i}])">Load</button></td>
+        </tr>
+      `).join('') || '<tr><td colspan="5">No saved prescriptions for this phone.</td></tr>';
+    }
+
+    async function downloadBackup() {
+      const res = await fetch('/api/doctor/backup', {
+        headers: { Authorization: 'Bearer ' + token }
+      });
+      if (res.status === 401) return logout();
+      if (!res.ok) return alert('Could not download backup.');
+      const data = await res.json();
+      const dateStamp = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `siya-cosmoderma-backup-${dateStamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
     }
 
     function reopenRx(rx) {

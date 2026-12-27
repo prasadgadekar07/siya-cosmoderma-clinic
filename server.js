@@ -11,6 +11,12 @@ if (!ADMIN_PIN || !DOCTOR_TOKEN_SECRET) {
   throw new Error('Set ADMIN_PIN and DOCTOR_TOKEN_SECRET in your environment or .env file');
 }
 
+const SESSION_CAPACITY = 10;
+const SESSIONS = [
+  { slot: 'Morning (10:30 AM - 1:30 PM)', endMinutes: 13 * 60 + 30 },
+  { slot: 'Evening (5:30 PM - 8:30 PM)', endMinutes: 20 * 60 + 30 }
+];
+
 // Set TRUST_PROXY=1 when hosted behind a proxy (Render, Railway, etc.)
 if (TRUST_PROXY) app.set('trust proxy', Number(TRUST_PROXY));
 app.use(express.json({ limit: '50kb' }));
@@ -18,21 +24,30 @@ app.use(express.static(path.join(__dirname, 'public'))); // only public files
 
 // ---------- Database (SQLite locally, PostgreSQL if DATABASE_URL is set) ----------
 let query; // query(sql with ? placeholders, params) -> Promise<rows>
+let pgPool = null;
+let sqliteDb = null;
+let sqliteLock = Promise.resolve();
+
+function withSqliteLock(fn) {
+  const next = sqliteLock.then(fn, fn);
+  sqliteLock = next.catch(() => {});
+  return next;
+}
 
 async function initDatabase() {
   if (DATABASE_URL) {
     const { Pool } = require('pg');
-    const pool = new Pool({ connectionString: DATABASE_URL, ssl: { rejectUnauthorized: false } });
+    pgPool = new Pool({ connectionString: DATABASE_URL, ssl: { rejectUnauthorized: false } });
     query = async (sql, params = []) => {
       let i = 0;
-      const { rows } = await pool.query(sql.replace(/\?/g, () => `$${++i}`), params);
+      const { rows } = await pgPool.query(sql.replace(/\?/g, () => `$${++i}`), params);
       return rows;
     };
   } else {
     const sqlite3 = require('sqlite3');
-    const db = new sqlite3.Database(path.join(__dirname, 'clinic.db'));
+    sqliteDb = new sqlite3.Database(path.join(__dirname, 'clinic.db'));
     query = (sql, params = []) => new Promise((resolve, reject) => {
-      db.all(sql, params, (err, rows) => (err ? reject(err) : resolve(rows)));
+      sqliteDb.all(sql, params, (err, rows) => (err ? reject(err) : resolve(rows)));
     });
   }
 
@@ -48,9 +63,76 @@ async function initDatabase() {
     followUpDate TEXT, createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP)`);
 }
 
+async function runBookingTx(fn) {
+  if (pgPool) {
+    const client = await pgPool.connect();
+    const txQuery = async (sql, params = []) => {
+      let i = 0;
+      const { rows } = await client.query(sql.replace(/\?/g, () => `$${++i}`), params);
+      return rows;
+    };
+    try {
+      await client.query('BEGIN');
+      const result = await fn(txQuery);
+      await client.query('COMMIT');
+      return result;
+    } catch (err) {
+      await client.query('ROLLBACK').catch(() => {});
+      throw err;
+    } finally {
+      client.release();
+    }
+  }
+
+  return withSqliteLock(async () => {
+    const run = (sql, params = []) => new Promise((resolve, reject) => {
+      sqliteDb.run(sql, params, function onRun(err) {
+        if (err) reject(err);
+        else resolve(this);
+      });
+    });
+    const all = (sql, params = []) => new Promise((resolve, reject) => {
+      sqliteDb.all(sql, params, (err, rows) => (err ? reject(err) : resolve(rows)));
+    });
+    await run('BEGIN IMMEDIATE');
+    try {
+      const result = await fn(all);
+      await run('COMMIT');
+      return result;
+    } catch (err) {
+      await run('ROLLBACK').catch(() => {});
+      throw err;
+    }
+  });
+}
+
 // ---------- Helpers ----------
 const text = (v, max = 200) => String(v ?? '').trim().slice(0, max);
+const digitsOnly = (v) => String(v ?? '').replace(/\D/g, '');
 const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+
+function kolkataMinutesNow() {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kolkata',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false
+  }).formatToParts(new Date());
+  const h = Number(parts.find((p) => p.type === 'hour')?.value || 0);
+  const m = Number(parts.find((p) => p.type === 'minute')?.value || 0);
+  return h * 60 + m;
+}
+
+function isValidIsoDate(d) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return false;
+  const dt = new Date(`${d}T00:00:00Z`);
+  return !Number.isNaN(dt.getTime()) && dt.toISOString().slice(0, 10) === d;
+}
+
+function isSundayIso(d) {
+  return new Date(`${d}T00:00:00Z`).getUTCDay() === 0;
+}
+
 const hmac = (v) => crypto.createHmac('sha256', DOCTOR_TOKEN_SECRET).update(v).digest('base64url');
 const safeEqual = (a, b) => {
   const x = Buffer.from(a);
@@ -73,6 +155,52 @@ function requireDoctorAuth(req, res, next) {
 
 const limiter = (limit) => rateLimit({ windowMs: 15 * 60 * 1000, limit });
 
+async function getSlotsForDate(dateStr, execQuery = query) {
+  const todayStr = today();
+  const nowMins = kolkataMinutesNow();
+  const isPast = dateStr < todayStr;
+  const isToday = dateStr === todayStr;
+  const isSunday = isSundayIso(dateStr);
+
+  const rows = await execQuery(
+    `SELECT slot, COUNT(*) AS cnt FROM appointments
+     WHERE date = ? AND status <> 'Cancelled'
+     GROUP BY slot`,
+    [dateStr]
+  );
+  const counts = Object.fromEntries(rows.map((r) => [r.slot, Number(r.cnt || 0)]));
+
+  const slots = SESSIONS.map((s) => {
+    const booked = counts[s.slot] || 0;
+    const endedToday = isToday && nowMins >= s.endMinutes;
+    const closed = isPast || isSunday || endedToday;
+    const remaining = closed ? 0 : Math.max(0, SESSION_CAPACITY - booked);
+    return {
+      slot: s.slot,
+      capacity: SESSION_CAPACITY,
+      remaining,
+      full: !closed && remaining === 0,
+      closed
+    };
+  });
+
+  return {
+    date: dateStr,
+    blocked: isPast || isSunday,
+    reason: isPast ? 'Past date' : isSunday ? 'Closed on Sundays' : null,
+    slots
+  };
+}
+
+// ---------- Public: slots ----------
+app.get('/api/slots', handle(async (req, res) => {
+  const dateStr = text(req.query.date, 10) || today();
+  if (!isValidIsoDate(dateStr)) {
+    return res.status(400).json({ error: 'Invalid date format (use YYYY-MM-DD)' });
+  }
+  res.json(await getSlotsForDate(dateStr));
+}));
+
 // ---------- Doctor login ----------
 app.post('/api/doctor/login', limiter(5), (req, res) => {
   if (!safeEqual(text(req.body?.passcode), ADMIN_PIN)) {
@@ -88,16 +216,55 @@ app.post('/api/appointments', limiter(10), handle(async (req, res) => {
   const name = text(b.name, 80);
   const phone = text(b.phone, 20);
   const protocol = text(b.protocol, 100);
-  if (!name || phone.replace(/\D/g, '').length < 10 || !protocol) {
+  const dateStr = text(b.date, 10) || today();
+  const slot = text(b.slot, 60);
+
+  if (!name || digitsOnly(phone).length < 10 || !protocol) {
     return res.status(400).json({ error: 'Name, 10-digit phone and concern are required' });
   }
+  if (!isValidIsoDate(dateStr)) {
+    return res.status(400).json({ error: 'Invalid appointment date' });
+  }
+  if (dateStr < today()) {
+    return res.status(400).json({ error: 'Past dates are not available' });
+  }
+  if (isSundayIso(dateStr)) {
+    return res.status(400).json({ error: 'Clinic is closed on Sundays' });
+  }
+
+  const sessionMeta = SESSIONS.find((s) => s.slot === slot);
+  if (!sessionMeta) {
+    return res.status(400).json({ error: 'Invalid session slot' });
+  }
+  if (dateStr === today() && kolkataMinutesNow() >= sessionMeta.endMinutes) {
+    return res.status(409).json({ error: 'Selected session has already ended for today' });
+  }
+
   const passId = 'SCH-' + crypto.randomBytes(4).toString('hex').toUpperCase();
-  await query(
-    `INSERT INTO appointments (passId, name, phone, protocol, date, slot, notes, fee, status)
-     VALUES (?, ?, ?, ?, ?, ?, ?, 800, 'Pending')`,
-    [passId, name, phone, protocol, text(b.date, 10) || today(), text(b.slot, 60) || 'Morning', text(b.notes, 500)]
-  );
-  res.status(201).json({ success: true, passId });
+  const notes = text(b.notes, 500);
+
+  const txResult = await runBookingTx(async (txQuery) => {
+    const rows = await txQuery(
+      `SELECT COUNT(*) AS cnt FROM appointments
+       WHERE date = ? AND slot = ? AND status <> 'Cancelled'`,
+      [dateStr, slot]
+    );
+    const booked = Number(rows[0]?.cnt || 0);
+    if (booked >= SESSION_CAPACITY) {
+      return { full: true };
+    }
+    await txQuery(
+      `INSERT INTO appointments (passId, name, phone, protocol, date, slot, notes, fee, status)
+       VALUES (?, ?, ?, ?, ?, ?, ?, 800, 'Pending')`,
+      [passId, name, phone, protocol, dateStr, slot, notes]
+    );
+    return { full: false, passId };
+  });
+
+  if (txResult.full) {
+    return res.status(409).json({ error: 'Selected session is full for this date' });
+  }
+  res.status(201).json({ success: true, passId: txResult.passId });
 }));
 
 // ---------- Doctor: appointments ----------
@@ -121,6 +288,63 @@ app.patch('/api/doctor/appointments/:id', requireDoctorAuth, handle(async (req, 
     [status ?? null, doctor_notes == null ? null : text(doctor_notes, 1000), Number(req.params.id) || 0]
   );
   res.json({ success: true });
+}));
+
+// ---------- Doctor: patient history ----------
+app.get('/api/doctor/patient-history', requireDoctorAuth, handle(async (req, res) => {
+  const targetDigits = digitsOnly(req.query.phone);
+  if (targetDigits.length < 6) {
+    return res.status(400).json({ error: 'Enter a valid phone number' });
+  }
+
+  const allAppts = await query(
+    `SELECT id, passId AS "pass_code", name, phone, protocol AS "concern", date, slot, status,
+     notes AS "doctor_notes", createdAt AS "createdAt"
+     FROM appointments ORDER BY id DESC`
+  );
+  const allRx = await query(
+    `SELECT id, rxId AS "rxId", date, patientName AS "patientName", ageGender AS "ageGender", phone,
+     diagnosis, medicationsJson AS "medicationsJson", advice, followUpDate AS "followUpDate",
+     createdAt AS "createdAt"
+     FROM prescriptions ORDER BY id DESC`
+  );
+
+  const appointments = allAppts.filter((r) => digitsOnly(r.phone) === targetDigits);
+  const prescriptions = allRx
+    .filter((r) => digitsOnly(r.phone) === targetDigits)
+    .map(({ medicationsJson, ...r }) => ({ ...r, medications: JSON.parse(medicationsJson || '[]') }));
+
+  const names = Array.from(new Set([
+    ...appointments.map((r) => r.name).filter(Boolean),
+    ...prescriptions.map((r) => r.patientName).filter(Boolean)
+  ]));
+
+  res.json({ phone: targetDigits, names, appointments, prescriptions });
+}));
+
+// ---------- Doctor: backup ----------
+app.get('/api/doctor/backup', requireDoctorAuth, handle(async (req, res) => {
+  const appointments = await query(
+    `SELECT id, passId AS "pass_code", name, phone, protocol AS "concern", date, slot, fee, status,
+     notes AS "doctor_notes", createdAt AS "createdAt"
+     FROM appointments ORDER BY id DESC`
+  );
+  const rxRows = await query(
+    `SELECT id, rxId AS "rxId", date, patientName AS "patientName", ageGender AS "ageGender", phone,
+     diagnosis, medicationsJson AS "medicationsJson", advice, followUpDate AS "followUpDate",
+     createdAt AS "createdAt"
+     FROM prescriptions ORDER BY id DESC`
+  );
+  const prescriptions = rxRows.map(({ medicationsJson, ...r }) => ({
+    ...r,
+    medications: JSON.parse(medicationsJson || '[]')
+  }));
+
+  res.json({
+    exportedAt: new Date().toISOString(),
+    appointments,
+    prescriptions
+  });
 }));
 
 // ---------- Doctor: prescriptions ----------
