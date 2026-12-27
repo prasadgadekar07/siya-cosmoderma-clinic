@@ -308,7 +308,23 @@
   display: block;
 }
 
+.admin-footer-link {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #0d6efd;
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-decoration: none !important;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
 
+.admin-footer-link:hover {
+  background: #0b5ed7;
+  transform: translateY(-1px);
+}
 
   </style>
 </head>
@@ -572,7 +588,7 @@
           <a href="#top">Privacy Policy</a>
           <a href="#top">Terms of Service</a>
           <a href="#top">Refund Policy</a>
-          <a href="admin.html">Admin Portal</a>
+          <a href="admin.html" class="admin-footer-link">Admin Portal</a>
         </div>
         <div>
           <h4>Hours</h4>
