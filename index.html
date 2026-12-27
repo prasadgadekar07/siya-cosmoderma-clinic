@@ -93,26 +93,26 @@
     </div>
   </header>
 
-  <!-- ==================== 1. SPLIT HERO SLIDER (CLEAR PHOTO + CRISP TEXT) ==================== -->
+  <!-- ==================== 1. FULL-BLEED BACKGROUND HERO SLIDER ==================== -->
   <section id="hero-slider" class="relative overflow-hidden bg-white border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div class="relative min-h-[540px] lg:min-h-[600px] w-full">
 
-      <!-- Language Switcher Row -->
-      <div class="flex flex-wrap items-center gap-2 mb-6">
-        <button type="button" onclick="setHeroLang('en')" class="lang-pill px-3.5 py-1 rounded-full text-xs font-bold bg-brandBlue text-white">English</button>
-        <button type="button" onclick="setHeroLang('mr')" class="lang-pill px-3.5 py-1 rounded-full text-xs font-semibold border border-slate-300 text-slate-700 hover:border-brandBlue">मराठी</button>
-        <button type="button" onclick="setHeroLang('hi')" class="lang-pill px-3.5 py-1 rounded-full text-xs font-semibold border border-slate-300 text-slate-700 hover:border-brandBlue">हिन्दी</button>
-      </div>
+      <!-- Slide 1: Pigmentation / Skin -->
+      <div class="hero-slide absolute inset-0 opacity-100 z-10 transition-opacity duration-700 flex items-center" data-slide="0">
+        <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=1600&q=85" alt="Pigmentation care at Siya Cosmoderma" class="absolute inset-0 w-full h-full object-cover object-[75%_25%]" />
+        <div class="hero-bg-fade absolute inset-0"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 w-full">
+          <div class="max-w-xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="setHeroLang('en')" class="lang-pill px-3.5 py-1 rounded-full text-xs font-bold bg-brandBlue text-white">English</button>
+              <button type="button" onclick="setHeroLang('mr')" class="lang-pill px-3.5 py-1 rounded-full text-xs font-semibold border border-slate-300 bg-white/90 text-slate-700 hover:border-brandBlue">मराठी</button>
+              <button type="button" onclick="setHeroLang('hi')" class="lang-pill px-3.5 py-1 rounded-full text-xs font-semibold border border-slate-300 bg-white/90 text-slate-700 hover:border-brandBlue">हिन्दी</button>
+            </div>
 
-      <div class="relative min-h-[460px] lg:min-h-[520px]">
-
-        <!-- Slide 1: Pigmentation -->
-        <div class="hero-slide grid grid-cols-1 lg:grid-cols-12 gap-8 items-center transition-opacity duration-700" data-slide="0">
-          <div class="lg:col-span-6 space-y-5">
-            <h1 id="heroTitle0" class="text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-brandInk leading-[1.08] tracking-tight">
+            <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-brandInk leading-[1.08] tracking-tight">
               Treat your <span class="text-brandBlue">Pigmentation</span> at its root.
             </h1>
-            <p id="heroSub0" class="text-base sm:text-lg text-brandMuted leading-relaxed max-w-xl">
+            <p class="text-base sm:text-lg text-brandMuted leading-relaxed">
               Dermatologist-led care by <strong>Dr. Vaishnavi Gayake</strong> at Siya Cosmoderma Hub Clinic, Kannad, to help you understand what&rsquo;s happening with your skin and treat it properly.
             </p>
             <div class="flex items-center gap-2 text-sm font-semibold text-brandInk">
@@ -125,21 +125,25 @@
               </a>
             </div>
           </div>
-
-          <div class="lg:col-span-6">
-            <div class="relative rounded-2xl overflow-hidden border border-slate-200 shadow-sm aspect-[16/10] bg-slate-100">
-              <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=1400&q=85" alt="Pigmentation care at Siya Cosmoderma" class="w-full h-full object-cover object-top" />
-            </div>
-          </div>
         </div>
+      </div>
 
-        <!-- Slide 2: Acne -->
-        <div class="hero-slide hidden grid-cols-1 lg:grid-cols-12 gap-8 items-center transition-opacity duration-700" data-slide="1">
-          <div class="lg:col-span-6 space-y-5">
+      <!-- Slide 2: Acne -->
+      <div class="hero-slide absolute inset-0 opacity-0 z-0 pointer-events-none transition-opacity duration-700 flex items-center" data-slide="1">
+        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1600&q=85" alt="Acne and skin care" class="absolute inset-0 w-full h-full object-cover object-[75%_25%]" />
+        <div class="hero-bg-fade absolute inset-0"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 w-full">
+          <div class="max-w-xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="setHeroLang('en')" class="lang-pill px-3.5 py-1 rounded-full text-xs font-bold bg-brandBlue text-white">English</button>
+              <button type="button" onclick="setHeroLang('mr')" class="lang-pill px-3.5 py-1 rounded-full text-xs font-semibold border border-slate-300 bg-white/90 text-slate-700 hover:border-brandBlue">मराठी</button>
+              <button type="button" onclick="setHeroLang('hi')" class="lang-pill px-3.5 py-1 rounded-full text-xs font-semibold border border-slate-300 bg-white/90 text-slate-700 hover:border-brandBlue">हिन्दी</button>
+            </div>
+
             <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-brandInk leading-[1.08] tracking-tight">
               Treat your <span class="text-brandBlue">Acne</span> at its root.
             </h1>
-            <p class="text-base sm:text-lg text-brandMuted leading-relaxed max-w-xl">
+            <p class="text-base sm:text-lg text-brandMuted leading-relaxed">
               Targeted clinical protocols by <strong>Dr. Vaishnavi Gayake</strong> to calm active breakouts, fade marks, and protect your skin barrier.
             </p>
             <div class="flex items-center gap-2 text-sm font-semibold text-brandInk">
@@ -152,21 +156,25 @@
               </a>
             </div>
           </div>
-
-          <div class="lg:col-span-6">
-            <div class="relative rounded-2xl overflow-hidden border border-slate-200 shadow-sm aspect-[16/10] bg-slate-100">
-              <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1400&q=85" alt="Acne and skin care" class="w-full h-full object-cover object-top" />
-            </div>
-          </div>
         </div>
+      </div>
 
-        <!-- Slide 3: Hair & Scalp -->
-        <div class="hero-slide hidden grid-cols-1 lg:grid-cols-12 gap-8 items-center transition-opacity duration-700" data-slide="2">
-          <div class="lg:col-span-6 space-y-5">
+      <!-- Slide 3: Hair Fall -->
+      <div class="hero-slide absolute inset-0 opacity-0 z-0 pointer-events-none transition-opacity duration-700 flex items-center" data-slide="2">
+        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1600&q=85" alt="Hair and scalp care" class="absolute inset-0 w-full h-full object-cover object-[75%_25%]" />
+        <div class="hero-bg-fade absolute inset-0"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 w-full">
+          <div class="max-w-xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="setHeroLang('en')" class="lang-pill px-3.5 py-1 rounded-full text-xs font-bold bg-brandBlue text-white">English</button>
+              <button type="button" onclick="setHeroLang('mr')" class="lang-pill px-3.5 py-1 rounded-full text-xs font-semibold border border-slate-300 bg-white/90 text-slate-700 hover:border-brandBlue">मराठी</button>
+              <button type="button" onclick="setHeroLang('hi')" class="lang-pill px-3.5 py-1 rounded-full text-xs font-semibold border border-slate-300 bg-white/90 text-slate-700 hover:border-brandBlue">हिन्दी</button>
+            </div>
+
             <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-brandInk leading-[1.08] tracking-tight">
               Treat your <span class="text-brandBlue">Hair Fall</span> at its root.
             </h1>
-            <p class="text-base sm:text-lg text-brandMuted leading-relaxed max-w-xl">
+            <p class="text-base sm:text-lg text-brandMuted leading-relaxed">
               Scalp diagnostics, dandruff management, and medical hair restoration tailored for Indian skin and hair.
             </p>
             <div class="flex items-center gap-2 text-sm font-semibold text-brandInk">
@@ -179,21 +187,17 @@
               </a>
             </div>
           </div>
-
-          <div class="lg:col-span-6">
-            <div class="relative rounded-2xl overflow-hidden border border-slate-200 shadow-sm aspect-[16/10] bg-slate-100">
-              <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=85" alt="Hair and scalp care" class="w-full h-full object-cover object-top" />
-            </div>
-          </div>
         </div>
-
-        <!-- Subtle Prev/Next Controls -->
-        <button type="button" onclick="prevHeroSlide()" aria-label="Previous slide" class="hidden sm:flex absolute -left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white border border-slate-200 shadow items-center justify-center text-brandInk hover:border-brandBlue">&lsaquo;</button>
-        <button type="button" onclick="nextHeroSlide()" aria-label="Next slide" class="hidden sm:flex absolute -right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white border border-slate-200 shadow items-center justify-center text-brandInk hover:border-brandBlue">&rsaquo;</button>
       </div>
 
-      <!-- Bottom 3 Trust Badges -->
-      <div class="grid grid-cols-3 gap-4 max-w-xl mt-8 pt-4 border-t border-slate-100 text-center">
+      <!-- Prev / Next Arrows -->
+      <button type="button" onclick="prevHeroSlide()" aria-label="Previous slide" class="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/90 border border-slate-200 shadow items-center justify-center text-brandInk hover:border-brandBlue">&lsaquo;</button>
+      <button type="button" onclick="nextHeroSlide()" aria-label="Next slide" class="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/90 border border-slate-200 shadow items-center justify-center text-brandInk hover:border-brandBlue">&rsaquo;</button>
+    </div>
+
+    <!-- Bottom Trust Strip -->
+    <div class="relative z-10 bg-white border-t border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 grid grid-cols-3 gap-4 max-w-2xl text-center">
         <div class="flex flex-col items-center gap-1">
           <i data-lucide="shield-check" class="w-5 h-5 text-brandBlue"></i>
           <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-600">Dermatologist Reviewed</span>
@@ -206,56 +210,6 @@
           <i data-lucide="lock" class="w-5 h-5 text-brandBlue"></i>
           <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-600">Private &amp; Secure</span>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 2. QUICK CONDITION PHOTO CARDS ==================== -->
-  <section id="conditions" class="py-12 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex overflow-x-auto no-scrollbar gap-4 pb-2 snap-x">
-        <a href="#booking" onclick="preselectProtocol('01 • Medical Acne & Scar Remodeling')" class="snap-start shrink-0 w-48 rounded-2xl border border-slate-200 overflow-hidden bg-white hover:shadow-md hover:border-brandBlue transition group">
-          <img src="images/cond-acne.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=600&q=80';" alt="Acne or Pimples" class="w-full h-32 object-cover group-hover:scale-105 transition" />
-          <div class="p-3.5 flex items-center justify-between text-xs font-bold text-brandInk">
-            <span>Acne or Pimples</span><i data-lucide="chevron-right" class="w-4 h-4 text-brandBlue"></i>
-          </div>
-        </a>
-
-        <a href="#booking" onclick="preselectProtocol('02 • Melasma & Cellular Brightening')" class="snap-start shrink-0 w-48 rounded-2xl border border-slate-200 overflow-hidden bg-white hover:shadow-md hover:border-brandBlue transition group">
-          <img src="images/cond-spots.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=600&q=80';" alt="Dark Spots or Patches" class="w-full h-32 object-cover group-hover:scale-105 transition" />
-          <div class="p-3.5 flex items-center justify-between text-xs font-bold text-brandInk">
-            <span>Dark Spots or Patches</span><i data-lucide="chevron-right" class="w-4 h-4 text-brandBlue"></i>
-          </div>
-        </a>
-
-        <a href="#booking" onclick="preselectProtocol('00 • Private Dermatology Consultation')" class="snap-start shrink-0 w-48 rounded-2xl border border-slate-200 overflow-hidden bg-white hover:shadow-md hover:border-brandBlue transition group">
-          <img src="images/cond-eczema.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80';" alt="Eczema / Dermatitis" class="w-full h-32 object-cover group-hover:scale-105 transition" />
-          <div class="p-3.5 flex items-center justify-between text-xs font-bold text-brandInk">
-            <span>Eczema / Dermatitis</span><i data-lucide="chevron-right" class="w-4 h-4 text-brandBlue"></i>
-          </div>
-        </a>
-
-        <a href="#booking" onclick="preselectProtocol('00 • Private Dermatology Consultation')" class="snap-start shrink-0 w-48 rounded-2xl border border-slate-200 overflow-hidden bg-white hover:shadow-md hover:border-brandBlue transition group">
-          <img src="images/cond-patches.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80';" alt="Itchy, Red & Circular Patches" class="w-full h-32 object-cover group-hover:scale-105 transition" />
-          <div class="p-3.5 flex items-center justify-between text-xs font-bold text-brandInk">
-            <span>Itchy, Red &amp; Circular Patches</span><i data-lucide="chevron-right" class="w-4 h-4 text-brandBlue"></i>
-          </div>
-        </a>
-
-        <a href="#booking" onclick="preselectProtocol('03 • Hydra-Infusion Glass Skin Ritual')" class="snap-start shrink-0 w-48 rounded-2xl border border-slate-200 overflow-hidden bg-white hover:shadow-md hover:border-brandBlue transition group">
-          <img src="images/cond-dry.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80';" alt="Dry skin or Wrinkles" class="w-full h-32 object-cover group-hover:scale-105 transition" />
-          <div class="p-3.5 flex items-center justify-between text-xs font-bold text-brandInk">
-            <span>Dry skin or Wrinkles</span><i data-lucide="chevron-right" class="w-4 h-4 text-brandBlue"></i>
-          </div>
-        </a>
-
-        <button type="button" onclick="openWhatsAppConcierge()" class="snap-start shrink-0 w-48 rounded-2xl border border-brandBlue/30 bg-brandBlue-light/50 p-5 flex flex-col items-center justify-center text-center gap-2 hover:bg-brandBlue-light transition">
-          <div class="w-11 h-11 rounded-full bg-brandBlue text-white flex items-center justify-center">
-            <i data-lucide="message-circle" class="w-5 h-5"></i>
-          </div>
-          <span class="text-xs font-bold text-brandInk">Not sure?</span>
-          <span class="text-[11px] font-bold text-brandBlue">Chat on WhatsApp &rarr;</span>
-        </button>
       </div>
     </div>
   </section>

@@ -1206,3 +1206,48 @@ function resetSingleScreenBooking() {
   document.getElementById('bookingPassConfirmation').classList.add('hidden');
   renderWizardTreatments();
 }
+
+
+function applyHeroLanguage(lang) {
+  currentHeroLang = HERO_TRANSLATIONS[lang] ? lang : 'en';
+  const pack = HERO_TRANSLATIONS[currentHeroLang];
+  const langOrder = ['en', 'mr', 'hi'];
+
+  document.querySelectorAll('#hero-slider .lang-pill').forEach((btn) => {
+    const idx = Array.from(btn.parentElement.children).indexOf(btn);
+    const isActive = langOrder[idx] === currentHeroLang;
+    btn.className = isActive
+      ? 'lang-pill px-3.5 py-1 rounded-full text-xs font-bold bg-brandBlue text-white'
+      : 'lang-pill px-3.5 py-1 rounded-full text-xs font-semibold border border-slate-300 bg-white/90 text-slate-700 hover:border-brandBlue';
+  });
+
+  getHeroSlides().forEach((slide, i) => {
+    const copy = pack.slides[i];
+    if (!copy) return;
+    const h1 = slide.querySelector('h1');
+    const p = slide.querySelector('p');
+    const cta = slide.querySelector('a[href="#booking"]');
+    if (h1) h1.innerHTML = copy.title;
+    if (p) p.innerHTML = copy.sub;
+    if (cta) {
+      cta.innerHTML = `${pack.cta} <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center">&rsaquo;</span>`;
+    }
+  });
+}
+
+function showHeroSlide(index, resetTimer = true) {
+  const slides = getHeroSlides();
+  if (!slides.length) return;
+  currentHeroIndex = ((index % slides.length) + slides.length) % slides.length;
+
+  slides.forEach((slide, i) => {
+    const active = i === currentHeroIndex;
+    slide.classList.toggle('opacity-100', active);
+    slide.classList.toggle('z-10', active);
+    slide.classList.toggle('opacity-0', !active);
+    slide.classList.toggle('z-0', !active);
+    slide.classList.toggle('pointer-events-none', !active);
+  });
+
+  if (resetTimer) startHeroAutoPlay();
+}
