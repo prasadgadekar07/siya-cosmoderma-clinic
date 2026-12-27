@@ -423,6 +423,8 @@
     ];
 
     let token = sessionStorage.getItem('docToken') || '';
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g,
+      (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     let meds = [];
     let queueCache = [];
     let rxCounter = 1001;
@@ -468,17 +470,17 @@ let medSearchTimer = null;
           const hits = res.ok ? await res.json() : [];
 
           if (!hits.length) {
-            dd.innerHTML = `<div class="med-opt"><small>No match for "${q}" — click "+ Add Medicine" to add it.</small></div>`;
+            dd.innerHTML = `<div class="med-opt"><small>No match for "${esc(q)}" — click "+ Add Medicine" to add it.</small></div>`;
             dd.classList.add('show');
             return;
           }
 
           dd.innerHTML = hits.map((m) => {
-            const encoded = encodeURIComponent(JSON.stringify(m));
+            const encoded = encodeURIComponent(JSON.stringify(m)).replace(/'/g, '%27');
             return `
               <div class="med-opt" onmousedown="pickMedEncoded('${encoded}')">
-                <strong>${m.name}</strong>
-                <small>${m.dosage || '1 - 0 - 1'} &bull; ${m.duration || '15 Days'} &bull; ${m.instr || ''}</small>
+                <strong>${esc(m.name)}</strong>
+                <small>${esc(m.dosage || '1 - 0 - 1')} &bull; ${esc(m.duration || '15 Days')} &bull; ${esc(m.instr)}</small>
               </div>
             `;
           }).join('');
@@ -531,7 +533,7 @@ let medSearchTimer = null;
     function renderMeds() {
       document.getElementById('medList').innerHTML = meds.map((m, i) => `
         <div class="med-pill">
-          <span><strong>${m.name}</strong> (${m.dosage} &bull; ${m.duration})</span>
+          <span><strong>${esc(m.name)}</strong> (${esc(m.dosage)} &bull; ${esc(m.duration)})</span>
           <button type="button" onclick="removeMed(${i})">&times;</button>
         </div>
       `).join('');
@@ -549,7 +551,7 @@ let medSearchTimer = null;
       document.getElementById('outAdvice').textContent = document.getElementById('rxAdvice').value.trim();
 
       document.getElementById('outMeds').innerHTML = meds.length
-        ? meds.map((m, i) => `<tr><td>${i + 1}</td><td>${m.name}</td><td>${m.dosage}</td><td>${m.duration}</td><td>${m.instr}</td></tr>`).join('')
+        ? meds.map((m, i) => `<tr><td>${i + 1}</td><td>${esc(m.name)}</td><td>${esc(m.dosage)}</td><td>${esc(m.duration)}</td><td>${esc(m.instr)}</td></tr>`).join('')
         : '<tr><td colspan="5" style="color:#64748b;font-style:italic;">No medicines added yet.</td></tr>';
     }
 
@@ -568,24 +570,23 @@ let medSearchTimer = null;
     }
 
     async function saveRx() {
+      const val = (id) => document.getElementById(id).value.trim();
       const payload = {
         rxId: document.getElementById('outRxId').textContent,
-        date: document.getElementById('rxDate').value,
-        patientName: document.getElementById('rxName').value.trim(),
-        ageGender: document.getElementById('rxAgeSex').value.trim(),
-        phone: document.getElementById('rxPhone').value.trim(),
-        diagnosis: document.getElementById('rxDiagnosis').value.trim(),
-        medications: meds,
-        advice: document.getElementById('rxAdvice').value.trim(),
-        followUpDate: document.getElementById('rxFollowUp').value
+        date: val('rxDate'), patientName: val('rxName'), ageGender: val('rxAgeSex'),
+        phone: val('rxPhone'), diagnosis: val('rxDiagnosis'), medications: meds,
+        advice: val('rxAdvice'), followUpDate: val('rxFollowUp')
       };
       if (!payload.patientName) return alert('Enter patient name first.');
       const res = await fetch('/api/prescriptions', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
         body: JSON.stringify(payload)
       });
-      alert(res.ok ? 'Prescription saved.' : 'Could not save prescription.');
+      if (res.status === 401) return logout();
+      if (!res.ok) return alert('Could not save prescription. Error ' + res.status);
+      document.getElementById('outRxId').textContent = (await res.json()).rxId;
+      alert('Prescription saved.');
     }
 
     function showPortal() {
@@ -624,10 +625,10 @@ let medSearchTimer = null;
 
       document.getElementById('queueBody').innerHTML = queueCache.map((r, i) => `
         <tr>
-          <td><strong>${r.pass_code || ''}</strong></td>
-          <td>${r.name}<br><small style="color:var(--muted)">${r.phone || ''}</small></td>
-          <td>${r.concern}</td>
-          <td>${r.date ? r.date + '<br>' : ''}${r.slot || ''}</td>
+          <td><strong>${esc(r.pass_code)}</strong></td>
+          <td>${esc(r.name)}<br><small style="color:var(--muted)">${esc(r.phone)}</small></td>
+          <td>${esc(r.concern)}</td>
+          <td>${r.date ? esc(r.date) + '<br>' : ''}${esc(r.slot)}</td>
           <td>
             <select onchange="updateStatus(${r.id}, this.value)">
               ${['Pending','Confirmed','Completed','Cancelled'].map(s => `<option ${r.status===s?'selected':''}>${s}</option>`).join('')}
@@ -657,19 +658,17 @@ let medSearchTimer = null;
       });
     }
 
+    let archiveCache = [];
     async function loadArchive() {
-      const res = await fetch('/api/prescriptions');
+      const res = await fetch('/api/prescriptions', { headers: { Authorization: 'Bearer ' + token } });
+      if (res.status === 401) return logout();
       if (!res.ok) return;
-      const list = await res.json();
-      document.getElementById('archiveBody').innerHTML = list.map(rx => `
-        <tr>
-          <td><strong>${rx.rxId}</strong></td>
-          <td>${rx.date}</td>
-          <td>${rx.patientName}</td>
-          <td>${rx.diagnosis || '—'}</td>
-          <td><button class="btn secondary" onclick='reopenRx(${JSON.stringify(rx)})'>Load</button></td>
-        </tr>
-      `).join('') || '<tr><td colspan="5">No saved prescriptions yet.</td></tr>';
+      archiveCache = await res.json();
+      document.getElementById('archiveBody').innerHTML = archiveCache.map((rx, i) =>
+        '<tr><td><strong>' + esc(rx.rxId) + '</strong></td><td>' + esc(rx.date) + '</td><td>' +
+        esc(rx.patientName) + '</td><td>' + esc(rx.diagnosis || '—') + '</td>' +
+        '<td><button class="btn secondary" onclick="reopenRx(archiveCache[' + i + '])">Load</button></td></tr>'
+      ).join('') || '<tr><td colspan="5">No saved prescriptions yet.</td></tr>';
     }
 
     function reopenRx(rx) {

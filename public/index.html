@@ -770,6 +770,7 @@ async function submitBooking(e) {
       body: JSON.stringify(payload)
     });
     if (!res.ok) throw new Error('API error');
+    const { passId } = await res.json();
 
     if (form) form.reset();
     const today = new Date().toISOString().split('T')[0];
@@ -781,7 +782,7 @@ async function submitBooking(e) {
 
     showBookingToast(
       'Appointment booked successfully',
-      `Pass #${code} for ${name} (${date} • ${slot}). Fields refreshed.`
+      `Pass #${passId} for ${name} (${date} • ${slot}). Fields refreshed.`
     );
   } catch (err) {
     showBookingToast(
