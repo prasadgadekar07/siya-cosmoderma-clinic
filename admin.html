@@ -293,7 +293,10 @@
             </div>
           </div>
 
-          <div class="full med-search-wrap">
+          <div class="med-box">
+            <div class="chips" id="quickChips"></div>
+            <div class="form-grid">
+              <div class="full med-search-wrap">
                 <input
                   id="medName"
                   autocomplete="off"
@@ -303,11 +306,12 @@
                 />
                 <div id="medDropdown" class="med-dropdown"></div>
               </div>
+              <div>
                 <select id="medDosage">
                   <option value="1 - 0 - 1">1 - 0 - 1 (Morning &amp; Night)</option>
                   <option value="1 - 0 - 0">1 - 0 - 0 (Morning Only)</option>
                   <option value="0 - 0 - 1">0 - 0 - 1 (Bedtime)</option>
-                  <option value="Apply Twice Daily (AM & PM)">Apply Twice Daily (AM &amp; PM)</option>
+                  <option value="Apply Twice Daily (AM & PM)">Apply Twice Daily (AM & PM)</option>
                   <option value="Apply Every Morning (Sunscreen)">Apply Every Morning (Sunscreen)</option>
                 </select>
               </div>
@@ -321,6 +325,8 @@
                 <button type="button" class="btn dark" style="width:100%;" onclick="addMed()">+ Add Medicine</button>
               </div>
             </div>
+            <div id="medList"></div>
+          </div>
             <div id="medList"></div>
           </div>
 
