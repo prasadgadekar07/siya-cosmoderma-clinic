@@ -240,14 +240,6 @@
   <!-- 1. Hero Section -->
   <section class="hero" id="top">
     <div class="container">
-      <div class="lang-bar">
-        <button class="lang-pill active" onclick="setHeroLang('en', this)">English</button>
-        <button class="lang-pill" onclick="setHeroLang('hi', this)">हिन्दी</button>
-        <button class="lang-pill" onclick="setHeroLang('mr', this)">मराठी</button>
-        <button class="lang-pill" onclick="setHeroLang('gu', this)">ગુજરાતી</button>
-        <button class="lang-pill" onclick="setHeroLang('kn', this)">ಕನ್ನಡ</button>
-        <button class="lang-pill" onclick="setHeroLang('ta', this)">தமிழ்</button>
-      </div>
 
       <div class="hero-grid">
         <div>
@@ -586,14 +578,6 @@
       document.querySelectorAll('.hero-dot').forEach((d, idx) => d.classList.toggle('active', idx === heroIdx));
     }
     setInterval(() => goHero(heroIdx + 1), 4500);
-
-    function setHeroLang(code, btn) {
-      document.querySelectorAll('.lang-pill').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('heroSub').textContent = code === 'en'
-        ? 'Dermatologist-led clinical care + skin intelligence to help you understand what is happening with your skin and treat it properly.'
-        : 'Dermatologist-led clinical care with localized patient support (English UI active).';
-    }
 
     function openCondition(key) {
       const d = conditionData[key];
