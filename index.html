@@ -159,12 +159,45 @@
     /* 6. Doctor Profile + Guides Slider */
    .doctor-section { padding: 60px 0; }
     .doctor-box {
-      display: grid; grid-template-columns: 160px 1fr; gap: 28px; align-items: center;
-      background: #eef5ff; border: 1px solid #cfe2ff; border-radius: 20px; padding: 26px; margin-bottom: 34px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 32px;
+      align-items: center;
+      background: linear-gradient(135deg, #f3f8ff 0%, #eaf2ff 100%);
+      border: 1px solid #cfe2ff;
+      border-radius: 22px;
+      padding: 30px 34px;
+      margin-bottom: 34px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
     }
-    .doctor-box img { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; object-position: top; border: 4px solid #fff; box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
-    .doctor-box h2 { font-size: 1.7rem; font-weight: 800; }
-    .doctor-role { color: var(--blue); font-weight: 700; font-size: 0.9rem; margin: 4px 0 10px; }
+    .doctor-box img {
+      width: 220px;
+      height: 255px;
+      border-radius: 18px;
+      object-fit: cover;
+      object-position: 50% 18%;
+      border: 4px solid #fff;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12);
+      display: block;
+    }
+    .doctor-box h2 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.15;
+    }
+    .doctor-role {
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin: 6px 0 12px;
+    }
+    .doctor-box p {
+      max-width: 62ch;
+      line-height: 1.6;
+      color: #334155;
+      margin-bottom: 18px;
+    }
     .guides-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
     .guides-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc(33.333% - 12px); gap: 18px; overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; }
     .guides-track::-webkit-scrollbar { display: none; }
@@ -186,6 +219,25 @@
     .pass-box { display: none; margin-top: 18px; background: var(--blue); color: #fff; border-radius: 14px; padding: 20px; }
     .pass-box.show { display: block; }
 
+    @media (max-width: 980px) {
+      .doctor-box {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        padding: 24px 20px;
+        gap: 20px;
+      }
+      .doctor-box img {
+        width: 190px;
+        height: 220px;
+      }
+      .guides-track {
+        grid-auto-columns: 85%;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
     /* 7. Footer */
     footer { background: #0f172a; color: #cbd5e1; padding: 44px 0 24px; font-size: 0.88rem; }
     .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px; margin-bottom: 28px; }
