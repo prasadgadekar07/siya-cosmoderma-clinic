@@ -190,7 +190,37 @@
         box-shadow: none !important;
         page-break-after: avoid;
       }
+    } 
+
+    .med-search-wrap { position: relative; }
+    .med-dropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      max-height: 220px;
+      overflow-y: auto;
+      background: #fff;
+      border: 1px solid #d9c293;
+      border-radius: 12px;
+      margin-top: 4px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
     }
+    .med-dropdown.show { display: block; }
+    .med-opt {
+      padding: 9px 12px;
+      cursor: pointer;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.83rem;
+    }
+    .med-opt:last-child { border-bottom: 0; }
+    .med-opt:hover { background: #fbf9f5; }
+    .med-opt strong { display: block; color: var(--ink); }
+    .med-opt small { color: var(--muted); font-size: 0.74rem; }
+
+
   </style>
 </head>
 <body>
@@ -263,13 +293,16 @@
             </div>
           </div>
 
-          <div class="med-box">
-            <div class="chips" id="quickChips"></div>
-            <div class="form-grid">
-              <div class="full">
-                <input id="medName" placeholder="Medicine / Serum / Gel Name *" />
+          <div class="full med-search-wrap">
+                <input
+                  id="medName"
+                  autocomplete="off"
+                  placeholder="Search medicine / brand (e.g., Doxy, Dolo, Adaferin) *"
+                  oninput="searchMeds(this.value)"
+                  onfocus="searchMeds(this.value)"
+                />
+                <div id="medDropdown" class="med-dropdown"></div>
               </div>
-              <div>
                 <select id="medDosage">
                   <option value="1 - 0 - 1">1 - 0 - 1 (Morning &amp; Night)</option>
                   <option value="1 - 0 - 0">1 - 0 - 0 (Morning Only)</option>
@@ -398,7 +431,60 @@
       if (tab === 'queue') loadQueue();
       if (tab === 'archive') loadArchive();
     }
+let medSearchTimer = null;
 
+    function searchMeds(query) {
+      clearTimeout(medSearchTimer);
+      medSearchTimer = setTimeout(async () => {
+        const dd = document.getElementById('medDropdown');
+        if (!dd) return;
+        const q = (query || '').trim();
+
+        try {
+          const res = await fetch(`/api/medicines?q=${encodeURIComponent(q)}`);
+          const hits = res.ok ? await res.json() : [];
+
+          if (!hits.length) {
+            dd.innerHTML = `<div class="med-opt"><small>No match for "${q}" — click "+ Add Medicine" to add it.</small></div>`;
+            dd.classList.add('show');
+            return;
+          }
+
+          dd.innerHTML = hits.map((m) => {
+            const encoded = encodeURIComponent(JSON.stringify(m));
+            return `
+              <div class="med-opt" onmousedown="pickMedEncoded('${encoded}')">
+                <strong>${m.name}</strong>
+                <small>${m.dosage || '1 - 0 - 1'} &bull; ${m.duration || '15 Days'} &bull; ${m.instr || ''}</small>
+              </div>
+            `;
+          }).join('');
+          dd.classList.add('show');
+        } catch {
+          dd.classList.remove('show');
+        }
+      }, 150);
+    }
+
+    function pickMedEncoded(encoded) {
+      const m = JSON.parse(decodeURIComponent(encoded));
+      if (!m) return;
+      document.getElementById('medName').value = m.name || '';
+      const doseEl = document.getElementById('medDosage');
+      if (doseEl && m.dosage && [...doseEl.options].some(o => o.value === m.dosage)) {
+        doseEl.value = m.dosage;
+      }
+      if (m.duration) document.getElementById('medDuration').value = m.duration;
+      if (m.instr !== undefined) document.getElementById('medInstr').value = m.instr;
+      document.getElementById('medDropdown').classList.remove('show');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.med-search-wrap')) {
+        const dd = document.getElementById('medDropdown');
+        if (dd) dd.classList.remove('show');
+      }
+    });
     function addMed() {
       const name = document.getElementById('medName').value.trim();
       if (!name) return;

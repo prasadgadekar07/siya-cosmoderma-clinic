@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
@@ -363,6 +364,47 @@ app.post('/api/prescriptions', async (req, res) => {
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
+});
+
+// In-memory search index for medicines-in.json
+let MED_INDEX = [];
+try {
+  const rawMeds = JSON.parse(fs.readFileSync(path.join(__dirname, 'medicines-in.json'), 'utf8'));
+  if (Array.isArray(rawMeds)) {
+    MED_INDEX = rawMeds
+      .map((m) => ({
+        name: String(m?.name || '').trim(),
+        dosage: String(m?.dosage || '1 - 0 - 1').trim(),
+        duration: String(m?.duration || '15 Days').trim(),
+        instr: String(m?.instr || 'After food').trim()
+      }))
+      .filter((m) => m.name)
+      .map((m) => ({ ...m, _q: m.name.toLowerCase() }));
+  }
+  console.log(`Loaded ${MED_INDEX.length} medicines into search index.`);
+} catch (err) {
+  console.warn('medicines-in.json not loaded:', err.message);
+}
+
+// Fast medicine search endpoint for admin.html
+app.get('/api/medicines', (req, res) => {
+  const q = String(req.query.q || '').trim().toLowerCase();
+  const limit = Math.min(Math.max(Number(req.query.limit) || 20, 1), 50);
+
+  if (!q) {
+    return res.json(MED_INDEX.slice(0, limit).map(({ _q, ...item }) => item));
+  }
+
+  const hits = [];
+  for (let i = 0; i < MED_INDEX.length; i++) {
+    const item = MED_INDEX[i];
+    if (item._q.includes(q)) {
+      const { _q, ...clean } = item;
+      hits.push(clean);
+      if (hits.length >= limit) break;
+    }
+  }
+  return res.json(hits);
 });
 
 initDatabase().then(() => {

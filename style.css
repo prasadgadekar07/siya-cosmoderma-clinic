@@ -315,3 +315,78 @@ body {
   .hero-media { min-height: 180px; }
   .zoom-lens { right: 16px; bottom: 0; width: 112px; height: 112px; }
 }
+
+
+
+
+
+
+
+
+/* Marathi Rx Pad Print & Preview Layout */
+#printable-rx-sheet.marathi-rx-pad {
+  position: relative;
+  width: 100%;
+  max-width: 794px;
+  min-height: 1080px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  background-image: url("images/rx-pad-marathi.jpg"); /* Save the generated pad here */
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  border: 1px solid #d9c293;
+  font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", sans-serif;
+  color: #18201d;
+  overflow: hidden;
+}
+
+.rx-overlay-patient {
+  position: absolute;
+  top: 22.8%;
+  left: 33.5%;
+  width: 40%;
+  font-size: 15px;
+  font-weight: 700;
+  color: #11241e;
+}
+
+.rx-overlay-date {
+  position: absolute;
+  top: 22.8%;
+  left: 79.5%;
+  width: 16%;
+  font-size: 13px;
+  font-weight: 700;
+  color: #11241e;
+  text-align: center;
+}
+
+.rx-overlay-body {
+  position: absolute;
+  top: 30.5%;
+  left: 32.5%;
+  right: 4.5%;
+  bottom: 16%;
+  background: rgba(255, 255, 255, 0.84);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media print {
+  body * { visibility: hidden; }
+  #printable-rx-sheet, #printable-rx-sheet * { visibility: visible; }
+  #printable-rx-sheet.marathi-rx-pad {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    border: 0;
+    box-shadow: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

@@ -2,3 +2,4 @@ node_modules/
 clinic.db
 clinic.db-journal
 .env
+raw-medicines.csv
