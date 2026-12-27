@@ -109,7 +109,7 @@
       z-index: 0;
       pointer-events: none;
     }
-   .rx-patient-line {
+    .rx-patient-line {
       position: absolute;
       top: 274px;
       left: 312px;
@@ -214,6 +214,7 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <input type="date" id="filterDate" style="width:auto;" />
           <button class="btn" onclick="loadQueue()">Refresh</button>
+          <button class="btn secondary" onclick="loadQueue('all')">Show All</button>
           <button class="btn secondary" onclick="logout()">Lock</button>
           <a href="index.html" class="btn secondary" style="text-decoration:none;">Website</a>
         </div>
@@ -232,7 +233,7 @@
       </div>
 
       <div id="panelRx" class="grid-split">
-        <!-- Composer (matches your easy form + chips) -->
+        <!-- Composer -->
         <div class="card no-print">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
             <h3>Dr. Vaishnavi Rx Composer</h3>
@@ -501,8 +502,8 @@
       showPortal();
     });
 
-    async function loadQueue() {
-      const d = document.getElementById('filterDate').value;
+    async function loadQueue(mode) {
+      const d = mode === 'all' ? 'all' : (document.getElementById('filterDate').value || 'all');
       const res = await fetch(`/api/doctor/appointments?date=${encodeURIComponent(d)}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -517,7 +518,7 @@
           <td><strong>${r.pass_code || ''}</strong></td>
           <td>${r.name}<br><small style="color:var(--muted)">${r.phone || ''}</small></td>
           <td>${r.concern}</td>
-          <td>${r.slot || ''}</td>
+          <td>${r.date ? r.date + '<br>' : ''}${r.slot || ''}</td>
           <td>
             <select onchange="updateStatus(${r.id}, this.value)">
               ${['Pending','Confirmed','Completed','Cancelled'].map(s => `<option ${r.status===s?'selected':''}>${s}</option>`).join('')}
