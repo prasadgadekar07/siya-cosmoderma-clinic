@@ -101,80 +101,80 @@ const anatomy3DZones = [
 const walkthroughHeroSlides = [
   {
     label: 'Acne',
-    caption: 'ॲक्ने व मुरुमे — मुळापासून वैज्ञानिक उपचार',
+    caption: 'Acne & Breakouts — Root-cause scientific treatment',
     protocol: '01 • Medical Acne & Scar Remodeling'
   },
   {
     label: 'Fungal Infection',
-    caption: 'फंगल इन्फेक्शन — दाद व खाज नियंत्रणासाठी अचूक थेरपी',
+    caption: 'Fungal Infection — Targeted therapy for ringworm & itch relief',
     protocol: '00 • Private Dermatology Consultation'
   },
   {
     label: 'Dermatitis',
-    caption: 'एक्झिमा / डर्मेटायटिस — स्किन बॅरिअर दुरुस्ती व आराम',
+    caption: 'Eczema / Dermatitis — Skin barrier repair and lasting comfort',
     protocol: '03 • Hydra-Infusion Glass Skin Ritual'
   },
   {
     label: 'Pigmentation',
-    caption: 'पिगमेंटेशन व वांग — पीको-लेझर व ब्रायटनिंग प्रोटोकॉल',
+    caption: 'Pigmentation & Melasma — Pico-laser & brightening protocol',
     protocol: '07 • Pico-Laser Pigmentation & Rejuvenation'
   }
 ];
 
 const walkthroughConditionDetails = {
   acne: {
-    title: 'Acne or Pimples — ॲक्ने व मुरुमांचे उपचार',
-    desc: 'हार्मोनल बदल, बंद रंध्रे आणि तेलकट त्वचेसाठी डॉ. वैष्णवी गायके वैयक्तिक क्लिनिकल उपचार व स्कार रिमॉडेलिंग योजना तयार करतात.',
+    title: 'Acne or Pimples — Clinical Acne Care',
+    desc: 'Dr. Vaishnavi Gayake evaluates hormonal patterns, clogged pores, and oil balance to build a personalized clinical treatment and scar remodeling plan.',
     protocol: '01 • Medical Acne & Scar Remodeling'
   },
   pigmentation: {
-    title: 'Dark Spots & Pigmentation — वांग व काळे डाग',
-    desc: 'उन्हामुळे किंवा मुरुमांनंतर राहणारे डाग सुरक्षित पीको-लेझर व मेडीकेटेड अ‍ॅक्टिव्ह्सद्वारे कमी केले जातात.',
+    title: 'Dark Spots & Pigmentation — Melasma Care',
+    desc: 'Sun damage, melasma, and post-acne marks are safely reduced with calibrated pico-laser toning and dermatologist-grade active serums.',
     protocol: '07 • Pico-Laser Pigmentation & Rejuvenation'
   },
   dermatitis: {
-    title: 'Eczema / Dermatitis — त्वचेची जळजळ व कोरडेपणा',
-    desc: 'त्वचेचा नैसर्गिक बॅरिअर मजबूत करण्यासाठी सूदिंग इन्फ्यूजन आणि प्रिसक्रिप्शन केअर दिली जाते.',
+    title: 'Eczema / Dermatitis — Barrier Recovery',
+    desc: 'Soothing infusions and targeted prescription care calm redness, itching, and dryness while strengthening your natural skin barrier.',
     protocol: '03 • Hydra-Infusion Glass Skin Ritual'
   },
   fungal: {
-    title: 'Itchy, Red & Circular Patches — फंगल इन्फेक्शन',
-    desc: 'वारंवार होणाऱ्या दाद व बुरशीजन्य संसर्गासाठी योग्य कालावधीचा कोर्स आणि स्वच्छता मार्गदर्शन दिले जाते.',
+    title: 'Itchy, Red & Circular Patches — Fungal Care',
+    desc: 'Properly timed anti-fungal therapy paired with hygiene guidance clears recurring infections and helps prevent flare-ups.',
     protocol: '00 • Private Dermatology Consultation'
   },
   dryskin: {
-    title: 'Dry Skin or Wrinkles — हायड्रेशन व अँटी-एजिंग',
-    desc: 'कोलेजन लिफ्ट व डीप हायड्रेशन प्रोटोकॉलद्वारे त्वचेचा लवचिकपणा आणि चमक टिकवली जाते.',
+    title: 'Dry Skin or Wrinkles — Hydration & Lift',
+    desc: 'Collagen-stimulating and deep hydration protocols restore skin elasticity, firmness, and long-lasting radiance.',
     protocol: '08 • Anti-Aging & Collagen Lift'
   }
 };
 
 const holisticFactorsByTab = {
   acne: [
-    { tag: '1 OF 6', title: 'Hormonal patterns', desc: 'हार्मोनल बदलांमुळे सीबमचे प्रमाण वाढून पुळ्या येतात.' },
-    { tag: '2 OF 6', title: 'Oil + clogged pores', desc: 'तेलकट त्वचा आणि बंद झालेली रंध्रे मुरुमांना कारणीभूत ठरतात.' },
-    { tag: '3 OF 6', title: 'Skincare / cosmetics', desc: 'अयोग्य उत्पादनांमुळे त्वचेवर रिॲक्शन येऊ शकते.' },
-    { tag: '4 OF 6', title: 'Stress + sleep', desc: 'ताण आणि अपुऱ्या झोपेमुळे ब्रेकआउट्स वाढतात.' },
-    { tag: '5 OF 6', title: 'Diet / metabolic', desc: 'जास्त गोड आणि तेलकट आहाराचा त्वचेवर थेट परिणाम होतो.' },
-    { tag: '6 OF 6', title: 'Friction / sweat / picking', desc: 'घाम, घर्षण किंवा पुळ्या फोडल्याने डाग कायम राहतात.' }
+    { tag: '1 OF 6', title: 'Hormonal patterns', desc: 'Fluctuations increase sebum production and trigger deep breakouts.' },
+    { tag: '2 OF 6', title: 'Oil + clogged pores', desc: 'Excess oil and dead skin cells trap bacteria inside follicles.' },
+    { tag: '3 OF 6', title: 'Skincare / cosmetics', desc: 'Comedogenic or harsh products can irritate skin and worsen acne.' },
+    { tag: '4 OF 6', title: 'Stress + sleep', desc: 'Elevated cortisol and poor sleep fuel inflammatory flare-ups.' },
+    { tag: '5 OF 6', title: 'Diet / metabolic', desc: 'High-glycemic and oily foods can directly affect skin clarity.' },
+    { tag: '6 OF 6', title: 'Friction / sweat / picking', desc: 'Sweat, friction, and picking lead to lingering marks and scars.' }
   ],
   dermatitis: [
-    { tag: '1 OF 4', title: 'Irritants + allergens', desc: 'कडक साबण किंवा रसायनांमुळे ॲलर्जी होऊ शकते.' },
-    { tag: '2 OF 4', title: 'Dry skin barrier', desc: 'ओलाव्याच्या अभावामुळे त्वचा कोरडी आणि संवेदनशील होते.' },
-    { tag: '3 OF 4', title: 'Weather changes', desc: 'थंडी किंवा कोरड्या हवामानात त्रास वाढतो.' },
-    { tag: '4 OF 4', title: 'Stress triggers', desc: 'मानसिक ताणामुळे खाज आणि लालसरपणा वाढतो.' }
+    { tag: '1 OF 4', title: 'Irritants + allergens', desc: 'Harsh soaps, fragrances, and chemicals trigger sensitivity.' },
+    { tag: '2 OF 4', title: 'Dry skin barrier', desc: 'Loss of natural lipids leaves skin itchy and vulnerable.' },
+    { tag: '3 OF 4', title: 'Weather changes', desc: 'Cold or low-humidity climates worsen dryness and flaking.' },
+    { tag: '4 OF 4', title: 'Stress triggers', desc: 'Mental stress can heighten itching and visible redness.' }
   ],
   fungal: [
-    { tag: '1 OF 4', title: 'Heat, sweat + humidity', desc: 'दमट हवामान आणि घामात बुरशी वेगाने वाढते.' },
-    { tag: '2 OF 4', title: 'Shared items', desc: 'इतरांचे टॉवेल किंवा कपडे वापरल्याने संसर्ग पसरतो.' },
-    { tag: '3 OF 4', title: 'Tight clothing', desc: 'घट्ट कपड्यांमुळे त्वचेला हवा मिळत नाही.' },
-    { tag: '4 OF 4', title: 'Incomplete course', desc: 'उपचार अर्धवट सोडल्यास संसर्ग पुन्हा होतो.' }
+    { tag: '1 OF 4', title: 'Heat, sweat + humidity', desc: 'Warm, damp environments accelerate fungal growth.' },
+    { tag: '2 OF 4', title: 'Shared items', desc: 'Using shared towels or clothing spreads infection easily.' },
+    { tag: '3 OF 4', title: 'Tight clothing', desc: 'Non-breathable fabrics trap moisture against the skin.' },
+    { tag: '4 OF 4', title: 'Incomplete course', desc: 'Stopping medication early often causes recurring patches.' }
   ],
   pigmentation: [
-    { tag: '1 OF 4', title: 'Sun exposure', desc: 'अतिनील किरणांमुळे मेलेनिन वाढून डाग गडद होतात.' },
-    { tag: '2 OF 4', title: 'Hormonal melasma', desc: 'हार्मोनल बदलांमुळे चेहऱ्यावर वांग येऊ शकते.' },
-    { tag: '3 OF 4', title: 'Post-acne marks', desc: 'मुरुमे बरी झाल्यावर मागे काळे डाग राहतात.' },
-    { tag: '4 OF 4', title: 'Medications / skincare', desc: 'काही औषधे किंवा चुकीच्या क्रीम्समुळे काळेपणा वाढतो.' }
+    { tag: '1 OF 4', title: 'Sun exposure', desc: 'UV rays stimulate excess melanin and darken existing spots.' },
+    { tag: '2 OF 4', title: 'Hormonal melasma', desc: 'Hormonal shifts can produce symmetrical facial pigmentation.' },
+    { tag: '3 OF 4', title: 'Post-acne marks', desc: 'Inflammation from healed pimples leaves stubborn dark marks.' },
+    { tag: '4 OF 4', title: 'Medications / skincare', desc: 'Certain creams or medications can increase photosensitivity.' }
   ]
 };
 
