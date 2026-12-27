@@ -1,547 +1,1124 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="mr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Siya Cosmoderma Hub Clinic | Dr. Vaishnavi Gayake — Dermatology &amp; Hair Care, Kannad</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brandBlue: { DEFAULT: '#005B9F', dark: '#00467C', light: '#E6F4F9' },
-            brandCream: '#FDF3E7',
-            brandInk: '#17212B',
-            brandMuted: '#5A6772'
-          },
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
+  <title>Siya Cosmoderma Hub | Dr. Vaishnavi Gayake</title>
   <style>
-    .no-scrollbar::-webkit-scrollbar {
+    :root {
+      --primary: #0b5ed7;
+      --primary-dark: #084298;
+      --blue-section: #0d6efd;
+      --soft-blue: #eef5ff;
+      --text-dark: #1d2b3a;
+      --text-muted: #5a6a7e;
+      --white: #ffffff;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(13, 110, 253, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--text-dark);
+      background: #f8fafc;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Header & Navbar */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white) !important;
+      padding: 10px 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    /* UPDATE 1: Auto-Syncing Hero Slider */
+    .hero-section {
+      background: linear-gradient(135deg, #ffffff 0%, #e9f2ff 100%);
+      padding: 50px 20px 60px;
+    }
+
+    .hero-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .hero-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--white);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .hero-pill.active {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      line-height: 1.15;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+
+    .hero-title span {
+      color: var(--primary);
+      display: block;
+    }
+
+    .hero-subtitle {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      max-width: 520px;
+    }
+
+    .hero-image-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(11, 94, 215, 0.16);
+      background: var(--white);
+      aspect-ratio: 4/3;
+    }
+
+    .hero-image-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.4s ease;
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Section Commons */
+    .section {
+      padding: 64px 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    /* UPDATE 2: Condition Grid */
+    .condition-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+    }
+
+    .condition-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .condition-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+    }
+
+    .condition-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .condition-card-body {
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .condition-card-body h3 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .arrow-icon {
+      color: var(--primary);
+      font-weight: 900;
+      font-size: 1.2rem;
+    }
+
+    /* UPDATE 3: Blue Before/After Results Carousel */
+    .results-blue-section {
+      background: linear-gradient(135deg, #0b5ed7 0%, #0947a8 100%);
+      color: var(--white);
+      padding: 64px 20px;
+    }
+
+    .results-blue-section .section-header p {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .carousel-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 10px 4px 20px;
+      scrollbar-width: none;
+    }
+
+    .carousel-track::-webkit-scrollbar {
       display: none;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
+
+    .result-card {
+      min-width: 300px;
+      max-width: 320px;
+      background: var(--white);
+      color: var(--text-dark);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      flex-shrink: 0;
+    }
+
+    .ba-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .ba-box {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .ba-box img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ba-label {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .result-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .carousel-nav-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: var(--white);
+      color: var(--primary);
+      font-size: 1.3rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s;
+    }
+
+    .carousel-nav-btn:hover {
+      transform: scale(1.08);
+    }
+
+    /* UPDATE 4: Holistic Root-Cause Tabs & Sliding Cards */
+    .holistic-section {
+      background: var(--white);
+    }
+
+    .tabs-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .tab-btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: var(--text-dark);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+
+    .factor-track {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding-bottom: 12px;
       scrollbar-width: none;
+    }
+
+    .factor-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .factor-card {
+      min-width: 260px;
+      background: var(--soft-blue);
+      border: 1px solid #d7e6ff;
+      border-radius: var(--radius);
+      padding: 20px;
+      flex-shrink: 0;
+    }
+
+    .factor-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .factor-card h4 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .factor-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* UPDATE 5: Care Journey (With Dr. Vaishnavi) */
+    .journey-section {
+      background: linear-gradient(135deg, #0b5ed7 0%, #0a4ab0 100%);
+      color: var(--white);
+    }
+
+    .journey-section .section-header p {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .journey-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px;
+    }
+
+    .journey-step {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--primary);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .journey-step h4 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .journey-step p {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* UPDATE 6: Doctor Profile & Educational Blogs */
+    .doctor-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 36px;
+      align-items: center;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .doctor-photo {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 6px solid var(--soft-blue);
+      margin: 0 auto;
+      display: block;
+    }
+
+    .doctor-bio h2 {
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    .doctor-degree {
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .blog-card {
+      min-width: 270px;
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: var(--shadow);
+    }
+
+    .blog-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .blog-card-body {
+      padding: 16px;
+    }
+
+    .blog-card-body h4 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .blog-card-body p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* UPDATE 7: Branded Footer */
+    footer {
+      background: #0d1b2a;
+      color: #cbd5e1;
+      padding: 50px 20px 24px;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto 30px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+    }
+
+    footer h3, footer h4 {
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    footer a {
+      color: #cbd5e1;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+
+    footer a:hover {
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    /* Full Condition Detail Modal (Update 2) */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 20px;
+      max-width: 720px;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.95);
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--text-dark);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .modal-hero-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-content {
+      padding: 28px;
+    }
+
+    .modal-content h3 {
+      font-size: 1.7rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .modal-content p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .hero-container, .doctor-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-pills, .hero-subtitle {
+        justify-content: center;
+        margin-left: auto;
+        margin-right: auto;
+      }
     }
   </style>
 </head>
-<body data-page="patient" class="bg-white text-brandInk antialiased selection:bg-brandBlue/15 selection:text-brandBlue">
+<body>
 
-  <!-- Top Utility Bar with Live Open/Closed Badge -->
-  <div class="bg-brandInk text-white text-xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 truncate">
-        <span id="liveClinicStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 shrink-0">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          Open Now
-        </span>
-        <span class="hidden sm:inline text-white/80">Mon – Sat &bull; 10:30 AM – 8:30 PM &bull; Shivaji Nagar, Kannad</span>
-      </div>
-      <button type="button" onclick="openWhatsAppConcierge()" class="text-sky-300 hover:text-white font-semibold shrink-0 transition">
-        WhatsApp: +91 83900 20346 &rarr;
-      </button>
-    </div>
-  </div>
-
-  <!-- Clean White Sticky Header -->
-  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-      <a href="#hero-slider" class="flex items-center gap-3 shrink-0">
-        <div class="w-10 h-10 rounded-xl bg-brandBlue text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
-          SC
-        </div>
-        <div>
-          <span class="font-extrabold text-lg tracking-tight text-brandInk block leading-none">
-            Siya Cosmoderma
-          </span>
-          <span class="text-[11px] font-semibold text-brandBlue block mt-0.5">
-            by Dr. Vaishnavi Gayake
-          </span>
-        </div>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
-        <a href="#conditions" class="hover:text-brandBlue transition">Conditions</a>
-        <a href="#results" class="hover:text-brandBlue transition">Results</a>
-        <a href="#journey" class="hover:text-brandBlue transition">How It Works</a>
-        <a href="#booking" class="hover:text-brandBlue transition">Contact</a>
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="brand">Siya Cosmoderma Hub</a>
+      <nav class="nav-links">
+        <a href="#home">होम</a>
+        <a href="#conditions">उपचार</a>
+        <a href="#results">रिझल्ट्स</a>
+        <a href="#doctor">डॉ. वैष्णवी</a>
+        <a href="#blogs">ब्लॉग</a>
+        <a href="#contact" class="btn-primary">अपॉइंटमेंट बुक करा</a>
       </nav>
-
-      <div class="flex items-center gap-3 shrink-0">
-        <a href="#booking" class="px-5 py-2.5 rounded-full bg-brandBlue hover:bg-brandBlue-dark text-white text-sm font-bold shadow-sm transition">
-          Book Visit
-        </a>
-        <a href="admin.html" title="Doctor Portal" class="w-10 h-10 rounded-full border border-slate-200 hover:border-brandBlue flex items-center justify-center text-slate-600 hover:text-brandBlue transition">
-          <i data-lucide="user" class="w-4 h-4"></i>
-        </a>
-      </div>
     </div>
   </header>
 
-  <!-- ==================== 1. FULL-BLEED BACKGROUND HERO SLIDER ==================== -->
-  <section id="hero-slider" class="relative overflow-hidden bg-white border-b border-slate-200">
-    <div class="relative min-h-[540px] lg:min-h-[600px] w-full">
-
-      <!-- Slide 1: Pigmentation / Skin -->
-      <div class="hero-slide absolute inset-0 opacity-100 z-10 transition-opacity duration-700 flex items-center" data-slide="0">
-        <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=1600&q=85" alt="Pigmentation care at Siya Cosmoderma" class="absolute inset-0 w-full h-full object-cover object-[75%_25%]" />
-        <div class="hero-bg-fade absolute inset-0"></div>
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 w-full">
-          <div class="max-w-xl space-y-5">
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" onclick="setHeroLang('en')" class="lang-pill px-3.5 py-1 rounded-full text-xs font-bold bg-brandBlue text-white">English</button>
-              <button type="button" onclick="setHeroLang('mr')" class="lang-pill px-3.5 py-1 rounded-full text-xs font-semibold border border-slate-300 bg-white/90 text-slate-700 hover:border-brandBlue">मराठी</button>
-              <button type="button" onclick="setHeroLang('hi')" class="lang-pill px-3.5 py-1 rounded-full text-xs font-semibold border border-slate-300 bg-white/90 text-slate-700 hover:border-brandBlue">हिन्दी</button>
-            </div>
-
-            <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-brandInk leading-[1.08] tracking-tight">
-              Treat your <span class="text-brandBlue">Pigmentation</span> at its root.
-            </h1>
-            <p class="text-base sm:text-lg text-brandMuted leading-relaxed">
-              Dermatologist-led care by <strong>Dr. Vaishnavi Gayake</strong> at Siya Cosmoderma Hub Clinic, Kannad, to help you understand what&rsquo;s happening with your skin and treat it properly.
-            </p>
-            <div class="flex items-center gap-2 text-sm font-semibold text-brandInk">
-              <span class="text-amber-500">&#9733;</span>
-              <span>4.9 / 5 &bull; Trusted by patients in Kannad</span>
-            </div>
-            <div class="pt-1">
-              <a href="#booking" class="inline-flex items-center gap-3 px-7 py-3.5 rounded-xl bg-gradient-to-r from-brandBlue to-sky-600 hover:from-brandBlue-dark hover:to-brandBlue text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-md transition">
-                Start My Treatment <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center">&rsaquo;</span>
-              </a>
-            </div>
-          </div>
+  <!-- UPDATE 1: Auto-Syncing Hero Slider -->
+  <section class="hero-section" id="home">
+    <div class="hero-container">
+      <div>
+        <div class="hero-pills" id="heroPills">
+          <button class="hero-pill active" onclick="goToHeroSlide(0)">Acne</button>
+          <button class="hero-pill" onclick="goToHeroSlide(1)">Fungal Infection</button>
+          <button class="hero-pill" onclick="goToHeroSlide(2)">Dermatitis</button>
+          <button class="hero-pill" onclick="goToHeroSlide(3)">Pigmentation</button>
         </div>
+        <h1 class="hero-title">
+          Treat your
+          <span id="heroConditionTitle">Acne</span>
+          at its root.
+        </h1>
+        <p class="hero-subtitle" id="heroSubtitle">
+          डॉ. वैष्णवी गायके यांच्या मार्गदर्शनाखाली आधुनिक त्वचा निदान आणि अचूक उपचार योजना.
+        </p>
+        <a href="#contact" class="btn-primary">उपचार सुरू करा →</a>
       </div>
-
-      <!-- Slide 2: Acne -->
-      <div class="hero-slide absolute inset-0 opacity-0 z-0 pointer-events-none transition-opacity duration-700 flex items-center" data-slide="1">
-        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1600&q=85" alt="Acne and skin care" class="absolute inset-0 w-full h-full object-cover object-[75%_25%]" />
-        <div class="hero-bg-fade absolute inset-0"></div>
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 w-full">
-          <div class="max-w-xl space-y-5">
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" onclick="setHeroLang('en')" class="lang-pill px-3.5 py-1 rounded-full text-xs font-bold bg-brandBlue text-white">English</button>
-              <button type="button" onclick="setHeroLang('mr')" class="lang-pill px-3.5 py-1 rounded-full text-xs font-semibold border border-slate-300 bg-white/90 text-slate-700 hover:border-brandBlue">मराठी</button>
-              <button type="button" onclick="setHeroLang('hi')" class="lang-pill px-3.5 py-1 rounded-full text-xs font-semibold border border-slate-300 bg-white/90 text-slate-700 hover:border-brandBlue">हिन्दी</button>
-            </div>
-
-            <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-brandInk leading-[1.08] tracking-tight">
-              Treat your <span class="text-brandBlue">Acne</span> at its root.
-            </h1>
-            <p class="text-base sm:text-lg text-brandMuted leading-relaxed">
-              Targeted clinical protocols by <strong>Dr. Vaishnavi Gayake</strong> to calm active breakouts, fade marks, and protect your skin barrier.
-            </p>
-            <div class="flex items-center gap-2 text-sm font-semibold text-brandInk">
-              <span class="text-amber-500">&#9733;</span>
-              <span>4.9 / 5 &bull; Personalized A4 Prescriptions</span>
-            </div>
-            <div class="pt-1">
-              <a href="#booking" class="inline-flex items-center gap-3 px-7 py-3.5 rounded-xl bg-gradient-to-r from-brandBlue to-sky-600 hover:from-brandBlue-dark hover:to-brandBlue text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-md transition">
-                Start My Treatment <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center">&rsaquo;</span>
-              </a>
-            </div>
-          </div>
-        </div>
+      <div class="hero-image-card">
+        <img id="heroSlideImg" src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=80" alt="Skin Care" />
+        <div class="hero-badge" id="heroBadge">Acne &amp; Pimples Care</div>
       </div>
-
-      <!-- Slide 3: Hair Fall -->
-      <div class="hero-slide absolute inset-0 opacity-0 z-0 pointer-events-none transition-opacity duration-700 flex items-center" data-slide="2">
-        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1600&q=85" alt="Hair and scalp care" class="absolute inset-0 w-full h-full object-cover object-[75%_25%]" />
-        <div class="hero-bg-fade absolute inset-0"></div>
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 w-full">
-          <div class="max-w-xl space-y-5">
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" onclick="setHeroLang('en')" class="lang-pill px-3.5 py-1 rounded-full text-xs font-bold bg-brandBlue text-white">English</button>
-              <button type="button" onclick="setHeroLang('mr')" class="lang-pill px-3.5 py-1 rounded-full text-xs font-semibold border border-slate-300 bg-white/90 text-slate-700 hover:border-brandBlue">मराठी</button>
-              <button type="button" onclick="setHeroLang('hi')" class="lang-pill px-3.5 py-1 rounded-full text-xs font-semibold border border-slate-300 bg-white/90 text-slate-700 hover:border-brandBlue">हिन्दी</button>
-            </div>
-
-            <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-brandInk leading-[1.08] tracking-tight">
-              Treat your <span class="text-brandBlue">Hair Fall</span> at its root.
-            </h1>
-            <p class="text-base sm:text-lg text-brandMuted leading-relaxed">
-              Scalp diagnostics, dandruff management, and medical hair restoration tailored for Indian skin and hair.
-            </p>
-            <div class="flex items-center gap-2 text-sm font-semibold text-brandInk">
-              <span class="text-amber-500">&#9733;</span>
-              <span>Mon – Sat &bull; 10:30 AM – 8:30 PM</span>
-            </div>
-            <div class="pt-1">
-              <a href="#booking" class="inline-flex items-center gap-3 px-7 py-3.5 rounded-xl bg-gradient-to-r from-brandBlue to-sky-600 hover:from-brandBlue-dark hover:to-brandBlue text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-md transition">
-                Start My Treatment <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center">&rsaquo;</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Prev / Next Arrows -->
-      <button type="button" onclick="prevHeroSlide()" aria-label="Previous slide" class="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/90 border border-slate-200 shadow items-center justify-center text-brandInk hover:border-brandBlue">&lsaquo;</button>
-      <button type="button" onclick="nextHeroSlide()" aria-label="Next slide" class="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/90 border border-slate-200 shadow items-center justify-center text-brandInk hover:border-brandBlue">&rsaquo;</button>
     </div>
+  </section>
 
-    <!-- Bottom Trust Strip -->
-    <div class="relative z-10 bg-white border-t border-slate-100">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 grid grid-cols-3 gap-4 max-w-2xl text-center">
-        <div class="flex flex-col items-center gap-1">
-          <i data-lucide="shield-check" class="w-5 h-5 text-brandBlue"></i>
-          <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-600">Dermatologist Reviewed</span>
+  <!-- UPDATE 2: Condition Selector Grid -->
+  <section class="section" id="conditions">
+    <div class="container">
+      <div class="section-header">
+        <h2>तुमची त्वचेची समस्या निवडा</h2>
+        <p>खालील कोणत्याही समस्येवर क्लिक करा आणि सविस्तर माहिती व उपचार पद्धती जाणून घ्या.</p>
+      </div>
+      <div class="condition-grid">
+        <div class="condition-card" onclick="openConditionModal('acne')">
+          <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=600&q=80" alt="Acne" />
+          <div class="condition-card-body">
+            <h3>Acne or Pimples</h3>
+            <span class="arrow-icon">→</span>
+          </div>
         </div>
-        <div class="flex flex-col items-center gap-1">
-          <i data-lucide="sparkles" class="w-5 h-5 text-brandBlue"></i>
-          <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-600">Clinic Intelligence</span>
+        <div class="condition-card" onclick="openConditionModal('pigmentation')">
+          <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=600&q=80" alt="Dark Spots" />
+          <div class="condition-card-body">
+            <h3>Dark Spots &amp; Patches</h3>
+            <span class="arrow-icon">→</span>
+          </div>
         </div>
-        <div class="flex flex-col items-center gap-1">
-          <i data-lucide="lock" class="w-5 h-5 text-brandBlue"></i>
-          <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-600">Private &amp; Secure</span>
+        <div class="condition-card" onclick="openConditionModal('dermatitis')">
+          <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80" alt="Eczema" />
+          <div class="condition-card-body">
+            <h3>Eczema / Dermatitis</h3>
+            <span class="arrow-icon">→</span>
+          </div>
+        </div>
+        <div class="condition-card" onclick="openConditionModal('fungal')">
+          <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=600&q=80" alt="Fungal" />
+          <div class="condition-card-body">
+            <h3>Itchy, Red &amp; Circular Patches</h3>
+            <span class="arrow-icon">→</span>
+          </div>
+        </div>
+        <div class="condition-card" onclick="openConditionModal('dryskin')">
+          <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=600&q=80" alt="Dry Skin" />
+          <div class="condition-card-body">
+            <h3>Dry Skin or Wrinkles</h3>
+            <span class="arrow-icon">→</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 3. WHAT ACTUALLY CHANGES (BEFORE/AFTER CAROUSEL) ==================== -->
-  <section id="results" class="py-16 lg:py-24 bg-brandBlue text-white relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+  <!-- UPDATE 3: Blue Before/After Results Carousel -->
+  <section class="results-blue-section" id="results">
+    <div class="container">
+      <div class="section-header">
+        <h2>What actually changes?</h2>
+        <p>डॉ. वैष्णवी गायके यांच्या उपचारांनंतर रुग्णांच्या त्वचेत झालेले प्रत्यक्ष बदल.</p>
+      </div>
+      <div class="carousel-wrapper">
+        <button class="carousel-nav-btn" onclick="scrollTrack('resultsTrack', -340)" aria-label="Previous">‹</button>
+        <div class="carousel-track" id="resultsTrack">
+          <div class="result-card">
+            <div class="ba-grid">
+              <div class="ba-box">
+                <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=400&q=80" alt="Before" />
+                <span class="ba-label">Before</span>
+              </div>
+              <div class="ba-box">
+                <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=400&q=80" alt="After" />
+                <span class="ba-label">After</span>
+              </div>
+            </div>
+            <div class="result-meta">
+              <span>Acne Treatment</span>
+              <span>8 आठवडे</span>
+            </div>
+          </div>
 
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-        <div class="max-w-2xl">
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
-            What actually changes?
-          </h2>
-          <p class="text-sky-100 mt-3 text-base sm:text-lg">
-            See how patients transform their skin health using real, doctor-led protocols.
+          <div class="result-card">
+            <div class="ba-grid">
+              <div class="ba-box">
+                <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=400&q=80" alt="Before" />
+                <span class="ba-label">Before</span>
+              </div>
+              <div class="ba-box">
+                <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=400&q=80" alt="After" />
+                <span class="ba-label">After</span>
+              </div>
+            </div>
+            <div class="result-meta">
+              <span>Pigmentation</span>
+              <span>10 आठवडे</span>
+            </div>
+          </div>
+
+          <div class="result-card">
+            <div class="ba-grid">
+              <div class="ba-box">
+                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=400&q=80" alt="Before" />
+                <span class="ba-label">Before</span>
+              </div>
+              <div class="ba-box">
+                <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=400&q=80" alt="After" />
+                <span class="ba-label">After</span>
+              </div>
+            </div>
+            <div class="result-meta">
+              <span>Dermatitis Care</span>
+              <span>6 आठवडे</span>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-nav-btn" onclick="scrollTrack('resultsTrack', 340)" aria-label="Next">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- UPDATE 4: Holistic Root-Cause Section -->
+  <section class="section holistic-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Your skin is a system, its care shouldn't be fragmented.</h2>
+        <p>प्रत्येक त्वचेच्या समस्येमागील मूळ कारणांचा सखोल अभ्यास करून उपचार केले जातात.</p>
+      </div>
+      <div class="tabs-bar">
+        <button class="tab-btn active" onclick="renderFactors('acne', this)">Acne</button>
+        <button class="tab-btn" onclick="renderFactors('dermatitis', this)">Dermatitis / Eczema</button>
+        <button class="tab-btn" onclick="renderFactors('fungal', this)">Dermatophytosis / Fungal</button>
+        <button class="tab-btn" onclick="renderFactors('pigmentation', this)">Pigmentation</button>
+      </div>
+      <div class="carousel-wrapper">
+        <button class="carousel-nav-btn" onclick="scrollTrack('factorTrack', -290)" aria-label="Previous">‹</button>
+        <div class="factor-track" id="factorTrack"></div>
+        <button class="carousel-nav-btn" onclick="scrollTrack('factorTrack', 290)" aria-label="Next">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- UPDATE 5: Care Journey With Dr. Vaishnavi -->
+  <section class="section journey-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>With Dr. Vaishnavi — उपचाराची सोपी प्रक्रिया</h2>
+        <p>सिया कॉस्मोडर्मा हबमध्ये तुमचा उपचाराचा प्रवास पाच सोप्या टप्प्यांत पूर्ण होतो.</p>
+      </div>
+      <div class="journey-grid">
+        <div class="journey-step">
+          <div class="step-num">1</div>
+          <h4>ऑनलाइन बुकिंग करा</h4>
+          <p>वेबसाइटवरून तुमची सोयीची वेळ निवडा आणि नोंदणी करा.</p>
+        </div>
+        <div class="journey-step">
+          <div class="step-num">2</div>
+          <h4>डॉक्टरांशी संपर्क साधा</h4>
+          <p>तुमच्या त्वचेची प्राथमिक माहिती आणि फोटो शेअर करा.</p>
+        </div>
+        <div class="journey-step">
+          <div class="step-num">3</div>
+          <h4>अपॉइंटमेंट घ्या</h4>
+          <p>डॉ. वैष्णवी गायके यांच्यासोबत प्रत्यक्ष किंवा ऑनलाइन तपासणी.</p>
+        </div>
+        <div class="journey-step">
+          <div class="step-num">4</div>
+          <h4>उपचार व औषधोपचार</h4>
+          <p>तुमच्या त्वचेनुसार वैयक्तिक औषधे व स्किनकेअर रूटीन.</p>
+        </div>
+        <div class="journey-step">
+          <div class="step-num">5</div>
+          <h4>पूर्ण बरे व्हा</h4>
+          <p>नियमित फॉलो-अपसह दीर्घकालीन आणि निरोगी त्वचा मिळवा.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UPDATE 6: Doctor Profile & Marathi Educational Blogs -->
+  <section class="section" id="doctor">
+    <div class="container">
+      <div class="doctor-card">
+        <img class="doctor-photo" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80" alt="Dr. Vaishnavi Gayake" />
+        <div class="doctor-bio">
+          <h2>डॉ. वैष्णवी गायके</h2>
+          <span class="doctor-degree">त्वचारोग व कॉस्मेडर्मा तज्ज्ञ | Siya Cosmoderma Hub</span>
+          <p>
+            सिया कॉस्मोडर्मा हबमध्ये आम्ही वैज्ञानिक निदान, आधुनिक लेझर व कॉस्मेटिक तंत्रज्ञान आणि वैयक्तिक काळजी यांच्या संगमातून ॲक्ने, पिगमेंटेशन, फंगल इन्फेक्शन आणि एक्झिमा यांसारख्या समस्यांवर कायमस्वरूपी उपाय देतो.
           </p>
         </div>
-
-        <div class="flex items-center gap-3">
-          <button type="button" onclick="scrollResultsCarousel(-380)" class="w-11 h-11 rounded-full bg-white hover:bg-sky-50 text-brandBlue flex items-center justify-center shadow-lg transition">
-            &lsaquo;
-          </button>
-          <button type="button" onclick="scrollResultsCarousel(380)" class="w-11 h-11 rounded-full bg-white hover:bg-sky-50 text-brandBlue flex items-center justify-center shadow-lg transition">
-            &rsaquo;
-          </button>
-        </div>
-      </div>
-
-      <div id="resultsCarousel" class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pt-2 pb-6 no-scrollbar">
-        <div class="snap-start shrink-0 w-80 bg-white text-brandInk rounded-3xl p-5 shadow-xl flex flex-col justify-between">
-          <div>
-            <div class="grid grid-cols-2 gap-2 rounded-2xl overflow-hidden h-52 mb-4 relative">
-              <div class="relative bg-slate-200">
-                <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=400&q=80" alt="Before Acne" class="w-full h-full object-cover" />
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/60 text-white text-[10px] uppercase font-bold tracking-wider">Before</span>
-              </div>
-              <div class="relative bg-slate-200">
-                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" alt="After Acne Treatment" class="w-full h-full object-cover" />
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-brandBlue text-white text-[10px] uppercase font-bold tracking-wider">After</span>
-              </div>
-              <span class="absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-brandInk/80 text-white text-[11px] font-bold">
-                8 weeks results
-              </span>
-            </div>
-            <div class="space-y-1">
-              <h3 class="font-bold text-lg">Ananya Kapoor, 22</h3>
-              <p class="text-xs text-brandBlue font-semibold">Acne &amp; Dark Spots</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="snap-start shrink-0 w-80 bg-white text-brandInk rounded-3xl p-5 shadow-xl flex flex-col justify-between">
-          <div>
-            <div class="grid grid-cols-2 gap-2 rounded-2xl overflow-hidden h-52 mb-4 relative">
-              <div class="relative bg-slate-200">
-                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Before Pigmentation" class="w-full h-full object-cover" />
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/60 text-white text-[10px] uppercase font-bold tracking-wider">Before</span>
-              </div>
-              <div class="relative bg-slate-200">
-                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80" alt="After Pigmentation" class="w-full h-full object-cover" />
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-brandBlue text-white text-[10px] uppercase font-bold tracking-wider">After</span>
-              </div>
-              <span class="absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-brandInk/80 text-white text-[11px] font-bold">
-                6 weeks results
-              </span>
-            </div>
-            <div class="space-y-1">
-              <h3 class="font-bold text-lg">Vaishnavi, 24</h3>
-              <p class="text-xs text-brandBlue font-semibold">Acne &amp; Dark Spots</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="snap-start shrink-0 w-80 bg-white text-brandInk rounded-3xl p-5 shadow-xl flex flex-col justify-between">
-          <div>
-            <div class="grid grid-cols-2 gap-2 rounded-2xl overflow-hidden h-52 mb-4 relative">
-              <div class="relative bg-slate-200">
-                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" alt="Before Active Acne" class="w-full h-full object-cover" />
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/60 text-white text-[10px] uppercase font-bold tracking-wider">Before</span>
-              </div>
-              <div class="relative bg-slate-200">
-                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80" alt="After Active Acne" class="w-full h-full object-cover" />
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-brandBlue text-white text-[10px] uppercase font-bold tracking-wider">After</span>
-              </div>
-              <span class="absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-brandInk/80 text-white text-[11px] font-bold">
-                3 weeks results
-              </span>
-            </div>
-            <div class="space-y-1">
-              <h3 class="font-bold text-lg">Ajay Singh, 30</h3>
-              <p class="text-xs text-brandBlue font-semibold">Acne &amp; Dark Spots</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="snap-start shrink-0 w-80 bg-white text-brandInk rounded-3xl p-5 shadow-xl flex flex-col justify-between">
-          <div>
-            <div class="grid grid-cols-2 gap-2 rounded-2xl overflow-hidden h-52 mb-4 relative">
-              <div class="relative bg-slate-200">
-                <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=400&q=80" alt="Before Inflammation" class="w-full h-full object-cover" />
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/60 text-white text-[10px] uppercase font-bold tracking-wider">Before</span>
-              </div>
-              <div class="relative bg-slate-200">
-                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80" alt="After Inflammation" class="w-full h-full object-cover" />
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-brandBlue text-white text-[10px] uppercase font-bold tracking-wider">After</span>
-              </div>
-              <span class="absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-brandInk/80 text-white text-[11px] font-bold">
-                5 weeks results
-              </span>
-            </div>
-            <div class="space-y-1">
-              <h3 class="font-bold text-lg">Leena Chopra, 35</h3>
-              <p class="text-xs text-brandBlue font-semibold">Moderate Acne</p>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 4. 5-STEP PATIENT JOURNEY ==================== -->
-  <section id="journey" class="py-16 lg:py-20 bg-brandBlue text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl mb-10">
-        <span class="text-xs font-bold uppercase tracking-widest text-sky-200">Your Journey to Healthier Skin</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Simple, transparent clinic care</h2>
+  <section class="section" id="blogs" style="background: var(--white);">
+    <div class="container">
+      <div class="section-header">
+        <h2>आरोग्य माहिती आणि मार्गदर्शक ब्लॉग्स</h2>
+        <p>तुमच्या त्वचेची योग्य काळजी घेण्यासाठी उपयुक्त मराठी लेख.</p>
       </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <div class="bg-white text-brandInk rounded-2xl p-5 space-y-2 shadow-md">
-          <span class="w-8 h-8 rounded-full bg-brandBlue text-white text-xs font-bold flex items-center justify-center">01</span>
-          <h3 class="font-extrabold text-sm uppercase">Understand</h3>
-          <p class="text-xs text-brandMuted">Share your concern and book a slot online in 20 seconds.</p>
-          <span class="inline-block text-[10px] font-bold bg-brandBlue-light text-brandBlue px-2 py-0.5 rounded">INSTANT PASS</span>
-        </div>
-        <div class="bg-white text-brandInk rounded-2xl p-5 space-y-2 shadow-md">
-          <span class="w-8 h-8 rounded-full bg-brandBlue text-white text-xs font-bold flex items-center justify-center">02</span>
-          <h3 class="font-extrabold text-sm uppercase">Review</h3>
-          <p class="text-xs text-brandMuted">In-clinic examination by Dr. Vaishnavi Gayake.</p>
-          <span class="inline-block text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded">&#8377;800 OPD</span>
-        </div>
-        <div class="bg-white text-brandInk rounded-2xl p-5 space-y-2 shadow-md">
-          <span class="w-8 h-8 rounded-full bg-brandBlue text-white text-xs font-bold flex items-center justify-center">03</span>
-          <h3 class="font-extrabold text-sm uppercase">Treat</h3>
-          <p class="text-xs text-brandMuted">Custom A4 digital prescription &amp; safe procedures.</p>
-          <span class="inline-block text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded">CUSTOM PLAN</span>
-        </div>
-        <div class="bg-white text-brandInk rounded-2xl p-5 space-y-2 shadow-md">
-          <span class="w-8 h-8 rounded-full bg-brandBlue text-white text-xs font-bold flex items-center justify-center">04</span>
-          <h3 class="font-extrabold text-sm uppercase">Manage</h3>
-          <p class="text-xs text-brandMuted">Root-cause tracking &amp; digital visit history.</p>
-        </div>
-        <div class="bg-white text-brandInk rounded-2xl p-5 space-y-2 shadow-md">
-          <span class="w-8 h-8 rounded-full bg-brandBlue text-white text-xs font-bold flex items-center justify-center">05</span>
-          <h3 class="font-extrabold text-sm uppercase">Restore</h3>
-          <p class="text-xs text-brandMuted">Long-term skin &amp; hair maintenance routine.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 5. SINGLE-SCREEN BOOKING FORM ==================== -->
-  <section id="booking" class="py-16 lg:py-24 bg-brandCream pb-28 md:pb-20">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-xl mx-auto mb-10">
-        <span class="text-xs font-bold uppercase tracking-widest text-brandBlue">Siya Cosmoderma Hub Clinic &bull; Kannad</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-brandInk mt-2">Book Your Consultation</h2>
-        <p class="text-sm text-brandMuted mt-2">Select your concern, date, and preferred time window for an instant clinic pass.</p>
-      </div>
-
-      <div class="bg-white rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-10">
-        <form id="singleScreenBookingForm" onsubmit="submitSingleScreenBooking(event)" class="space-y-5">
-          <div>
-            <label for="wizProtocolSelect" class="block text-xs font-bold uppercase tracking-wider text-brandInk mb-2">Treatment / Consultation *</label>
-            <select id="wizProtocolSelect" onchange="selectedWizardProtocol = this.value; updateBookingFeePreview();" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-brandInk focus:outline-none focus:border-brandBlue"></select>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="wizDate" class="block text-xs font-bold uppercase tracking-wider text-brandInk mb-2">Preferred Date *</label>
-              <input type="date" id="wizDate" required class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-brandBlue" />
-            </div>
-            <div>
-              <label for="wizSlot" class="block text-xs font-bold uppercase tracking-wider text-brandInk mb-2">Time Window *</label>
-              <select id="wizSlot" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-brandBlue">
-                <option value="Morning Suite (10:30 AM – 1:30 PM)">Morning (10:30 AM – 1:30 PM)</option>
-                <option value="Afternoon Suite (2:00 PM – 5:00 PM)">Afternoon (2:00 PM – 5:00 PM)</option>
-                <option value="Evening Suite (5:30 PM – 8:30 PM)">Evening (5:30 PM – 8:30 PM)</option>
-              </select>
+      <div class="carousel-wrapper">
+        <button class="carousel-nav-btn" onclick="scrollTrack('blogTrack', -300)" aria-label="Previous">‹</button>
+        <div class="carousel-track" id="blogTrack">
+          <div class="blog-card">
+            <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=500&q=80" alt="Acne Blog" />
+            <div class="blog-card-body">
+              <h4>ॲक्ने वारंवार का होतात?</h4>
+              <p>हार्मोनल बदल, ताण आणि चुकीच्या स्किनकेअरचा परिणाम समजून घ्या.</p>
             </div>
           </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="wizName" class="block text-xs font-bold uppercase tracking-wider text-brandInk mb-2">Full Name *</label>
-              <input type="text" id="wizName" required placeholder="e.g., Ananya Kulkarni" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-brandBlue" />
-            </div>
-            <div>
-              <label for="wizPhone" class="block text-xs font-bold uppercase tracking-wider text-brandInk mb-2">Mobile / WhatsApp Number *</label>
-              <input type="tel" id="wizPhone" required placeholder="10-digit mobile number" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-brandBlue" />
+          <div class="blog-card">
+            <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=500&q=80" alt="Pigmentation Blog" />
+            <div class="blog-card-body">
+              <h4>काळे डाग आणि वांग कसे कमी करावे?</h4>
+              <p>सनस्क्रीनचे महत्त्व आणि क्लिनिकल उपचारांची संपूर्ण माहिती.</p>
             </div>
           </div>
-
-          <div>
-            <label for="wizNotes" class="block text-xs font-bold uppercase tracking-wider text-brandInk mb-2">Skin / Hair Concern (Optional)</label>
-            <input type="text" id="wizNotes" placeholder="Briefly describe your concern..." class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-brandBlue" />
-          </div>
-
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-slate-200">
-            <div class="text-xs text-brandMuted">
-              Estimated Fee: <strong id="bookingFeePreview" class="text-brandInk text-xl font-extrabold ml-1">&#8377;800</strong>
+          <div class="blog-card">
+            <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=500&q=80" alt="Fungal Blog" />
+            <div class="blog-card-body">
+              <h4>फंगल इन्फेक्शनपासून बचाव कसा करावा?</h4>
+              <p>पावसाळा आणि दमट हवामानात घ्यावयाची विशेष काळजी.</p>
             </div>
-            <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-full bg-brandBlue hover:bg-brandBlue-dark text-white text-sm font-bold uppercase tracking-wider shadow-lg transition">
-              Confirm &amp; Generate Pass &rarr;
-            </button>
           </div>
-        </form>
-
-        <!-- Confirmation Pass -->
-        <div id="bookingPassConfirmation" class="hidden space-y-6">
-          <div class="rounded-2xl bg-brandInk text-white p-6 sm:p-8 space-y-4">
-            <div class="flex items-center justify-between border-b border-white/15 pb-4">
-              <div>
-                <span class="text-[10px] uppercase tracking-widest text-sky-300 block">Confirmed Appointment Pass</span>
-                <h3 id="wizPassId" class="font-mono text-2xl font-bold mt-0.5">#SCH-0000</h3>
-              </div>
-              <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">Reserved</span>
+          <div class="blog-card">
+            <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=500&q=80" alt="Dry Skin Blog" />
+            <div class="blog-card-body">
+              <h4>कोरड्या त्वचेसाठी योग्य मॉइश्चरायझर</h4>
+              <p>तुमच्या स्किन टाईपनुसार योग्य उत्पादने कशी निवडावीत.</p>
             </div>
-            <div id="wizPassSummary" class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs"></div>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <button type="button" onclick="resetSingleScreenBooking()" class="px-6 py-3 rounded-full border border-slate-300 text-xs font-bold text-brandInk">
-              Book Another Visit
-            </button>
-            <button type="button" onclick="confirmPassViaWhatsApp()" class="px-7 py-3.5 rounded-full bg-brandBlue text-white text-xs font-bold uppercase tracking-wider">
-              Send Pass on WhatsApp &rarr;
-            </button>
           </div>
         </div>
+        <button class="carousel-nav-btn" onclick="scrollTrack('blogTrack', 300)" aria-label="Next">›</button>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="bg-brandInk text-white/80 py-12 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-      <div class="space-y-1.5">
-        <strong class="text-white text-lg font-extrabold block">Siya Cosmoderma Hub Clinic</strong>
-        <p class="text-xs text-white/70">Dr. Vaishnavi Gayake &bull; Shivaji Nagar, Near Ummang English School, Kannad, Maharashtra</p>
-        <p class="text-xs text-sky-300 font-semibold">Phone / WhatsApp: +91 83900 20346</p>
+  <!-- UPDATE 7: Branded Footer -->
+  <footer id="contact">
+    <div class="footer-grid">
+      <div>
+        <h3>Siya Cosmoderma Hub</h3>
+        <p>डॉ. वैष्णवी गायके यांचे आधुनिक त्वचा व कॉस्मेडर्मा क्लिनिक.</p>
       </div>
-      <div class="flex items-center gap-3 text-xs">
-        <a href="#booking" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold transition">Book Visit</a>
-        <a href="admin.html" class="px-4 py-2 rounded-full bg-brandBlue hover:bg-brandBlue-dark text-white font-bold transition">Doctor Portal</a>
+      <div>
+        <h4>द्रुत दुवे</h4>
+        <a href="#home">होम</a>
+        <a href="#conditions">उपचार</a>
+        <a href="#results">रिझल्ट्स</a>
+        <a href="#doctor">डॉ. वैष्णवी</a>
       </div>
+      <div>
+        <h4>धोरणे</h4>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Refund Policy</a>
+      </div>
+      <div>
+        <h4>संपर्क</h4>
+        <p>सिया कॉस्मोडर्मा हब क्लिनिक</p>
+        <p>सोम - शनि: सकाळी १० ते संध्याकाळी ७</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Siya Cosmoderma Hub | Dr. Vaishnavi Gayake. सर्व हक्क राखीव.
     </div>
   </footer>
 
-  <!-- Sticky Mobile Action Bar -->
-  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-lg border-t border-slate-200 px-4 py-3 flex items-center gap-3 shadow-2xl">
-    <button type="button" onclick="openWhatsAppConcierge()" class="flex-1 py-3 px-4 rounded-full bg-slate-100 text-brandInk text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2">
-      <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i> WhatsApp
-    </button>
-    <a href="#booking" class="flex-1 py-3 px-4 rounded-full bg-brandBlue text-white text-xs font-bold uppercase tracking-wider text-center shadow-md">
-      Book Visit
-    </a>
+  <!-- Condition Detail Modal -->
+  <div class="modal-overlay" id="conditionModal" onclick="if(event.target===this) closeConditionModal()">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeConditionModal()">×</button>
+      <img class="modal-hero-img" id="modalImg" src="" alt="Condition" />
+      <div class="modal-content">
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <a href="#contact" class="btn-primary" onclick="closeConditionModal()">डॉ. वैष्णवींशी सल्लामसलत करा →</a>
+      </div>
+    </div>
   </div>
 
-  <script src="app.js"></script>
   <script>
-    function scrollResultsCarousel(offset) {
-      const carousel = document.getElementById('resultsCarousel');
-      if (carousel) {
-        carousel.scrollBy({ left: offset, behavior: 'smooth' });
+    // UPDATE 1: Synced Hero Slider Data
+    const heroSlides = [
+      {
+        title: "Acne",
+        subtitle: "डॉ. वैष्णवी गायके यांच्या मार्गदर्शनाखाली मुरुमे आणि डागांवर मुळापासून अचूक उपचार.",
+        badge: "Acne & Pimples Care",
+        img: "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        title: "Fungal Infection",
+        subtitle: "दाद, खाज आणि वारंवार होणाऱ्या बुरशीजन्य संसर्गावर सुरक्षित आणि प्रभावी उपचार.",
+        badge: "Fungal Infection Care",
+        img: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        title: "Dermatitis",
+        subtitle: "एक्झिमा, लालसरपणा आणि त्वचेच्या कोरडेपणासाठी वैज्ञानिक व सौम्य उपचार पद्धती.",
+        badge: "Dermatitis / Eczema Care",
+        img: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        title: "Pigmentation",
+        subtitle: "वांग, काळे डाग आणि असमान त्वचा टोनसाठी आधुनिक कॉस्मेडर्मा सोल्यूशन्स.",
+        badge: "Pigmentation Care",
+        img: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=900&q=80"
       }
-    }
+    ];
 
-    let currentSlide = 0;
-    const heroSlides = Array.from(document.querySelectorAll('#hero-slider .hero-slide'));
+    let currentHero = 0;
+    function goToHeroSlide(index) {
+      currentHero = index;
+      const slide = heroSlides[index];
+      document.getElementById("heroConditionTitle").textContent = slide.title;
+      document.getElementById("heroSubtitle").textContent = slide.subtitle;
+      document.getElementById("heroBadge").textContent = slide.badge;
+      document.getElementById("heroSlideImg").src = slide.img;
 
-    function showSlide(index) {
-      currentSlide = (index + heroSlides.length) % heroSlides.length;
-      heroSlides.forEach((slide, i) => {
-        slide.classList.toggle('hidden', i !== currentSlide);
+      document.querySelectorAll(".hero-pill").forEach((pill, i) => {
+        pill.classList.toggle("active", i === index);
       });
     }
 
-    function nextHeroSlide() { showSlide(currentSlide + 1); }
-    function prevHeroSlide() { showSlide(currentSlide - 1); }
+    setInterval(() => {
+      goToHeroSlide((currentHero + 1) % heroSlides.length);
+    }, 4000);
 
-    setInterval(nextHeroSlide, 5000);
-
-    const heroCopy = {
-      en: {
-        title: 'Treat your <span class="text-brandBlue">Pigmentation</span> at its root.',
-        sub: 'Dermatologist-led care by <strong>Dr. Vaishnavi Gayake</strong> at Siya Cosmoderma Hub Clinic, Kannad, to help you understand what&rsquo;s happening with your skin and treat it properly.'
+    // UPDATE 2: Condition Detail Modals
+    const conditionDetails = {
+      acne: {
+        title: "Acne that keeps coming back?",
+        desc: "मुरुमे आणि पुळ्या केवळ त्वचेच्या वरच्या थरापुरत्या मर्यादित नसतात. हार्मोनल बदल, ऑइल ब्लॉकेज आणि जीवनशैलीचा योग्य अभ्यास करून डॉ. वैष्णवी गायके वैयक्तिक उपचार योजना तयार करतात.",
+        img: "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=80"
       },
-      mr: {
-        title: '<span class="text-brandBlue">पिग्मेंटेशन</span>वर मुळापासून उपचार.',
-        sub: 'कन्नड येथील सिया कॉस्मॉडर्मा हब क्लिनिकमध्ये <strong>डॉ. वैष्णवी गायके</strong> यांच्या मार्गदर्शनाखाली त्वचेच्या समस्येचे अचूक निदान व उपचार.'
+      pigmentation: {
+        title: "Dark spots that won't fade?",
+        desc: "वांग, उन्हामुळे होणारे टॅनिंग आणि मुरुमांचे काळे डाग घालवण्यासाठी सुरक्षित मेडीकेटेड सिराम्स आणि प्रगत क्लिनिकल थेरपी दिली जाते.",
+        img: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=900&q=80"
       },
-      hi: {
-        title: '<span class="text-brandBlue">पिगमेंटेशन</span> का जड़ से इलाज।',
-        sub: 'कन्नड़ स्थित सिया कॉस्मॉडर्मा हब क्लिनिक में <strong>डॉ. वैष्णवी गायके</strong> द्वारा त्वचा की समस्या की सही जांच और उपचार।'
+      dermatitis: {
+        title: "Eczema / Dermatitis Relief",
+        desc: "त्वचेची जळजळ, खाज आणि कोरडेपणा कमी करण्यासाठी स्किन बॅरिअर दुरुस्त करणारे विशेष उपचार केले जातात.",
+        img: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80"
+      },
+      fungal: {
+        title: "Itchy, Red & Circular Patches",
+        desc: "वारंवार उद्भवणाऱ्या फंगल इन्फेक्शनवर योग्य कालावधीचा अँटी-फंगल कोर्स आणि प्रतिबंधात्मक मार्गदर्शन दिले जाते.",
+        img: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=900&q=80"
+      },
+      dryskin: {
+        title: "Dry Skin or Wrinkles",
+        desc: "त्वचेचा नैसर्गिक ओलावा आणि तारुण्य टिकवण्यासाठी हायड्रेशन आणि अँटी-एजिंग कॉस्मेडर्मा उपचार उपलब्ध आहेत.",
+        img: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=900&q=80"
       }
     };
 
-    function setHeroLang(lang) {
-      document.querySelectorAll('.lang-pill').forEach((btn, idx) => {
-        const active = ['en', 'mr', 'hi'][idx] === lang;
-        btn.className = active
-          ? 'lang-pill px-3.5 py-1 rounded-full text-xs font-bold bg-brandBlue text-white'
-          : 'lang-pill px-3.5 py-1 rounded-full text-xs font-semibold border border-slate-300 text-slate-700 hover:border-brandBlue';
-      });
-      const t = document.getElementById('heroTitle0');
-      const s = document.getElementById('heroSub0');
-      if (t && s && heroCopy[lang]) {
-        t.innerHTML = heroCopy[lang].title;
-        s.innerHTML = heroCopy[lang].sub;
-      }
+    function openConditionModal(key) {
+      const data = conditionDetails[key];
+      document.getElementById("modalTitle").textContent = data.title;
+      document.getElementById("modalDesc").textContent = data.desc;
+      document.getElementById("modalImg").src = data.img;
+      document.getElementById("conditionModal").classList.add("open");
     }
 
-    function preselectProtocol(name) {
-      const sel = document.getElementById('wizProtocolSelect');
-      if (sel) {
-        sel.value = name;
-        if (typeof selectedWizardProtocol !== 'undefined') selectedWizardProtocol = name;
-        if (typeof updateBookingFeePreview === 'function') updateBookingFeePreview();
-      }
+    function closeConditionModal() {
+      document.getElementById("conditionModal").classList.remove("open");
     }
 
-    if (window.lucide) lucide.createIcons();
+    // UPDATE 3 & 4: Horizontal Track Scrolling
+    function scrollTrack(trackId, distance) {
+      document.getElementById(trackId).scrollBy({ left: distance, behavior: "smooth" });
+    }
+
+    // UPDATE 4: Holistic Factor Cards by Condition
+    const factorData = {
+      acne: [
+        { tag: "1 OF 6", title: "Hormonal patterns", desc: "हार्मोनल बदलांमुळे सीबमचे प्रमाण वाढून पुळ्या येतात." },
+        { tag: "2 OF 6", title: "Oil + clogged pores", desc: "तेलकट त्वचा आणि बंद झालेली रंध्रे मुरुमांना कारणीभूत ठरतात." },
+        { tag: "3 OF 6", title: "Skincare / cosmetics", desc: "अयोग्य उत्पादनांमुळे त्वचेवर रिॲक्शन येऊ शकते." },
+        { tag: "4 OF 6", title: "Stress + sleep", desc: "ताण आणि अपुऱ्या झोपेमुळे ब्रेकआउट्स वाढतात." },
+        { tag: "5 OF 6", title: "Diet / metabolic", desc: "जास्त गोड आणि तेलकट आहाराचा त्वचेवर थेट परिणाम होतो." },
+        { tag: "6 OF 6", title: "Friction / sweat / picking", desc: "घाम, घर्षण किंवा पुळ्या फोडल्याने डाग कायम राहतात." }
+      ],
+      dermatitis: [
+        { tag: "1 OF 4", title: "Irritants + allergens", desc: "कडक साबण किंवा रसायनांमुळे ॲलर्जी होऊ शकते." },
+        { tag: "2 OF 4", title: "Dry skin barrier", desc: "ओलाव्याच्या अभावामुळे त्वचा कोरडी आणि संवेदनशील होते." },
+        { tag: "3 OF 4", title: "Weather changes", desc: "थंडी किंवा अति कोरड्या हवामानात त्रास वाढतो." },
+        { tag: "4 OF 4", title: "Stress triggers", desc: "मानसिक ताणामुळे खाज आणि लालसरपणा वाढू शकतो." }
+      ],
+      fungal: [
+        { tag: "1 OF 4", title: "Heat, sweat + humidity", desc: "दमट हवामान आणि घामात बुरशी वेगाने वाढते." },
+        { tag: "2 OF 4", title: "Shared items", desc: "इतरांचे टॉवेल किंवा कपडे वापरल्याने संसर्ग पसरतो." },
+        { tag: "3 OF 4", title: "Tight clothing", desc: "घट्ट कपड्यांमुळे त्वचेला हवा मिळत नाही." },
+        { tag: "4 OF 4", title: "Incomplete course", desc: "उपचार अर्धवट सोडल्यास संसर्ग पुन्हा होतो." }
+      ],
+      pigmentation: [
+        { tag: "1 OF 4", title: "Sun exposure", desc: "अतिनील किरणांमुळे मेलेनिन वाढून डाग गडद होतात." },
+        { tag: "2 OF 4", title: "Hormonal melasma", desc: "हार्मोनल बदलांमुळे चेहऱ्यावर वांग येऊ शकते." },
+        { tag: "3 OF 4", title: "Post-acne marks", desc: "मुरुमे बरी झाल्यावर मागे काळे डाग राहतात." },
+        { tag: "4 OF 4", title: "Medications / skincare", desc: "काही औषधे किंवा चुकीच्या क्रीम्समुळे काळेपणा वाढतो." }
+      ]
+    };
+
+    function renderFactors(condition, btn) {
+      if (btn) {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+      const track = document.getElementById("factorTrack");
+      track.innerHTML = factorData[condition].map(item => `
+        <div class="factor-card">
+          <span class="factor-tag">${item.tag}</span>
+          <h4>${item.title}</h4>
+          <p>${item.desc}</p>
+        </div>
+      `).join("");
+      track.scrollLeft = 0;
+    }
+
+    // Initialize default tab
+    renderFactors("acne");
   </script>
 </body>
 </html>
