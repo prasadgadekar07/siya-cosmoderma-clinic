@@ -50,43 +50,36 @@
     </div>
   </header>
 
-  <!-- 1. Auto-Syncing Hero Slider + 3D Sculpture -->
+  <!-- 1. Luxury 3D Hero + Auto-Syncing Walkthrough Pills -->
   <section id="top" class="max-w-7xl mx-auto px-5 py-12 lg:py-16 grid lg:grid-cols-12 gap-10 items-center">
     <div class="lg:col-span-7 space-y-5">
       <div class="flex items-center gap-3 flex-wrap">
         <span class="px-3 py-1 rounded-full bg-gold-pale border border-gold/40 text-gold-bronze text-xs font-bold uppercase tracking-wider">Dr. Vaishnavi Gayake</span>
         <span id="liveClinicStatusBadge"></span>
       </div>
+      <h1 class="hero-stagger font-display text-4xl sm:text-6xl font-semibold text-obsidian leading-[1.08]">
+        Bespoke <span class="gold-shimmer-text">Dermatology</span> &amp; Aesthetic Care
+      </h1>
+      <p class="hero-stagger text-sm sm:text-base text-mutedInk max-w-2xl">
+        3D skin diagnostics, personalized clinical protocols, and digital prescription care under one roof at Siya Cosmoderma Hub.
+      </p>
 
-      <div class="flex flex-wrap gap-2">
+      <div class="flex flex-wrap gap-2 pt-1">
         <button type="button" data-hero-pill onclick="selectWalkthroughHero(0)" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-obsidian text-gold-light border border-gold transition">Acne</button>
         <button type="button" data-hero-pill onclick="selectWalkthroughHero(1)" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-obsidian border border-stoneBorder hover:border-gold transition">Fungal Infection</button>
         <button type="button" data-hero-pill onclick="selectWalkthroughHero(2)" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-obsidian border border-stoneBorder hover:border-gold transition">Dermatitis</button>
         <button type="button" data-hero-pill onclick="selectWalkthroughHero(3)" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-obsidian border border-stoneBorder hover:border-gold transition">Pigmentation</button>
       </div>
-
-      <h1 class="hero-stagger font-display text-4xl sm:text-6xl font-semibold text-obsidian leading-[1.08]">
-        Treat your <span id="heroSyncCondition" class="gold-shimmer-text">Acne</span> at its root.
-      </h1>
-      <p id="walkthroughHeroCaption" class="hero-stagger text-sm sm:text-base text-mutedInk max-w-2xl">
-        Acne &amp; Breakouts — Root-cause scientific treatment.
-      </p>
+      <p id="walkthroughHeroCaption" class="text-xs sm:text-sm font-semibold text-gold-bronze"></p>
 
       <div class="flex flex-wrap gap-3 pt-2">
-        <a href="#scene-booking" class="px-6 py-3 rounded-full bg-obsidian text-gold-light border border-gold/50 text-xs font-bold uppercase tracking-wider hover:bg-obsidian-light transition">Start My Treatment &rarr;</a>
+        <a href="#scene-booking" class="px-6 py-3 rounded-full bg-obsidian text-gold-light border border-gold/50 text-xs font-bold uppercase tracking-wider hover:bg-obsidian-light transition">Book Consultation &rarr;</a>
         <button type="button" onclick="openWhatsAppConcierge()" class="px-6 py-3 rounded-full bg-white text-obsidian border border-stoneBorder text-xs font-bold uppercase tracking-wider hover:border-gold transition">WhatsApp Concierge</button>
       </div>
     </div>
 
-    <div class="lg:col-span-5 space-y-4">
-      <div class="glass-editorial rounded-[2rem] overflow-hidden border border-gold/30 relative">
-        <img id="heroSyncImage" src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=80" alt="Dermatology Care" class="w-full h-56 object-cover" />
-        <div class="px-5 py-3 flex items-center justify-between bg-obsidian text-ivorySilk text-xs">
-          <span id="heroSyncBadge" class="font-semibold text-gold-light">Acne &amp; Pimples Care</span>
-          <span class="font-mono opacity-80">Auto-Sync</span>
-        </div>
-      </div>
-      <div class="obsidian-vault rounded-[2rem] h-[240px] relative overflow-hidden">
+    <div class="lg:col-span-5">
+      <div class="obsidian-vault rounded-[2rem] h-[360px] sm:h-[420px] relative overflow-hidden">
         <div id="heroThreeCanvas" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
       </div>
     </div>
@@ -96,62 +89,28 @@
   <section class="max-w-7xl mx-auto px-5 py-10">
     <div class="mb-6">
       <h2 class="font-display text-3xl text-obsidian font-semibold">Skin Concerns — Quick Diagnostics</h2>
-      <p class="text-sm text-mutedInk">Click any condition card to open the full detail modal and jump straight to booking.</p>
+      <p class="text-sm text-mutedInk">Click any condition to open clinical details and pre-select the matching protocol.</p>
     </div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-      <button type="button" onclick="openWalkthroughConditionModal('acne')" class="glass-editorial rounded-2xl overflow-hidden text-left hover:border-gold transition group">
-        <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=600&q=80" alt="Acne or Pimples" class="w-full h-32 object-cover" />
-        <div class="p-4 flex items-center justify-between">
-          <div>
-            <span class="text-[11px] font-mono text-gold-bronze font-bold">01</span>
-            <h3 class="font-display text-lg text-obsidian font-semibold">Acne or Pimples</h3>
-          </div>
-          <span class="text-gold-bronze font-bold group-hover:translate-x-1 transition">&rarr;</span>
-        </div>
+      <button type="button" onclick="openWalkthroughConditionModal('acne')" class="glass-editorial rounded-2xl p-5 text-left hover:border-gold transition">
+        <span class="text-xs font-mono text-gold-bronze font-bold">01</span>
+        <h3 class="font-display text-xl text-obsidian font-semibold mt-1">Acne or Pimples</h3>
       </button>
-
-      <button type="button" onclick="openWalkthroughConditionModal('pigmentation')" class="glass-editorial rounded-2xl overflow-hidden text-left hover:border-gold transition group">
-        <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=600&q=80" alt="Dark Spots" class="w-full h-32 object-cover" />
-        <div class="p-4 flex items-center justify-between">
-          <div>
-            <span class="text-[11px] font-mono text-gold-bronze font-bold">02</span>
-            <h3 class="font-display text-lg text-obsidian font-semibold">Dark Spots</h3>
-          </div>
-          <span class="text-gold-bronze font-bold group-hover:translate-x-1 transition">&rarr;</span>
-        </div>
+      <button type="button" onclick="openWalkthroughConditionModal('pigmentation')" class="glass-editorial rounded-2xl p-5 text-left hover:border-gold transition">
+        <span class="text-xs font-mono text-gold-bronze font-bold">02</span>
+        <h3 class="font-display text-xl text-obsidian font-semibold mt-1">Dark Spots</h3>
       </button>
-
-      <button type="button" onclick="openWalkthroughConditionModal('dermatitis')" class="glass-editorial rounded-2xl overflow-hidden text-left hover:border-gold transition group">
-        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80" alt="Dermatitis" class="w-full h-32 object-cover" />
-        <div class="p-4 flex items-center justify-between">
-          <div>
-            <span class="text-[11px] font-mono text-gold-bronze font-bold">03</span>
-            <h3 class="font-display text-lg text-obsidian font-semibold">Dermatitis</h3>
-          </div>
-          <span class="text-gold-bronze font-bold group-hover:translate-x-1 transition">&rarr;</span>
-        </div>
+      <button type="button" onclick="openWalkthroughConditionModal('dermatitis')" class="glass-editorial rounded-2xl p-5 text-left hover:border-gold transition">
+        <span class="text-xs font-mono text-gold-bronze font-bold">03</span>
+        <h3 class="font-display text-xl text-obsidian font-semibold mt-1">Dermatitis</h3>
       </button>
-
-      <button type="button" onclick="openWalkthroughConditionModal('fungal')" class="glass-editorial rounded-2xl overflow-hidden text-left hover:border-gold transition group">
-        <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=600&q=80" alt="Fungal Patches" class="w-full h-32 object-cover" />
-        <div class="p-4 flex items-center justify-between">
-          <div>
-            <span class="text-[11px] font-mono text-gold-bronze font-bold">04</span>
-            <h3 class="font-display text-lg text-obsidian font-semibold">Fungal Patches</h3>
-          </div>
-          <span class="text-gold-bronze font-bold group-hover:translate-x-1 transition">&rarr;</span>
-        </div>
+      <button type="button" onclick="openWalkthroughConditionModal('fungal')" class="glass-editorial rounded-2xl p-5 text-left hover:border-gold transition">
+        <span class="text-xs font-mono text-gold-bronze font-bold">04</span>
+        <h3 class="font-display text-xl text-obsidian font-semibold mt-1">Fungal Patches</h3>
       </button>
-
-      <button type="button" onclick="openWalkthroughConditionModal('dryskin')" class="glass-editorial rounded-2xl overflow-hidden text-left hover:border-gold transition group">
-        <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=600&q=80" alt="Dry Skin and Lines" class="w-full h-32 object-cover" />
-        <div class="p-4 flex items-center justify-between">
-          <div>
-            <span class="text-[11px] font-mono text-gold-bronze font-bold">05</span>
-            <h3 class="font-display text-lg text-obsidian font-semibold">Dry Skin &amp; Lines</h3>
-          </div>
-          <span class="text-gold-bronze font-bold group-hover:translate-x-1 transition">&rarr;</span>
-        </div>
+      <button type="button" onclick="openWalkthroughConditionModal('dryskin')" class="glass-editorial rounded-2xl p-5 text-left hover:border-gold transition">
+        <span class="text-xs font-mono text-gold-bronze font-bold">05</span>
+        <h3 class="font-display text-xl text-obsidian font-semibold mt-1">Dry Skin &amp; Lines</h3>
       </button>
     </div>
   </section>
@@ -186,71 +145,33 @@
     <div id="protocolsGrid3D" class="perspective-stage grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </section>
 
-  <!-- 3. Before / After Results Carousel -->
+  <!-- 3. Results Carousel -->
   <section id="walkthrough-results" class="max-w-7xl mx-auto px-5 py-12">
-    <div class="obsidian-vault rounded-[2.25rem] p-6 sm:p-10 text-ivorySilk space-y-6">
-      <div class="flex items-center justify-between gap-4 flex-wrap">
-        <div>
-          <h2 class="font-display text-3xl font-semibold text-gold-light">What Actually Changes?</h2>
-          <p class="text-sm text-ivorySilk/75">Before and after clinical progressions across structured care cycles.</p>
-        </div>
-        <div class="flex gap-2">
-          <button type="button" onclick="scrollLuxTrack('resultsTrack', -340)" class="w-10 h-10 rounded-full bg-gold text-obsidian font-bold">‹</button>
-          <button type="button" onclick="scrollLuxTrack('resultsTrack', 340)" class="w-10 h-10 rounded-full bg-gold text-obsidian font-bold">›</button>
-        </div>
+    <div class="flex items-center justify-between gap-4 mb-6">
+      <div>
+        <h2 class="font-display text-3xl text-obsidian font-semibold">What Actually Changes?</h2>
+        <p class="text-sm text-mutedInk">Clinical progression across structured treatment cycles.</p>
       </div>
-
-      <div id="resultsTrack" class="lux-track">
-        <div class="min-w-[300px] max-w-[320px] shrink-0 bg-ivorySilk text-obsidian rounded-2xl p-4 space-y-3">
-          <div class="grid grid-cols-2 gap-2">
-            <div class="relative rounded-xl overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=400&q=80" alt="Before acne care" class="w-full h-36 object-cover" />
-              <span class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded-full bg-black/70 text-white text-[10px] font-semibold">Before</span>
-            </div>
-            <div class="relative rounded-xl overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=400&q=80" alt="After acne care" class="w-full h-36 object-cover" />
-              <span class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded-full bg-black/70 text-white text-[10px] font-semibold">After</span>
-            </div>
-          </div>
-          <div class="flex items-center justify-between text-xs font-bold">
-            <span>Acne Remodeling</span>
-            <span class="text-gold-bronze">8 Weeks</span>
-          </div>
-        </div>
-
-        <div class="min-w-[300px] max-w-[320px] shrink-0 bg-ivorySilk text-obsidian rounded-2xl p-4 space-y-3">
-          <div class="grid grid-cols-2 gap-2">
-            <div class="relative rounded-xl overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=400&q=80" alt="Before pigmentation care" class="w-full h-36 object-cover" />
-              <span class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded-full bg-black/70 text-white text-[10px] font-semibold">Before</span>
-            </div>
-            <div class="relative rounded-xl overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=400&q=80" alt="After pigmentation care" class="w-full h-36 object-cover" />
-              <span class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded-full bg-black/70 text-white text-[10px] font-semibold">After</span>
-            </div>
-          </div>
-          <div class="flex items-center justify-between text-xs font-bold">
-            <span>Melasma Clarity</span>
-            <span class="text-gold-bronze">10 Weeks</span>
-          </div>
-        </div>
-
-        <div class="min-w-[300px] max-w-[320px] shrink-0 bg-ivorySilk text-obsidian rounded-2xl p-4 space-y-3">
-          <div class="grid grid-cols-2 gap-2">
-            <div class="relative rounded-xl overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=400&q=80" alt="Before barrier care" class="w-full h-36 object-cover" />
-              <span class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded-full bg-black/70 text-white text-[10px] font-semibold">Before</span>
-            </div>
-            <div class="relative rounded-xl overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=400&q=80" alt="After barrier care" class="w-full h-36 object-cover" />
-              <span class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded-full bg-black/70 text-white text-[10px] font-semibold">After</span>
-            </div>
-          </div>
-          <div class="flex items-center justify-between text-xs font-bold">
-            <span>Barrier Recovery</span>
-            <span class="text-gold-bronze">6 Weeks</span>
-          </div>
-        </div>
+      <div class="flex gap-2">
+        <button type="button" onclick="scrollLuxTrack('resultsTrack', -340)" class="w-10 h-10 rounded-full bg-obsidian text-gold-light font-bold">‹</button>
+        <button type="button" onclick="scrollLuxTrack('resultsTrack', 340)" class="w-10 h-10 rounded-full bg-obsidian text-gold-light font-bold">›</button>
+      </div>
+    </div>
+    <div id="resultsTrack" class="lux-track">
+      <div class="min-w-[290px] shrink-0 glass-editorial rounded-2xl p-5 space-y-2">
+        <span class="text-xs font-mono text-gold-bronze font-bold">8 Weeks</span>
+        <h3 class="font-display text-2xl text-obsidian">Acne Remodeling</h3>
+        <p class="text-xs text-mutedInk">Reduced active breakouts, redness, and post-acne texture.</p>
+      </div>
+      <div class="min-w-[290px] shrink-0 glass-editorial rounded-2xl p-5 space-y-2">
+        <span class="text-xs font-mono text-gold-bronze font-bold">10 Weeks</span>
+        <h3 class="font-display text-2xl text-obsidian">Melasma Clarity</h3>
+        <p class="text-xs text-mutedInk">More even tone and balanced pigment clarity.</p>
+      </div>
+      <div class="min-w-[290px] shrink-0 glass-editorial rounded-2xl p-5 space-y-2">
+        <span class="text-xs font-mono text-gold-bronze font-bold">6 Weeks</span>
+        <h3 class="font-display text-2xl text-obsidian">Barrier Recovery</h3>
+        <p class="text-xs text-mutedInk">Calmer hydration for dry and reactive skin.</p>
       </div>
     </div>
   </section>
@@ -259,8 +180,8 @@
   <section class="max-w-7xl mx-auto px-5 py-12">
     <div class="flex items-center justify-between gap-4 flex-wrap mb-6">
       <div>
-        <h2 class="font-display text-3xl text-obsidian font-semibold">Your Skin Is a System — Root-Cause Factors</h2>
-        <p class="text-sm text-mutedInk">Switch tabs to explore the underlying triggers behind each dermatology concern.</p>
+        <h2 class="font-display text-3xl text-obsidian font-semibold">Root-Cause Factors</h2>
+        <p class="text-sm text-mutedInk">Underlying triggers mapped by dermatology concern.</p>
       </div>
       <div class="flex gap-2 flex-wrap">
         <button type="button" data-holistic-tab onclick="renderHolisticFactors('acne', this)" class="px-4 py-2 rounded-full text-xs font-bold bg-obsidian text-gold-light border border-gold transition">Acne</button>
@@ -275,53 +196,25 @@
   <!-- 5. 5-Step Journey With Dr. Vaishnavi -->
   <section class="max-w-7xl mx-auto px-5 py-12">
     <div class="obsidian-vault rounded-[2rem] p-8 text-ivorySilk space-y-6">
-      <div>
-        <h2 class="font-display text-3xl font-semibold">With Dr. Vaishnavi — 5-Step Care Journey</h2>
-        <p class="text-sm text-ivorySilk/75">Structured from initial booking to long-term skin maintenance.</p>
-      </div>
+      <h2 class="font-display text-3xl font-semibold">With Dr. Vaishnavi — 5-Step Care Journey</h2>
       <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <div class="p-5 rounded-2xl bg-white/5 border border-gold/25 space-y-1.5">
-          <strong class="text-gold-light block text-xs font-mono">STEP 01</strong>
-          <h3 class="font-semibold text-sm">Book Online</h3>
-          <p class="text-xs text-ivorySilk/75">Pick your preferred date, suite slot, and protocol.</p>
-        </div>
-        <div class="p-5 rounded-2xl bg-white/5 border border-gold/25 space-y-1.5">
-          <strong class="text-gold-light block text-xs font-mono">STEP 02</strong>
-          <h3 class="font-semibold text-sm">Connect with Clinic</h3>
-          <p class="text-xs text-ivorySilk/75">Share symptoms, duration, and prior skincare notes.</p>
-        </div>
-        <div class="p-5 rounded-2xl bg-white/5 border border-gold/25 space-y-1.5">
-          <strong class="text-gold-light block text-xs font-mono">STEP 03</strong>
-          <h3 class="font-semibold text-sm">Confirm Appointment</h3>
-          <p class="text-xs text-ivorySilk/75">Receive your consultation pass and WhatsApp confirmation.</p>
-        </div>
-        <div class="p-5 rounded-2xl bg-white/5 border border-gold/25 space-y-1.5">
-          <strong class="text-gold-light block text-xs font-mono">STEP 04</strong>
-          <h3 class="font-semibold text-sm">Personalized Treatment</h3>
-          <p class="text-xs text-ivorySilk/75">Follow clinical sessions and tailored Rx regimens.</p>
-        </div>
-        <div class="p-5 rounded-2xl bg-white/5 border border-gold/25 space-y-1.5">
-          <strong class="text-gold-light block text-xs font-mono">STEP 05</strong>
-          <h3 class="font-semibold text-sm">Clear, Healthy Skin</h3>
-          <p class="text-xs text-ivorySilk/75">Track follow-ups and maintain resilient barrier health.</p>
-        </div>
+        <div class="p-4 rounded-2xl bg-white/5 border border-gold/25"><strong class="text-gold-light block text-xs">01</strong><span class="text-sm font-semibold">Book Online</span></div>
+        <div class="p-4 rounded-2xl bg-white/5 border border-gold/25"><strong class="text-gold-light block text-xs">02</strong><span class="text-sm font-semibold">Connect with Clinic</span></div>
+        <div class="p-4 rounded-2xl bg-white/5 border border-gold/25"><strong class="text-gold-light block text-xs">03</strong><span class="text-sm font-semibold">Confirm Appointment</span></div>
+        <div class="p-4 rounded-2xl bg-white/5 border border-gold/25"><strong class="text-gold-light block text-xs">04</strong><span class="text-sm font-semibold">Personalized Treatment</span></div>
+        <div class="p-4 rounded-2xl bg-white/5 border border-gold/25"><strong class="text-gold-light block text-xs">05</strong><span class="text-sm font-semibold">Clear, Healthy Skin</span></div>
       </div>
     </div>
   </section>
 
   <!-- 6. Doctor Bio + Skin Education Blog Slider -->
   <section id="walkthrough-doctor" class="max-w-7xl mx-auto px-5 py-12 space-y-8">
-    <div class="glass-editorial rounded-[2rem] p-8 grid md:grid-cols-12 gap-8 items-center">
-      <div class="md:col-span-3 flex justify-center">
-        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80" alt="Dr. Vaishnavi Gayake" class="w-44 h-44 rounded-full object-cover border-4 border-gold/40" />
-      </div>
-      <div class="md:col-span-9 space-y-2">
-        <h2 class="font-display text-3xl text-obsidian font-semibold">Dr. Vaishnavi Gayake</h2>
-        <p class="text-xs font-bold text-gold-bronze uppercase tracking-wider">MD Dermatology &bull; Siya Cosmoderma Hub, Kannad</p>
-        <p class="text-sm text-mutedInk leading-relaxed">
-          Evidence-based medical dermatology, laser and cosmoderma protocols, and individualized follow-up care for acne, melasma, fungal infections, and hair restoration.
-        </p>
-      </div>
+    <div class="glass-editorial rounded-[2rem] p-8">
+      <h2 class="font-display text-3xl text-obsidian font-semibold">Dr. Vaishnavi Gayake</h2>
+      <p class="text-xs font-bold text-gold-bronze uppercase tracking-wider mt-1">MD Dermatology &bull; Siya Cosmoderma Hub, Kannad</p>
+      <p class="text-sm text-mutedInk mt-3 max-w-3xl">
+        Evidence-based dermatology, modern cosmoderma procedures, and individualized follow-up care for safe, lasting skin results.
+      </p>
     </div>
 
     <div>
@@ -333,26 +226,17 @@
         </div>
       </div>
       <div id="skinBlogTrack" class="lux-track">
-        <article class="min-w-[280px] max-w-[300px] shrink-0 glass-editorial rounded-2xl overflow-hidden">
-          <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=500&q=80" alt="Acne blog" class="w-full h-36 object-cover" />
-          <div class="p-5">
-            <h4 class="font-display text-xl text-obsidian font-semibold">Why Does Acne Keep Coming Back?</h4>
-            <p class="text-xs text-mutedInk mt-1">How hormonal shifts and cleanser choices shape recurring breakouts.</p>
-          </div>
+        <article class="min-w-[260px] shrink-0 glass-editorial rounded-2xl p-5">
+          <h4 class="font-display text-xl text-obsidian font-semibold">Why Does Acne Keep Coming Back?</h4>
+          <p class="text-xs text-mutedInk mt-1">Hormonal patterns and cleanser choices behind recurring breakouts.</p>
         </article>
-        <article class="min-w-[280px] max-w-[300px] shrink-0 glass-editorial rounded-2xl overflow-hidden">
-          <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=500&q=80" alt="Fungal care blog" class="w-full h-36 object-cover" />
-          <div class="p-5">
-            <h4 class="font-display text-xl text-obsidian font-semibold">Preventing Fungal Infections in Monsoon</h4>
-            <p class="text-xs text-mutedInk mt-1">Daily hygiene and breathable fabric habits to keep skin dry.</p>
-          </div>
+        <article class="min-w-[260px] shrink-0 glass-editorial rounded-2xl p-5">
+          <h4 class="font-display text-xl text-obsidian font-semibold">Preventing Fungal Infections</h4>
+          <p class="text-xs text-mutedInk mt-1">Daily hygiene and fabric habits for humid weather.</p>
         </article>
-        <article class="min-w-[280px] max-w-[300px] shrink-0 glass-editorial rounded-2xl overflow-hidden">
-          <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=500&q=80" alt="Sunscreen guide" class="w-full h-36 object-cover" />
-          <div class="p-5">
-            <h4 class="font-display text-xl text-obsidian font-semibold">How to Apply Sunscreen Correctly</h4>
-            <p class="text-xs text-mutedInk mt-1">Using the right SPF 50+ PA++++ amount and reapplication schedule.</p>
-          </div>
+        <article class="min-w-[260px] shrink-0 glass-editorial rounded-2xl p-5">
+          <h4 class="font-display text-xl text-obsidian font-semibold">How to Apply Sunscreen</h4>
+          <p class="text-xs text-mutedInk mt-1">SPF 50+ PA++++ coverage and reapplication guidance.</p>
         </article>
       </div>
     </div>
@@ -399,48 +283,32 @@
   </section>
 
   <!-- 7. Branded Footer -->
-  <footer class="bg-obsidian text-ivorySilk/80 border-t border-gold/25 py-12 px-5">
-    <div class="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-xs">
-      <div class="space-y-2">
-        <strong class="font-display text-2xl text-gold-light block">Siya Cosmoderma Hub</strong>
-        <p class="text-ivorySilk/70">Dr. Vaishnavi Gayake &bull; Clinical Dermatology &amp; Aesthetic Suite, Kannad.</p>
+  <footer class="bg-obsidian text-ivorySilk/80 border-t border-gold/25 py-10 px-5">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <strong class="font-display text-xl text-gold-light block">Siya Cosmoderma Hub</strong>
+        <span>Dr. Vaishnavi Gayake &bull; Mon–Sat (10:30 AM – 8:30 PM IST)</span>
       </div>
-      <div class="space-y-1.5">
-        <h4 class="font-bold uppercase tracking-wider text-gold-light">Navigation</h4>
-        <a href="#top" class="block hover:text-gold-light">Home</a>
-        <a href="#scene-anatomy" class="block hover:text-gold-light">3D Diagnostics</a>
-        <a href="#walkthrough-results" class="block hover:text-gold-light">Results</a>
-        <a href="#scene-booking" class="block hover:text-gold-light">Book Consultation</a>
-      </div>
-      <div class="space-y-1.5">
-        <h4 class="font-bold uppercase tracking-wider text-gold-light">Policies &amp; Portal</h4>
-        <a href="#top" class="block hover:text-gold-light">Privacy Policy</a>
-        <a href="#top" class="block hover:text-gold-light">Terms of Service</a>
-        <a href="#top" class="block hover:text-gold-light">Refund Policy</a>
-        <a href="admin.html" class="block hover:text-gold-light">Admin &amp; Rx Studio</a>
-      </div>
-      <div class="space-y-1.5">
-        <h4 class="font-bold uppercase tracking-wider text-gold-light">Clinic Hours</h4>
-        <p>Mon–Sat: 10:30 AM – 8:30 PM IST</p>
-        <p>Sunday: Closed</p>
+      <div class="flex gap-5">
+        <a href="#top" class="hover:text-gold-light">Home</a>
+        <a href="#walkthrough-results" class="hover:text-gold-light">Results</a>
+        <a href="#scene-booking" class="hover:text-gold-light">Booking</a>
+        <a href="admin.html" class="hover:text-gold-light">Admin</a>
       </div>
     </div>
   </footer>
 
-  <!-- Walkthrough Condition Modal -->
+  <!-- Walkthrough Condition Modal (Distinct ID from Admin Modals) -->
   <div id="walkthroughConditionModal" onclick="if(event.target===this) closeWalkthroughConditionModal()" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden border border-stoneBorder shadow-2xl">
-      <img id="walkthroughModalImg" src="" alt="Condition detail" class="w-full h-48 object-cover" />
-      <div class="p-7 space-y-4">
-        <div class="flex items-start justify-between gap-4">
-          <h3 id="walkthroughModalTitle" class="font-display text-2xl text-obsidian font-semibold"></h3>
-          <button type="button" onclick="closeWalkthroughConditionModal()" class="text-xl font-bold text-mutedInk">✕</button>
-        </div>
-        <p id="walkthroughModalDesc" class="text-sm text-mutedInk leading-relaxed"></p>
-        <button id="walkthroughModalBookBtn" type="button" class="px-6 py-3 rounded-full bg-obsidian text-gold-light font-bold text-xs uppercase tracking-wider">
-          Select Protocol &amp; Book &rarr;
-        </button>
+    <div class="bg-white rounded-3xl max-w-lg w-full p-7 space-y-4 border border-stoneBorder shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <h3 id="walkthroughModalTitle" class="font-display text-2xl text-obsidian font-semibold"></h3>
+        <button type="button" onclick="closeWalkthroughConditionModal()" class="text-xl font-bold text-mutedInk">✕</button>
       </div>
+      <p id="walkthroughModalDesc" class="text-sm text-mutedInk leading-relaxed"></p>
+      <button id="walkthroughModalBookBtn" type="button" class="px-6 py-3 rounded-full bg-obsidian text-gold-light font-bold text-xs uppercase tracking-wider">
+        Select Protocol &amp; Book &rarr;
+      </button>
     </div>
   </div>
 
