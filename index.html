@@ -270,6 +270,46 @@
     @media (max-width: 600px) {
       .factors-grid, .steps-grid { grid-template-columns: 1fr; }
     }
+
+
+
+    .booking-toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+  max-width: 380px;
+  background: #11241e;
+  color: #fbf9f5;
+  border: 1px solid #bfa065;
+  border-left: 5px solid #22c55e;
+  border-radius: 16px;
+  padding: 14px 18px;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+  opacity: 0;
+  transform: translateY(-14px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.booking-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.booking-toast strong {
+  display: block;
+  font-size: 0.95rem;
+  color: #d9c293;
+  margin-bottom: 2px;
+}
+.booking-toast span {
+  font-size: 0.84rem;
+  line-height: 1.4;
+  display: block;
+}
+
+
+
   </style>
 </head>
 <body>
@@ -663,8 +703,25 @@
     }
     setFactorTab('pigmentation', document.querySelectorAll('.tab-btn')[3]);
 
-   async function submitBooking(e) {
+   let bookingToastTimer = null;
+
+function showBookingToast(title, details, isError = false) {
+  const toast = document.getElementById('bookingToast');
+  if (!toast) return;
+  toast.style.borderLeftColor = isError ? '#ef4444' : '#22c55e';
+  toast.innerHTML = `<strong>${title}</strong><span>${details}</span>`;
+  toast.classList.add('show');
+
+  clearTimeout(bookingToastTimer);
+  bookingToastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 3500);
+}
+
+async function submitBooking(e) {
   e.preventDefault();
+  const form = e.currentTarget || document.getElementById('bookingForm');
+  const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
   const code = 'SCH-' + Math.floor(1000 + Math.random() * 9000);
   const name = document.getElementById('ptName').value.trim();
   const phone = document.getElementById('ptPhone').value.trim();
@@ -686,6 +743,8 @@
     status: 'Pending'
   };
 
+  if (submitBtn) submitBtn.disabled = true;
+
   try {
     const res = await fetch('/api/appointments', {
       method: 'POST',
@@ -694,17 +753,39 @@
     });
     if (!res.ok) throw new Error('API error');
 
-    box.innerHTML = `<strong>Pass #${code} Saved</strong><br/>Patient: ${name} &bull; ${protocol}<br/>Schedule: ${date} (${slot})`;
-    box.classList.add('show');
-    document.getElementById('bookingForm').reset();
-    document.getElementById('ptDate').min = new Date().toISOString().split('T')[0];
+    if (form) form.reset();
+    const today = new Date().toISOString().split('T')[0];
+    const dateEl = document.getElementById('ptDate');
+    if (dateEl) {
+      dateEl.min = today;
+      dateEl.value = today;
+    }
+
+    if (box) {
+      box.innerHTML = `<strong>Pass #${code} Saved</strong><br/>Patient: ${name} &bull; ${protocol}<br/>Schedule: ${date} (${slot})`;
+      box.classList.add('show');
+    }
+
+    showBookingToast(
+      'Appointment booked successfully',
+      `Pass #${code} for ${name} (${date} • ${slot}). Fields refreshed.`
+    );
   } catch (err) {
-    box.innerHTML = `<strong>Pass #${code} Created (Offline)</strong><br/>Could not sync to clinic server. Please call 8390020346.`;
-    box.classList.add('show');
+    showBookingToast(
+      'Could not sync appointment',
+      `Pass #${code} was not saved to the clinic server. Please call 8390020346.`,
+      true
+    );
+  } finally {
+    if (submitBtn) submitBtn.disabled = false;
   }
 }
 
     document.getElementById('ptDate').min = new Date().toISOString().split('T')[0];
   </script>
 </body>
+
+<div id="bookingToast" class="booking-toast" role="status" aria-live="polite"></div>
+
+
 </html>
