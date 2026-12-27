@@ -101,23 +101,27 @@ const anatomy3DZones = [
 const walkthroughHeroSlides = [
   {
     label: 'Acne',
-    caption: 'Acne & Breakouts — Root-cause scientific treatment',
-    protocol: '01 • Medical Acne & Scar Remodeling'
+    caption: 'Acne & Breakouts — Root-cause scientific treatment.',
+    protocol: '01 • Medical Acne & Scar Remodeling',
+    img: 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=80'
   },
   {
     label: 'Fungal Infection',
-    caption: 'Fungal Infection — Targeted therapy for ringworm & itch relief',
-    protocol: '00 • Private Dermatology Consultation'
+    caption: 'Fungal Infection — Targeted therapy for ringworm & itch relief.',
+    protocol: '00 • Private Dermatology Consultation',
+    img: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=900&q=80'
   },
   {
     label: 'Dermatitis',
-    caption: 'Eczema / Dermatitis — Skin barrier repair and lasting comfort',
-    protocol: '03 • Hydra-Infusion Glass Skin Ritual'
+    caption: 'Eczema / Dermatitis — Skin barrier repair and lasting comfort.',
+    protocol: '03 • Hydra-Infusion Glass Skin Ritual',
+    img: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80'
   },
   {
     label: 'Pigmentation',
-    caption: 'Pigmentation & Melasma — Pico-laser & brightening protocol',
-    protocol: '07 • Pico-Laser Pigmentation & Rejuvenation'
+    caption: 'Pigmentation & Melasma — Pico-laser & brightening protocol.',
+    protocol: '07 • Pico-Laser Pigmentation & Rejuvenation',
+    img: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=900&q=80'
   }
 ];
 
@@ -125,27 +129,32 @@ const walkthroughConditionDetails = {
   acne: {
     title: 'Acne or Pimples — Clinical Acne Care',
     desc: 'Dr. Vaishnavi Gayake evaluates hormonal patterns, clogged pores, and oil balance to build a personalized clinical treatment and scar remodeling plan.',
-    protocol: '01 • Medical Acne & Scar Remodeling'
+    protocol: '01 • Medical Acne & Scar Remodeling',
+    img: 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=80'
   },
   pigmentation: {
     title: 'Dark Spots & Pigmentation — Melasma Care',
     desc: 'Sun damage, melasma, and post-acne marks are safely reduced with calibrated pico-laser toning and dermatologist-grade active serums.',
-    protocol: '07 • Pico-Laser Pigmentation & Rejuvenation'
+    protocol: '07 • Pico-Laser Pigmentation & Rejuvenation',
+    img: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=900&q=80'
   },
   dermatitis: {
     title: 'Eczema / Dermatitis — Barrier Recovery',
     desc: 'Soothing infusions and targeted prescription care calm redness, itching, and dryness while strengthening your natural skin barrier.',
-    protocol: '03 • Hydra-Infusion Glass Skin Ritual'
+    protocol: '03 • Hydra-Infusion Glass Skin Ritual',
+    img: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80'
   },
   fungal: {
     title: 'Itchy, Red & Circular Patches — Fungal Care',
     desc: 'Properly timed anti-fungal therapy paired with hygiene guidance clears recurring infections and helps prevent flare-ups.',
-    protocol: '00 • Private Dermatology Consultation'
+    protocol: '00 • Private Dermatology Consultation',
+    img: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=900&q=80'
   },
   dryskin: {
     title: 'Dry Skin or Wrinkles — Hydration & Lift',
     desc: 'Collagen-stimulating and deep hydration protocols restore skin elasticity, firmness, and long-lasting radiance.',
-    protocol: '08 • Anti-Aging & Collagen Lift'
+    protocol: '08 • Anti-Aging & Collagen Lift',
+    img: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=900&q=80'
   }
 };
 
@@ -242,8 +251,16 @@ function initWalkthroughHeroSync() {
 function selectWalkthroughHero(idx) {
   activeWalkthroughHeroIdx = ((idx % walkthroughHeroSlides.length) + walkthroughHeroSlides.length) % walkthroughHeroSlides.length;
   const slide = walkthroughHeroSlides[activeWalkthroughHeroIdx];
+
   const captionEl = document.getElementById('walkthroughHeroCaption');
+  const titleEl = document.getElementById('heroSyncCondition');
+  const badgeEl = document.getElementById('heroSyncBadge');
+  const imgEl = document.getElementById('heroSyncImage');
+
   if (captionEl) captionEl.textContent = slide.caption;
+  if (titleEl) titleEl.textContent = slide.label;
+  if (badgeEl) badgeEl.textContent = `${slide.label} Care`;
+  if (imgEl && slide.img) imgEl.src = slide.img;
 
   document.querySelectorAll('[data-hero-pill]').forEach((btn, i) => {
     btn.className = i === activeWalkthroughHeroIdx
@@ -257,8 +274,12 @@ function openWalkthroughConditionModal(key) {
   const data = walkthroughConditionDetails[key];
   if (!modal || !data) return;
 
+  const imgEl = document.getElementById('walkthroughModalImg');
+  if (imgEl && data.img) imgEl.src = data.img;
+
   document.getElementById('walkthroughModalTitle').textContent = data.title;
   document.getElementById('walkthroughModalDesc').textContent = data.desc;
+
   const bookBtn = document.getElementById('walkthroughModalBookBtn');
   if (bookBtn) {
     bookBtn.onclick = () => {
