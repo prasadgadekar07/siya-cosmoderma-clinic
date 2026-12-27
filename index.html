@@ -111,11 +111,8 @@
     .ba-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc(25% - 12px); gap: 16px; overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; }
     .ba-track::-webkit-scrollbar { display: none; }
     .ba-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: #fff; }
-    .ba-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; position: relative; }
-    .ba-pair img { width: 100%; height: 155px; object-fit: cover; display: block; }
-    .tag { position: absolute; top: 8px; font-size: 0.62rem; font-weight: 800; padding: 2px 7px; border-radius: 4px; text-transform: uppercase; }
-    .tag-before { left: 8px; background: rgba(15,23,42,0.8); color: #fff; }
-    .tag-after { right: 8px; background: #fff; color: var(--ink); }
+    .ba-pair { position: relative; display: block; width: 100%; overflow: hidden; background: #f8fafc; }
+    .ba-pair img { width: 100%; height: 185px; object-fit: cover; object-position: top; display: block; }
     .ba-weeks {
       position: absolute; bottom: 8px; right: 8px; background: var(--blue); color: #fff;
       font-size: 0.65rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
@@ -378,69 +375,53 @@ section.hero .zoom-lens {
   </section>
 
   <!-- 3. Blue Before/After Results Carousel -->
-  <section class="blue-results" id="results">
-    <div class="container">
-      <h2>What actually changes?</h2>
-      <p class="sub">See how patients have transformed their skin health with Siya Cosmoderma Hub.</p>
-      <div class="carousel-shell">
-        <button class="arrow-btn arrow-prev" onclick="slideResults(-1)" aria-label="Previous">&lsaquo;</button>
-        <div class="ba-track" id="baTrack">
-          <div class="ba-card">
-            <div class="ba-pair">
-              <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=400&q=80" alt="Before" />
-              <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=400&q=80" alt="After" />
-              <span class="tag tag-before">Before</span>
-              <span class="tag tag-after">After</span>
-              <span class="ba-weeks">8 weeks results</span>
-            </div>
-            <div class="ba-meta"><strong>Patient #104, 29</strong><span>Moderate Acne</span></div>
+<section class="blue-results" id="results">
+  <div class="container">
+    <h2>What actually changes?</h2>
+    <p class="sub">See how patients have transformed their skin health with Siya Cosmoderma Hub.</p>
+    <div class="carousel-shell">
+      <button class="arrow-btn arrow-prev" onclick="slideResults(-1)" aria-label="Previous">&lsaquo;</button>
+      <div class="ba-track" id="baTrack">
+        <div class="ba-card">
+          <div class="ba-pair">
+            <img src="images/before-after-acne.jpg" alt="Patient #104, 29 - Moderate Acne Before and After" />
+            <span class="ba-weeks">8 weeks results</span>
           </div>
-          <div class="ba-card">
-            <div class="ba-pair">
-              <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=400&q=80" alt="Before" />
-              <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=400&q=80" alt="After" />
-              <span class="tag tag-before">Before</span>
-              <span class="tag tag-after">After</span>
-              <span class="ba-weeks">10 weeks results</span>
-            </div>
-            <div class="ba-meta"><strong>Patient #118, 25</strong><span>Acne &amp; Dark Spots</span></div>
-          </div>
-          <div class="ba-card">
-            <div class="ba-pair">
-              <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=400&q=80" alt="Before" />
-              <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80" alt="After" />
-              <span class="tag tag-before">Before</span>
-              <span class="tag tag-after">After</span>
-              <span class="ba-weeks">12 weeks results</span>
-            </div>
-            <div class="ba-meta"><strong>Patient #129, 34</strong><span>Melasma Care</span></div>
-          </div>
-          <div class="ba-card">
-            <div class="ba-pair">
-              <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=400&q=80" alt="Before" />
-              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="After" />
-              <span class="tag tag-before">Before</span>
-              <span class="tag tag-after">After</span>
-              <span class="ba-weeks">6 weeks results</span>
-            </div>
-            <div class="ba-meta"><strong>Patient #142, 22</strong><span>Barrier Repair</span></div>
-          </div>
-          <div class="ba-card">
-            <div class="ba-pair">
-              <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=400&q=80" alt="Before" />
-              <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=400&q=80" alt="After" />
-              <span class="tag tag-before">Before</span>
-              <span class="tag tag-after">After</span>
-              <span class="ba-weeks">8 weeks results</span>
-            </div>
-            <div class="ba-meta"><strong>Patient #155, 27</strong><span>Fungal Clearance</span></div>
-          </div>
+          <div class="ba-meta"><strong>Patient #104, 29</strong><span>Moderate Acne</span></div>
         </div>
-        <button class="arrow-btn arrow-next" onclick="slideResults(1)" aria-label="Next">&rsaquo;</button>
+        <div class="ba-card">
+          <div class="ba-pair">
+            <img src="images/before-after-darkspots.jpg" alt="Patient #118, 25 - Acne and Dark Spots Before and After" />
+            <span class="ba-weeks">10 weeks results</span>
+          </div>
+          <div class="ba-meta"><strong>Patient #118, 25</strong><span>Acne &amp; Dark Spots</span></div>
+        </div>
+        <div class="ba-card">
+          <div class="ba-pair">
+            <img src="images/before-after-melasma.jpg" alt="Patient #129, 34 - Melasma Care Before and After" />
+            <span class="ba-weeks">12 weeks results</span>
+          </div>
+          <div class="ba-meta"><strong>Patient #129, 34</strong><span>Melasma Care</span></div>
+        </div>
+        <div class="ba-card">
+          <div class="ba-pair">
+            <img src="images/before-after-barrier.jpg" alt="Patient #142, 22 - Barrier Repair Before and After" />
+            <span class="ba-weeks">6 weeks results</span>
+          </div>
+          <div class="ba-meta"><strong>Patient #142, 22</strong><span>Barrier Repair</span></div>
+        </div>
+        <div class="ba-card">
+          <div class="ba-pair">
+            <img src="images/before-after-fungal.jpg" alt="Patient #155, 27 - Fungal Clearance Before and After" />
+            <span class="ba-weeks">8 weeks results</span>
+          </div>
+          <div class="ba-meta"><strong>Patient #155, 27</strong><span>Fungal Clearance</span></div>
+        </div>
       </div>
+      <button class="arrow-btn arrow-next" onclick="slideResults(1)" aria-label="Next">&rsaquo;</button>
     </div>
-  </section>
-
+  </div>
+</section>
   <!-- 4. Holistic Root-Cause Section -->
   <section class="holistic" id="holistic">
     <div class="container">
