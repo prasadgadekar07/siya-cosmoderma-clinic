@@ -1,9 +1,12 @@
+index.html
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Siya Cosmoderma Hub | By Dr. Vaishnavi Gayke</title>
+  <title>Siya Cosmoderma Hub |By Dr. Vaishnavi Gayke</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -101,7 +104,6 @@
       padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.9rem;
     }
     .btn-blue:hover { background: var(--blue-dark); }
-    .btn-blue:disabled { opacity: 0.55; cursor: not-allowed; }
     .trust-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; max-width: 460px; }
     .trust-item {
       background: #fff; border: 1px solid var(--border); border-radius: 12px;
@@ -208,9 +210,8 @@
       width: 220px; height: 255px; border-radius: 18px; object-fit: cover; object-position: 50% 18%;
       border: 4px solid #fff; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12); display: block;
     }
-    .doctor-box h2, .doctor-box h3 { font-size: 1.85rem; font-weight: 800; color: #0f172a; line-height: 1.15; }
-    .doctor-role, .doctor-box .role { color: var(--blue); font-weight: 700; font-size: 0.95rem; margin: 6px 0 6px; }
-    .doctor-box .creds, .doctor-box .reg { color: var(--muted); font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    .doctor-box h2 { font-size: 1.85rem; font-weight: 800; color: #0f172a; line-height: 1.15; }
+    .doctor-role { color: var(--blue); font-weight: 700; font-size: 0.95rem; margin: 6px 0 12px; }
     .doctor-box p { max-width: 62ch; line-height: 1.6; color: #334155; margin-bottom: 18px; }
     .guides-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
     .guides-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc(33.333% - 12px); gap: 18px; overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; }
@@ -230,7 +231,6 @@
       width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 0.92rem;
     }
     .full { grid-column: 1 / -1; }
-    .slot-status { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
     .pass-box { display: none; margin-top: 18px; background: var(--blue); color: #fff; border-radius: 14px; padding: 20px; }
     .pass-box.show { display: block; }
 
@@ -274,57 +274,61 @@
       .factors-grid, .steps-grid { grid-template-columns: 1fr; }
     }
 
-    .booking-toast {
-      position: fixed;
-      top: 24px;
-      right: 24px;
-      z-index: 9999;
-      max-width: 380px;
-      background: #11241e;
-      color: #fbf9f5;
-      border: 1px solid #bfa065;
-      border-left: 5px solid #22c55e;
-      border-radius: 16px;
-      padding: 14px 18px;
-      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
-      opacity: 0;
-      transform: translateY(-14px);
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-    .booking-toast.show {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-    .booking-toast strong {
-      display: block;
-      font-size: 0.95rem;
-      color: #d9c293;
-      margin-bottom: 2px;
-    }
-    .booking-toast span {
-      font-size: 0.84rem;
-      line-height: 1.4;
-      display: block;
-    }
 
-    .admin-footer-link {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: #0d6efd;
-      color: #ffffff !important;
-      font-weight: 700;
-      font-size: 0.85rem;
-      text-decoration: none !important;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-    .admin-footer-link:hover {
-      background: #0b5ed7;
-      transform: translateY(-1px);
-    }
+
+    .booking-toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+  max-width: 380px;
+  background: #11241e;
+  color: #fbf9f5;
+  border: 1px solid #bfa065;
+  border-left: 5px solid #22c55e;
+  border-radius: 16px;
+  padding: 14px 18px;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+  opacity: 0;
+  transform: translateY(-14px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.booking-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.booking-toast strong {
+  display: block;
+  font-size: 0.95rem;
+  color: #d9c293;
+  margin-bottom: 2px;
+}
+.booking-toast span {
+  font-size: 0.84rem;
+  line-height: 1.4;
+  display: block;
+}
+
+.admin-footer-link {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #0d6efd;
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-decoration: none !important;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.admin-footer-link:hover {
+  background: #0b5ed7;
+  transform: translateY(-1px);
+}
+
   </style>
 </head>
 <body>
@@ -493,7 +497,7 @@
     </div>
   </section>
 
-  <!-- 6. Doctor Profile + Guides Slider -->
+ <!-- 6. Doctor Profile + Guides Slider -->
   <section class="doctor-section" id="doctor">
     <div class="container">
       <div class="doctor-box">
@@ -501,7 +505,7 @@
           <img src="images/dr-vaishnavi.jpg" alt="Dr. Vaishnavi Gayke" />
         </a>
         <div>
-          <h3>Dr. Vaishnavi  S. Gayke (Ambure)</h3>
+          <h3>Dr. Vaishnavi S. Gayake (Ambure)</h3>
           <p class="role">Founder, Siya Cosmoderma Hub (Kannad)</p>
           <p class="creds">B.A.S.S. (Nashik), P.G.D.C.D. (Pune) &bull; C.S.D. (Pune), P.G.D.D. (Pune)</p>
           <p class="reg">Reg. No. I 66511-A</p>
@@ -554,14 +558,13 @@
             <option value="Fungal Infection">Fungal Infection</option>
             <option value="Dry Skin or Wrinkles">Dry Skin or Wrinkles</option>
           </select>
-          <input type="date" id="ptDate" onchange="loadSlots(this.value)" required />
+          <input type="date" id="ptDate" required />
           <select id="ptSlot">
             <option value="Morning (10:30 AM - 1:30 PM)">Morning (10:30 AM - 1:30 PM)</option>
             <option value="Evening (5:30 PM - 8:30 PM)">Evening (5:30 PM - 8:30 PM)</option>
           </select>
-          <div class="full slot-status" id="slotStatus">Checking available slots...</div>
           <textarea id="ptNotes" rows="2" class="full" placeholder="Brief notes (optional)"></textarea>
-          <button type="submit" id="bookSubmitBtn" class="btn-blue full" style="justify-content: center;">Generate Consultation Pass</button>
+          <button type="submit" class="btn-blue full" style="justify-content: center;">Generate Consultation Pass</button>
         </form>
         <div class="pass-box" id="passBox"></div>
       </div>
@@ -614,8 +617,6 @@
       </div>
     </div>
   </div>
-
-  <div id="bookingToast" class="booking-toast" role="status" aria-live="polite"></div>
 
   <script>
     const heroSlides = [
@@ -723,134 +724,85 @@
     }
     setFactorTab('pigmentation', document.querySelectorAll('.tab-btn')[3]);
 
-    let bookingToastTimer = null;
+   let bookingToastTimer = null;
 
-    function showBookingToast(title, details, isError = false) {
-      const toast = document.getElementById('bookingToast');
-      if (!toast) return;
-      toast.style.borderLeftColor = isError ? '#ef4444' : '#22c55e';
-      toast.innerHTML = `<strong>${title}</strong><span>${details}</span>`;
-      toast.classList.add('show');
+function showBookingToast(title, details, isError = false) {
+  const toast = document.getElementById('bookingToast');
+  if (!toast) return;
+  toast.style.borderLeftColor = isError ? '#ef4444' : '#22c55e';
+  toast.innerHTML = `<strong>${title}</strong><span>${details}</span>`;
+  toast.classList.add('show');
 
-      clearTimeout(bookingToastTimer);
-      bookingToastTimer = setTimeout(() => {
-        toast.classList.remove('show');
-      }, 3500);
+  clearTimeout(bookingToastTimer);
+  bookingToastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 3500);
+}
+
+async function submitBooking(e) {
+  e.preventDefault();
+  const form = e.currentTarget || document.getElementById('bookingForm');
+  const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+  const code = 'SCH-' + Math.floor(1000 + Math.random() * 9000);
+  const name = document.getElementById('ptName').value.trim();
+  const phone = document.getElementById('ptPhone').value.trim();
+  const protocol = document.getElementById('ptConcern').value;
+  const date = document.getElementById('ptDate').value;
+  const slot = document.getElementById('ptSlot').value;
+  const notes = document.getElementById('ptNotes').value.trim();
+  const box = document.getElementById('passBox');
+
+  const payload = {
+    passId: code,
+    name,
+    phone,
+    protocol,
+    date,
+    slot,
+    notes,
+    fee: 800,
+    status: 'Pending'
+  };
+
+  if (submitBtn) submitBtn.disabled = true;
+
+  try {
+    const res = await fetch('/api/appointments', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error('API error');
+    const { passId } = await res.json();
+
+    if (form) form.reset();
+    const today = new Date().toISOString().split('T')[0];
+    const dateEl = document.getElementById('ptDate');
+    if (dateEl) {
+      dateEl.min = today;
+      dateEl.value = today;
     }
 
-    function kolkataTodayIso() {
-      return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
-    }
+    showBookingToast(
+      'Appointment booked successfully',
+      `Pass #${passId} for ${name} (${date} • ${slot}). Fields refreshed.`
+    );
+  } catch (err) {
+    showBookingToast(
+      'Could not sync appointment',
+      `Pass #${code} was not saved to the clinic server. Please call 8390020346.`,
+      true
+    );
+  } finally {
+    if (submitBtn) submitBtn.disabled = false;
+  }
+}
 
-    async function loadSlots(dateStr) {
-      const select = document.getElementById('ptSlot');
-      const statusEl = document.getElementById('slotStatus');
-      const submitBtn = document.getElementById('bookSubmitBtn');
-      const todayStr = kolkataTodayIso();
-
-      if (!dateStr || dateStr < todayStr) {
-        statusEl.textContent = 'Past dates are not available.';
-        if (submitBtn) submitBtn.disabled = true;
-        return;
-      }
-
-      const day = new Date(`${dateStr}T00:00:00Z`).getUTCDay();
-      if (day === 0) {
-        statusEl.textContent = 'Clinic is closed on Sundays. Please pick Monday to Saturday.';
-        [...select.options].forEach((o) => { o.disabled = true; });
-        if (submitBtn) submitBtn.disabled = true;
-        return;
-      }
-
-      try {
-        const res = await fetch(`/api/slots?date=${encodeURIComponent(dateStr)}`);
-        if (!res.ok) throw new Error('Slots error');
-        const data = await res.json();
-        let anyAvailable = false;
-
-        [...select.options].forEach((opt) => {
-          const info = (data.slots || []).find((s) => s.slot === opt.value);
-          if (!info) return;
-          if (info.closed) {
-            opt.disabled = true;
-            opt.textContent = `${info.slot} — Closed / Ended`;
-          } else if (info.full) {
-            opt.disabled = true;
-            opt.textContent = `${info.slot} — Full (0 left)`;
-          } else {
-            opt.disabled = false;
-            opt.textContent = `${info.slot} — ${info.remaining} places left`;
-            anyAvailable = true;
-          }
-        });
-
-        if (select.selectedOptions[0]?.disabled) {
-          const firstOpen = [...select.options].find((o) => !o.disabled);
-          if (firstOpen) select.value = firstOpen.value;
-        }
-
-        statusEl.textContent = anyAvailable
-          ? 'Live availability updated.'
-          : 'No sessions available for this date.';
-        if (submitBtn) submitBtn.disabled = !anyAvailable;
-      } catch {
-        statusEl.textContent = 'Could not load live slot counts.';
-        if (submitBtn) submitBtn.disabled = false;
-      }
-    }
-
-    async function submitBooking(e) {
-      e.preventDefault();
-      const form = e.currentTarget || document.getElementById('bookingForm');
-      const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
-      const name = document.getElementById('ptName').value.trim();
-      const phone = document.getElementById('ptPhone').value.trim();
-      const protocol = document.getElementById('ptConcern').value;
-      const date = document.getElementById('ptDate').value;
-      const slot = document.getElementById('ptSlot').value;
-      const notes = document.getElementById('ptNotes').value.trim();
-
-      const payload = { name, phone, protocol, date, slot, notes, fee: 800, status: 'Pending' };
-      if (submitBtn) submitBtn.disabled = true;
-
-      try {
-        const res = await fetch('/api/appointments', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.error || 'API error');
-
-        if (form) form.reset();
-        const today = kolkataTodayIso();
-        const dateEl = document.getElementById('ptDate');
-        if (dateEl) {
-          dateEl.min = today;
-          dateEl.value = today;
-        }
-        await loadSlots(today);
-
-        showBookingToast(
-          'Appointment booked successfully',
-          `Pass #${data.passId} for ${name} (${date} • ${slot}). Fields refreshed.`
-        );
-      } catch (err) {
-        showBookingToast(
-          'Could not book appointment',
-          `${err.message || 'Please try another slot or call 8390020346.'}`,
-          true
-        );
-        await loadSlots(date);
-      } finally {
-        if (submitBtn) submitBtn.disabled = false;
-      }
-    }
-
-    const initialToday = kolkataTodayIso();
-    document.getElementById('ptDate').min = initialToday;
-    document.getElementById('ptDate').value = initialToday;
-    loadSlots(initialToday);
+    document.getElementById('ptDate').min = new Date().toISOString().split('T')[0];
   </script>
 </body>
+
+<div id="bookingToast" class="booking-toast" role="status" aria-live="polite"></div>
+
+
 </html>
