@@ -187,7 +187,7 @@
       }
     }
     @media (max-width: 1060px) { .grid-split { grid-template-columns: 1fr; } }
-    @media print {
+   @media print {
       @page { size: A4 portrait; margin: 0; }
       html, body {
         width: 210mm;
@@ -199,22 +199,38 @@
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      .no-print { display: none !important; }
-      .wrap, .card, .rx-viewport, .rx-preview-col {
-        border: 0 !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        background: transparent !important;
-        box-shadow: none !important;
-        overflow: visible !important;
-        display: block !important;
+
+      /* Hide everything except the Rx sheet */
+      body * {
+        visibility: hidden !important;
       }
+      #loginView,
+      .no-print,
+      .topbar,
+      .stats,
+      .tabs,
+      #panelQueue,
+      #panelArchive,
+      #panelHistory {
+        display: none !important;
+      }
+
+      .rx-sheet,
+      .rx-sheet * {
+        visibility: visible !important;
+      }
+
       .rx-sheet {
+        position: fixed !important;
+        inset: 0 !important;
         width: 210mm !important;
         height: 297mm !important;
         margin: 0 !important;
+        padding: 0 !important;
         transform: none !important;
         box-shadow: none !important;
+        border-radius: 0 !important;
+        z-index: 99999 !important;
         page-break-after: avoid !important;
         break-after: avoid !important;
       }
