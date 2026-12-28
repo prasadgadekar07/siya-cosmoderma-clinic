@@ -591,12 +591,18 @@
       syncRx();
     }
 
-    function printRx() {
+    async function printRx() {
       syncRx();
+      const patientName = document.getElementById('rxName').value.trim();
+      if (patientName) {
+        const saved = await saveRx({ silent: true });
+        if (!saved) return;
+      }
       window.print();
     }
 
-    async function saveRx() {
+    async function saveRx(opts = {}) {
+      const silent = Boolean(opts.silent);
       const val = (id) => document.getElementById(id).value.trim();
       const payload = {
         rxId: document.getElementById('outRxId').textContent,
@@ -604,16 +610,27 @@
         phone: val('rxPhone'), diagnosis: val('rxDiagnosis'), medications: meds,
         advice: val('rxAdvice'), followUpDate: val('rxFollowUp')
       };
-      if (!payload.patientName) return alert('Enter patient name first.');
+      if (!payload.patientName) {
+        alert('Enter patient name first.');
+        return false;
+      }
       const res = await fetch('/api/prescriptions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
         body: JSON.stringify(payload)
       });
-      if (res.status === 401) return logout();
-      if (!res.ok) return alert('Could not save prescription. Error ' + res.status);
-      document.getElementById('outRxId').textContent = (await res.json()).rxId;
-      alert('Prescription saved.');
+      if (res.status === 401) {
+        logout();
+        return false;
+      }
+      if (!res.ok) {
+        alert('Could not save prescription. Error ' + res.status);
+        return false;
+      }
+      const data = await res.json();
+      document.getElementById('outRxId').textContent = data.rxId;
+      if (!silent) alert('Prescription saved.');
+      return true;
     }
 
     function showPortal() {
