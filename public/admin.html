@@ -90,7 +90,17 @@
     th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); }
 
     /* Printable Pad using real <img> so PDF/Print preserves the Marathi template */
-    .rx-viewport { overflow-x: auto; background: #e2e8f0; padding: 14px; border-radius: 14px; }
+    .rx-preview-col { position: sticky; top: 16px; overflow: hidden; }
+    .rx-preview-col .card { overflow: hidden; }
+    .rx-viewport {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      background: #e2e8f0;
+      padding: 12px;
+      border-radius: 14px;
+      overflow: hidden;
+    }
     .rx-sheet {
       position: relative;
       width: 794px;
@@ -99,6 +109,9 @@
       background: #fff;
       overflow: hidden;
       box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+      transform: scale(0.66);
+      transform-origin: top center;
+      margin-bottom: -380px;
     }
     .rx-bg-img {
       position: absolute;
@@ -111,9 +124,9 @@
     }
     .rx-patient-line {
       position: absolute;
-      top: 274px;
-      left: 312px;
-      width: 315px;
+      top: 266px;
+      left: 332px;
+      width: 275px;
       font-size: 14px;
       font-weight: 800;
       color: var(--ink);
@@ -127,9 +140,9 @@
     }
     .rx-date-line {
       position: absolute;
-      top: 274px;
-      left: 642px;
-      width: 118px;
+      top: 266px;
+      left: 626px;
+      width: 132px;
       text-align: center;
       font-size: 13px;
       font-weight: 800;
@@ -167,7 +180,13 @@
       font-size: 11px;
     }
 
-  @media (max-width: 1060px) { .grid-split { grid-template-columns: 1fr; } }
+    @media (max-width: 1200px) {
+      .rx-sheet {
+        transform: scale(0.54);
+        margin-bottom: -515px;
+      }
+    }
+    @media (max-width: 1060px) { .grid-split { grid-template-columns: 1fr; } }
     @media print {
       @page { size: A4 portrait; margin: 0; }
       html, body {
@@ -176,15 +195,20 @@
         margin: 0 !important;
         padding: 0 !important;
         background: #fff !important;
+        overflow: hidden !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
       .no-print { display: none !important; }
-      .wrap, .card, .rx-viewport {
-        border: 0 !important; padding: 0 !important; margin: 0 !important;
-        background: transparent !important; box-shadow: none !important; overflow: visible !important;
+      .wrap, .card, .rx-viewport, .rx-preview-col {
+        border: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+        display: block !important;
       }
-      /* 👇 REPLACE THIS .rx-sheet BLOCK 👇 */
       .rx-sheet {
         width: 210mm !important;
         height: 297mm !important;
@@ -195,6 +219,7 @@
         break-after: avoid !important;
       }
     }
+
     .med-search-wrap { position: relative; }
     .med-dropdown {
       display: none;
@@ -231,7 +256,6 @@
       min-width: 0;
       max-width: 100%;
     }
-    .rx-preview-col { position: sticky; top: 16px; }
 
     #panelRx[style*="display: none"],
     #panelQueue[style*="display: none"],
@@ -242,54 +266,12 @@
     .history-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
     .history-bar input { max-width: 280px; }
     .history-names { margin-bottom: 14px; font-size: 0.88rem; color: var(--muted); }
-
-
-
-
-
-
-.rx-preview-col .card,
-.rx-preview-col {
-  overflow: hidden;
-}
-.rx-viewport {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 12px;
-  overflow: hidden;
-}
-.rx-sheet {
-  transform: scale(0.66);
-  transform-origin: top center;
-  margin-bottom: -380px;
-}
-.rx-patient-line {
-  top: 266px;
-  left: 332px;
-  width: 275px;
-}
-.rx-date-line {
-  top: 266px;
-  left: 626px;
-  width: 132px;
-  background: #fff;
-  padding: 0 4px;
-}
-
-@media (max-width: 1200px) {
-  .rx-sheet {
-    transform: scale(0.54);
-    margin-bottom: -515px;
-  }
-}
-
   </style>
 </head>
 <body>
   <div class="wrap">
     <div id="loginView" class="card" style="max-width:400px;margin:64px auto;">
-      <h2>Dr. Vaishnavi Gayke — Portal</h2>
+      <h2>Dr. Vaishnavi Gayake — Portal</h2>
       <p style="color:var(--muted);font-size:0.86rem;margin:4px 0 12px;">Siya Cosmoderma Hub (Kannad)</p>
       <form id="loginForm">
         <label for="docPass">Clinic Passcode</label>
