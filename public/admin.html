@@ -167,7 +167,7 @@
       font-size: 11px;
     }
 
-    @media (max-width: 1060px) { .grid-split { grid-template-columns: 1fr; } }
+  @media (max-width: 1060px) { .grid-split { grid-template-columns: 1fr; } }
     @media print {
       @page { size: A4 portrait; margin: 0; }
       html, body {
@@ -184,14 +184,17 @@
         border: 0 !important; padding: 0 !important; margin: 0 !important;
         background: transparent !important; box-shadow: none !important; overflow: visible !important;
       }
+      /* 👇 REPLACE THIS .rx-sheet BLOCK 👇 */
       .rx-sheet {
         width: 210mm !important;
         height: 297mm !important;
+        margin: 0 !important;
+        transform: none !important;
         box-shadow: none !important;
-        page-break-after: avoid;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
       }
     }
-
     .med-search-wrap { position: relative; }
     .med-dropdown {
       display: none;
@@ -245,7 +248,7 @@
 
 
 
-    .rx-preview-col .card,
+.rx-preview-col .card,
 .rx-preview-col {
   overflow: hidden;
 }
@@ -262,14 +265,16 @@
   margin-bottom: -380px;
 }
 .rx-patient-line {
-  top: 274px;
+  top: 266px;
   left: 332px;
   width: 275px;
 }
 .rx-date-line {
-  top: 274px;
-  left: 622px;
-  width: 138px;
+  top: 266px;
+  left: 626px;
+  width: 132px;
+  background: #fff;
+  padding: 0 4px;
 }
 
 @media (max-width: 1200px) {
@@ -278,14 +283,6 @@
     margin-bottom: -515px;
   }
 }
-@media print {
-  .rx-sheet {
-    transform: none !important;
-    margin-bottom: 0 !important;
-  }
-}
-
-
 
   </style>
 </head>
